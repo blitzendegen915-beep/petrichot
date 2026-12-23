@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, adsHeadTag } from "../ads.mjs";
+import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2336,7 +2337,7 @@ ${OGP_IMAGE_URL ? `<meta name="twitter:image" content="${OGP_IMAGE_URL}">\n` : "
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>${SITE_CSS}</style>
+<style>${SITE_CSS}${MOTION_CSS}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -2405,7 +2406,7 @@ ${bodyHtml}
   });
 })();
 </script>
-${ANALYTICS_TAG}</body>
+${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
 </html>
 `;
 }

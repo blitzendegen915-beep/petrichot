@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ANALYTICS_TAG } from "../analytics.mjs";
 import { adsHeadTag } from "../ads.mjs";
+import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
 import {
   createAiRecorderPage,
   recorderPageCss,
@@ -841,7 +842,7 @@ function shell({ title, description, canonical, body, jsonLd, pageCss = "", page
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#10287d">
-  <style>${css}${pageCss}</style>
+  <style>${css}${pageCss}${MOTION_CSS}</style>
   <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
 </head>
 <body>
@@ -873,7 +874,7 @@ function shell({ title, description, canonical, body, jsonLd, pageCss = "", page
   })();
   </script>
   ${pageScript ? `<script>${pageScript}</script>` : ""}
-  ${ANALYTICS_TAG}</body>
+  ${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
 </html>
 `;
 }

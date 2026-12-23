@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, ADS_TXT, adsHeadTag } from "../ads.mjs";
+import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
 import { TOOLS } from "./tools.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -664,6 +665,16 @@ const EYECATCH_PALETTE = {
 function eyecatchPalette(category) {
   const cls = categoryChipClass(category);
   return EYECATCH_PALETTE[cls] || { main: "var(--accent)", soft: "var(--accent-soft)" };
+}
+
+// 記事専用の絵がある場合は、自動生成の図形の代わりに使う。
+// affiliate/static/eyecatch/<slug>-1360.webp と <slug>-720.webp の2枚で1組。
+// 飾りの絵なので alt は空にし、読み上げの邪魔をしない。
+function eyecatchHtml(article, place) {
+  const file = (w) => `eyecatch/${article.slug}-${w}.webp`;
+  if (![1360, 720].every((w) => fs.existsSync(path.join(STATIC_DIR, file(w))))) return article.eyecatchSvg;
+  const hero = place === "hero";
+  return `<img class="eyecatch-img" src="/static/${file(hero ? 1360 : 720)}" srcset="/static/${file(720)} 720w, /static/${file(1360)} 1360w" sizes="${hero ? "(max-width: 720px) 100vw, 680px" : "(max-width: 700px) 100vw, 460px"}" width="1360" height="765" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function generateEyecatch(slug, category) {
@@ -1870,7 +1881,7 @@ a.chip:hover { filter: brightness(0.94); transform: translateY(-1px); }
 }
 .card-eyecatch {
   width: 100%;
-  height: 104px;
+  height: 150px;
   overflow: hidden;
   background: var(--surface-2);
   border-bottom: 1px solid var(--border);
@@ -1882,6 +1893,8 @@ a.chip:hover { filter: brightness(0.94); transform: translateY(-1px); }
   width: 100%;
   height: 100%;
 }
+.eyecatch-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.eyecatch-hero:has(.eyecatch-img) { height: auto; max-height: none; aspect-ratio: 16 / 9; }
 .article-card:hover .card-eyecatch .eyecatch-svg { transform: scale(1.03); }
 .card-eyecatch .eyecatch-svg { transition: transform 0.3s ease; }
 .card-body {
@@ -2302,7 +2315,7 @@ ${ogImage ? `<meta name="twitter:image" content="${ogImage}">\n` : ""}${renderJs
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>${SITE_CSS}</style>
+<style>${SITE_CSS}${MOTION_CSS}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -2367,7 +2380,7 @@ ${bodyHtml}
   });
 })();
 </script>
-${ANALYTICS_TAG}</body>
+${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
 </html>
 `;
 }
@@ -2474,7 +2487,7 @@ function renderArticlePage(article, allArticles = []) {
       <a class="chip chip-cat ${categoryChipClass(article.category)}" href="${categoryUrl(article.category)}">${escapeHtml(article.category)}</a>
       ${tagsHtml}
     </div>
-    <div class="eyecatch-hero">${article.eyecatchSvg}</div>
+    <div class="eyecatch-hero">${eyecatchHtml(article, "hero")}</div>
     ${article.bodyHtml}
   </article>
 ${article.category === "AIをはじめて学ぶ" ? renderLearningBridge() : renderShindanBridge()}
@@ -2522,7 +2535,7 @@ function renderArticleGrid(articles, emptyText) {
         .map(
           (a) => `<li class="article-card">
         <a class="card-link" href="${articleUrl(a.slug)}">
-          <div class="card-eyecatch">${a.eyecatchSvg}</div>
+          <div class="card-eyecatch">${eyecatchHtml(a, "card")}</div>
           <div class="card-body">
             <div class="card-top">
               <span class="chip chip-cat ${categoryChipClass(a.category)}">${escapeHtml(a.category)}</span>
