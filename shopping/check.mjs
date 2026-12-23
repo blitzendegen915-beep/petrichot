@@ -160,8 +160,8 @@ if (!String(links.aiRecorder.affiliateHtml || "").trim()) {
 }
 const cardCompareLinkOrder = [
   String(links.aiRecorder.affiliateHtml || "").trim(),
-  links.plaudNote.fallbackUrl,
-  links.nottaMemo.fallbackUrl
+  String(links.plaudNote.affiliateHtml || "").trim() || links.plaudNote.fallbackUrl,
+  String(links.nottaMemo.affiliateHtml || "").trim() || links.nottaMemo.fallbackUrl
 ].map((value) => cardCompareHtml.indexOf(value));
 if (cardCompareStart < 0 || cardCompareEnd < 0 || cardCompareLinkOrder.some((index) => index < 0)) {
   throw new Error("AIレコーダー診断: 比較結果に3つの楽天導線が揃っていません。");
