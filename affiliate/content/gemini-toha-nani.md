@@ -32,6 +32,8 @@ Geminiは、Googleが開発しているAIアシスタントです。文章で質
 
 {{aff:value-ai-writer}}
 
+Gmailやドキュメントでの使い方は、[Google Geminiの活用術|Googleサービスとの連携で仕事効率化](/gemini-katsuyou-jutsu/)で紹介しています。
+
 ## 他のAIとの立ち位置の違い
 
 ChatGPT（OpenAI）、Claude（Anthropic）、Gemini（Google）は、いずれも対話型AIという点では似ています。では何が違うのかというと、一番わかりやすいのは**運営会社が提供している他のサービスとの関係**です。

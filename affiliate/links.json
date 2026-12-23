@@ -67,7 +67,11 @@
   "conoha-ai-canvas": {
     "label": "ConoHa AI Canvas 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+CZYQ9E+50+7RZINL",
-    "official": ""
+    "official": "",
+    "paused": {
+      "name": "ConoHa AI Canvas",
+      "checked": "2026-12-23"
+    }
   },
   "plaud": {
     "label": "Plaud 公式サイトはこちら",
@@ -77,7 +81,11 @@
   "lolipop-ai": {
     "label": "ロリポップ！AIエージェントクラウド 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D44RHU+348+4MQVE9",
-    "official": ""
+    "official": "",
+    "paused": {
+      "name": "ロリポップ！AIエージェントクラウド",
+      "checked": "2026-12-23"
+    }
   },
   "miricanvas": {
     "label": "MiriCanvas 公式サイトはこちら",

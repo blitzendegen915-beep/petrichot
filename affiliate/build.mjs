@@ -212,6 +212,14 @@ function renderCta(id, standalone) {
     console.warn(`[build] Unknown affiliate id in {{aff:${id}}} — skipping.`);
     return "";
   }
+  // 提供元が新規申し込みを止めている間は、押しても申し込めない広告を出さない。
+  // links.json の paused を消せば元の広告に戻る(ASPのURLはそのまま残してある)。
+  if (link.paused) {
+    const { name, checked } = link.paused;
+    const text = `${escapeHtml(name)}は、新規申し込みの受付を停止しています(${escapeHtml(formatDateJa(checked))}確認)。`;
+    const alt = `<a href="${SHINDAN_URL}">ほかの候補をAIツール診断で探す</a>`;
+    return standalone ? `<p class="aff-paused">${text}再開の案内は公式サイトでご確認ください。${alt}</p>` : `${text}${alt}。`;
+  }
   const href = link.url && link.url.trim() ? link.url : link.official;
   if (!href) {
     console.warn(`[build] Affiliate id "${id}" has no url or official fallback — skipping.`);
@@ -792,7 +800,7 @@ function loadArticles() {
       tags: data.tags || [],
       bodyHtml: wrapSourcesSection(renderMarkdown(body)),
       // ASPのリンク(links.json の url)が入った広告を含むか。関連記事の並びに使う。
-      monetized: [...body.matchAll(AFF_RE)].some((m) => Boolean(LINKS[m[1]]?.url)),
+      monetized: [...body.matchAll(AFF_RE)].some((m) => Boolean(LINKS[m[1]]?.url) && !LINKS[m[1]].paused),
       eyecatchSvg: generateEyecatch(data.slug, category),
       sourceFile: file,
     });
@@ -1770,6 +1778,14 @@ a.chip:hover { filter: brightness(0.94); transform: translateY(-1px); }
   opacity: 0.65;
 }
 
+.aff-paused {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
 .aff-cta {
   margin: 2rem 0;
   text-align: center;
@@ -2752,7 +2768,7 @@ ${ARTICLE_SEARCH_SCRIPT}`;
   };
 
   return pageShell({
-    title: page > 1 ? `記事一覧 ${page}ページ目` : "記事一覧",
+    title: page > 1 ? `記事一覧 ${page}ページ目` : "AIツールの比較・使い方・選び方",
     description: CONFIG.description,
     canonical,
     ogType: "website",
@@ -2980,8 +2996,17 @@ function renderShindanPage() {
   const data = readJson(path.join(AFFILIATE_DIR, "shindan.json"), null);
   if (!data) return null;
 
+  // 受付停止中のツールは、選んでも申し込めないので候補から外す。
+  const isPaused = (id) => Boolean(LINKS[data.tools[id]?.aff]?.paused);
+  for (const q of data.questions) {
+    for (const o of q.options) {
+      if (o.scores) o.scores = Object.fromEntries(Object.entries(o.scores).filter(([id]) => !isPaused(id)));
+    }
+  }
+
   const tools = {};
   for (const [id, t] of Object.entries(data.tools)) {
+    if (isPaused(id)) continue;
     tools[id] = {
       name: t.name,
       blurb: t.blurb,

@@ -13,187 +13,308 @@
       "id": "use",
       "q": "いま、いちばん解決したいことはどれですか。",
       "options": [
-        { "label": "文章を書く・整える", "value": "text" },
-        { "label": "会議や打ち合わせの記録", "value": "meeting" },
-        { "label": "資料・スライドを作る", "value": "slide" },
-        { "label": "画像やデザインを用意する", "value": "image" },
-        { "label": "調べもの・情報収集", "value": "research" },
-        { "label": "プログラムを書く", "value": "code" },
-        { "label": "見積書・請求書などの事務", "value": "office" }
+        {
+          "label": "文章を書く・整える",
+          "value": "text"
+        },
+        {
+          "label": "会議や打ち合わせの記録",
+          "value": "meeting"
+        },
+        {
+          "label": "資料・スライドを作る",
+          "value": "slide"
+        },
+        {
+          "label": "画像やデザインを用意する",
+          "value": "image"
+        },
+        {
+          "label": "調べもの・情報収集",
+          "value": "research"
+        },
+        {
+          "label": "プログラムを書く",
+          "value": "code"
+        },
+        {
+          "label": "見積書・請求書などの事務",
+          "value": "office"
+        }
       ]
     },
-
     {
       "id": "text-kind",
-      "showIf": { "use": ["text"] },
+      "showIf": {
+        "use": [
+          "text"
+        ]
+      },
       "q": "書く文章として、いちばん多いのはどれですか。",
       "options": [
         {
           "label": "Web記事・ブログ（検索から読まれたい）",
-          "scores": { "value-ai-writer": 4, "chatgpt": 1 },
+          "scores": {
+            "value-ai-writer": 4,
+            "chatgpt": 1
+          },
           "why": "検索を意識した記事作成に向いた道具を優先しました"
         },
         {
           "label": "仕事のメール・報告書",
-          "scores": { "chatgpt": 3, "claude": 3, "gemini": 1 },
+          "scores": {
+            "chatgpt": 3,
+            "claude": 3,
+            "gemini": 1
+          },
           "why": "下書きと推敲を任せる、汎用の対話型が中心になります"
         },
         {
           "label": "長い資料を読ませて、要約・整理させたい",
-          "scores": { "claude": 4, "gemini": 2 },
+          "scores": {
+            "claude": 4,
+            "gemini": 2
+          },
           "why": "長い文章をまとめて渡す使い方を想定しました"
         },
         {
           "label": "SNSの短い投稿",
-          "scores": { "chatgpt": 3, "canva": 2 },
+          "scores": {
+            "chatgpt": 3,
+            "canva": 2
+          },
           "why": "短文の案出しと、画像を添える工程まで含めて考えました"
         }
       ]
     },
-
     {
       "id": "meeting-where",
-      "showIf": { "use": ["meeting"] },
+      "showIf": {
+        "use": [
+          "meeting"
+        ]
+      },
       "q": "記録したいのは、どんな場面ですか。",
       "options": [
         {
           "label": "オンライン会議が中心",
-          "scores": { "notta-memo": 4, "notta-brain": 2 },
-          "why": "オンラインの音声をそのまま文字に起こす使い方を想定しました"
+          "scores": {
+            "notta-memo": 4,
+            "notta-brain": 2
+          },
+          "why": "録音から文字起こし・要約までを任せる使い方を想定しました"
         },
         {
           "label": "対面の打ち合わせ・外出先が中心",
-          "scores": { "plaud": 4, "notta-memo": 1 },
+          "scores": {
+            "plaud": 4,
+            "notta-memo": 1
+          },
           "why": "手元の機器で録るところから必要になると判断しました"
         },
         {
           "label": "両方ある",
-          "scores": { "notta-memo": 3, "plaud": 3, "notta-brain": 1 },
+          "scores": {
+            "notta-memo": 3,
+            "plaud": 3,
+            "notta-brain": 1
+          },
           "why": "オンラインと対面のどちらも起こりうる前提で並べました"
         },
         {
           "label": "録音より、溜まった記録の要約や検索をしたい",
-          "scores": { "notta-brain": 4, "notta-memo": 2 },
+          "scores": {
+            "notta-brain": 4,
+            "notta-memo": 2
+          },
           "why": "録ることより、記録を扱うことが目的だと判断しました"
         }
       ]
     },
-
     {
       "id": "slide-need",
-      "showIf": { "use": ["slide"] },
+      "showIf": {
+        "use": [
+          "slide"
+        ]
+      },
       "q": "スライド作りで、いちばん手が止まるのはどこですか。",
       "options": [
         {
           "label": "構成が思いつかない",
-          "scores": { "irusiru": 4, "miricanvas": 1 },
+          "scores": {
+            "irusiru": 4,
+            "miricanvas": 1
+          },
           "why": "内容の骨組みから作らせる用途を優先しました"
         },
         {
           "label": "内容はある。見た目を整えたい",
-          "scores": { "canva": 4, "miricanvas": 3 },
+          "scores": {
+            "canva": 4,
+            "miricanvas": 3
+          },
           "why": "デザインを整える工程が主だと判断しました"
         },
         {
           "label": "とにかく早く形にしたい",
-          "scores": { "miricanvas": 4, "canva": 2, "irusiru": 1 },
+          "scores": {
+            "miricanvas": 4,
+            "canva": 2,
+            "irusiru": 1
+          },
           "why": "テンプレートから短時間で仕上げる進め方を想定しました"
         }
       ]
     },
-
     {
       "id": "image-need",
-      "showIf": { "use": ["image"] },
+      "showIf": {
+        "use": [
+          "image"
+        ]
+      },
       "q": "作りたい画像は、どれに近いですか。",
       "options": [
         {
           "label": "日本語で指示して、手軽に生成したい",
-          "scores": { "conoha-ai-canvas": 4, "canva": 2 },
+          "scores": {
+            "conoha-ai-canvas": 4,
+            "canva": 2
+          },
           "why": "日本語で操作でき、準備の少ない環境を優先しました"
         },
         {
           "label": "作風にこだわりたい",
-          "scores": { "midjourney": 4 },
+          "scores": {
+            "midjourney": 4
+          },
           "why": "絵作りの細かい指定が中心になると判断しました"
         },
         {
           "label": "資料やSNSに使う図・バナー",
-          "scores": { "canva": 4, "miricanvas": 2 },
+          "scores": {
+            "canva": 4,
+            "miricanvas": 2
+          },
           "why": "素材とレイアウトを組み合わせる作業が主だと判断しました"
         }
       ]
     },
-
     {
       "id": "research-depth",
-      "showIf": { "use": ["research"] },
+      "showIf": {
+        "use": [
+          "research"
+        ]
+      },
       "q": "調べたことを、そのあとどう使いますか。",
       "options": [
         {
           "label": "資料や記事に書く。出典が要る",
-          "scores": { "perplexity": 4 },
+          "scores": {
+            "perplexity": 4
+          },
           "why": "出典をたどれることを最優先にしました"
         },
         {
           "label": "まず全体像を掴みたい",
-          "scores": { "gemini": 3, "chatgpt": 2, "perplexity": 1 },
+          "scores": {
+            "gemini": 3,
+            "chatgpt": 2,
+            "perplexity": 1
+          },
           "why": "当たりをつける段階だと判断しました"
         },
         {
           "label": "社内で共有する。誤りは困る",
-          "scores": { "perplexity": 4, "claude": 1 },
+          "scores": {
+            "perplexity": 4,
+            "claude": 1
+          },
           "why": "裏取りの手間を減らせることを優先しました"
         }
       ]
     },
-
     {
       "id": "code-style",
-      "showIf": { "use": ["code"] },
+      "showIf": {
+        "use": [
+          "code"
+        ]
+      },
       "q": "プログラムで、いちばん助けがほしいのはどこですか。",
       "options": [
         {
           "label": "書いている最中の補完",
-          "scores": { "github-copilot": 4 },
+          "scores": {
+            "github-copilot": 4
+          },
           "why": "エディタの中で動くものを優先しました"
         },
         {
           "label": "設計の相談・コードの読解",
-          "scores": { "claude": 4, "chatgpt": 2 },
+          "scores": {
+            "claude": 4,
+            "chatgpt": 2
+          },
           "why": "対話しながら考える使い方を想定しました"
         },
         {
           "label": "エラーの原因調べ",
-          "scores": { "claude": 3, "chatgpt": 2, "perplexity": 2 },
+          "scores": {
+            "claude": 3,
+            "chatgpt": 2,
+            "perplexity": 2
+          },
           "why": "原因の切り分けと、事例を探す作業の両方を見込みました"
         }
       ]
     },
-
     {
       "id": "office-need",
-      "showIf": { "use": ["office"] },
+      "showIf": {
+        "use": [
+          "office"
+        ]
+      },
       "q": "事務作業では、どれが近いですか。",
       "options": [
         {
           "label": "見積書・請求書などの書類作成",
-          "scores": { "doraverse": 4 },
-          "why": "帳票を作る業務に向いたものを選びました"
+          "scores": {
+            "chatgpt": 3,
+            "claude": 3
+          },
+          "why": "文面や項目の下書きを、汎用の対話型に任せる使い方を想定しました"
         },
         {
           "label": "社内の問い合わせ対応を減らしたい",
-          "scores": { "lolipop-ai": 4, "doraverse": 1 },
+          "scores": {
+            "lolipop-ai": 4,
+            "doraverse": 2,
+            "chatgpt": 1
+          },
           "why": "受け答えを任せる仕組みを作る方向で考えました"
         },
         {
+          "label": "社内で使うAIをまとめて管理したい",
+          "scores": {
+            "doraverse": 4
+          },
+          "why": "複数の生成AIの機能を1か所にまとめる、法人向けのものを選びました"
+        },
+        {
           "label": "文章仕事全般を軽くしたい",
-          "scores": { "chatgpt": 3, "claude": 2, "doraverse": 1 },
+          "scores": {
+            "chatgpt": 3,
+            "claude": 2,
+            "doraverse": 1
+          },
           "why": "特定の帳票より、汎用の道具が合うと判断しました"
         }
       ]
     },
-
     {
       "id": "freq",
       "q": "どのくらいの頻度で使いそうですか。",
@@ -212,7 +333,6 @@
         }
       ]
     },
-
     {
       "id": "confidential",
       "q": "扱う情報に、社外に出せないものは含まれますか。",
@@ -231,7 +351,6 @@
         }
       ]
     },
-
     {
       "id": "existing",
       "q": "すでに契約しているAIサービスはありますか。",
@@ -248,7 +367,6 @@
       ]
     }
   ],
-
   "tools": {
     "chatgpt": {
       "name": "ChatGPT",
@@ -276,8 +394,8 @@
     },
     "notta-memo": {
       "name": "Notta Memo",
-      "slug": "ai-gijiroku-memo-jutsu",
-      "blurb": "会議の音声を文字に起こすところを任せる道具です。",
+      "slug": "ai-voice-recorder-hikaku",
+      "blurb": "録音から文字起こし・要約までをまとめて任せる録音機器です。",
       "aff": "notta-memo"
     },
     "notta-brain": {
@@ -313,7 +431,7 @@
     "doraverse": {
       "name": "Doraverse",
       "slug": "doraverse-office-koritsuka",
-      "blurb": "見積書や請求書といった帳票まわりの事務向けです。",
+      "blurb": "複数の生成AIの機能を1か所にまとめて使う、法人向けのサービスです。",
       "aff": "doraverse"
     },
     "canva": {
@@ -336,7 +454,7 @@
     },
     "miricanvas": {
       "name": "MiriCanvas",
-      "slug": "irusiru-ai-slide-tsukurikata",
+      "slug": "miricanvas-tsukaikata",
       "blurb": "テンプレートから短時間で資料を仕上げたいときに。",
       "aff": "miricanvas"
     },

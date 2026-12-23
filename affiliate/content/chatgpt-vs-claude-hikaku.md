@@ -184,6 +184,8 @@ Claudeのモデルについては[Claude Opus 5の特徴](https://petrichot.com/
 
 なお、どちらを使う場合でも、入力する内容には注意が必要です。仕事の情報を入れる前に[AIと個人情報の扱い](https://petrichot.com/ai-to-privacy-kojinjouhou/)を確認しておいてください。
 
+ほかのAIも含めて選ぶときは[AIチャットを選ぶ観点｜機能名に頼らない比べ方](/ai-chat-erabikata-kanten/)、両方を使い続けるときは[複数のAIを併用するときの運用のしかた](/ai-heiyou-unyou/)が参考になります。
+
 ## まとめ
 
 - 比較表の項目の大半は、自分の使い方に関係ない。**いちばん頻繁にやる作業**で選ぶ
