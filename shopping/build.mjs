@@ -11,6 +11,8 @@ import {
   recorderPath
 } from "./ai-recorder.mjs";
 
+import { activeGuides, createGuidePage, guideCss, guideLinkKeys, guidePath, guideShelf, shelfCss } from "./guides.mjs";
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(here, "..");
 const outputRoot = path.join(projectRoot, "dist", "shopping");
@@ -990,6 +992,8 @@ const hubBody = `
       </div>
     </section>
 
+    ${guideShelf()}
+
     <section class="section section-soft">
       <div class="container">
         <p class="eyebrow">Editorial promise</p>
@@ -1333,7 +1337,8 @@ const hubHtml = shell({
   description: "仕事と学びのデジタル道具を、ランキングではなく失敗回避から考えるPetrichorの買い物ガイド。AIレコーダーの必要度と3年総額を診断できます。",
   canonical: hubCanonical,
   body: hubBody,
-  jsonLd: hubJsonLd
+  jsonLd: hubJsonLd,
+  pageCss: shelfCss
 });
 
 const articleHtml = shell({
@@ -1366,12 +1371,24 @@ await writeFile(path.join(outputRoot, "index.html"), hubHtml, "utf8");
 await writeFile(path.join(articleOutput, "index.html"), articleHtml, "utf8");
 await writeFile(path.join(recorderOutput, "index.html"), recorderHtml, "utf8");
 
+for (const g of activeGuides) {
+  const page = createGuidePage(g, {
+    siteUrl,
+    cta,
+    disclosureHtml: disclosure({ hasAffiliateLink: guideLinkKeys(g).some((key) => linkFor(key).isAffiliate), hasRakutenButtons: true })
+  });
+  const dir = path.join(outputRoot, g.slug);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, "index.html"), shell({ ...page, pageCss: guideCss, pageScript: page.script }), "utf8");
+}
+
 // robots.txt が /shopping/sitemap.xml を指しているので、必ずここで生成する。
 // 記事を追加したらこの配列に足すこと(足し忘れは check.mjs が検出する)。
 const sitemapEntries = [
   { loc: hubCanonical, priority: "0.9" },
   { loc: recorderPage.canonical, priority: "0.9" },
-  { loc: articleCanonical, priority: "0.8" }
+  { loc: articleCanonical, priority: "0.8" },
+  ...activeGuides.map((g) => ({ loc: siteUrl + guidePath(g), priority: "0.8" }))
 ];
 const lastmod = new Date().toISOString().slice(0, 10);
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

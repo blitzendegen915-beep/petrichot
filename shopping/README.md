@@ -81,3 +81,11 @@ rtk proxy node shopping/check.mjs
 - 録音前の同意、学校・勤務先の規定、保存先、AI学習条件を購入より先に確認します。
 - 広告・PR表示はページ上部と楽天リンクの近くに残します。
 - スマートフォンとデスクトップの両方で、診断、計算、キーボード操作、横スクロールを確認します。
+
+## 購入前ガイドの追加(guides.mjs)
+
+- `guides.mjs` の `GUIDES` に1件足すと、ページ・一覧・sitemap・`check.mjs` の点検にまとめて反映される。
+- `published: false` は公開されない。オーナーの承認後に `true` へ変える。
+- 下書きの確認: `SHOPPING_PREVIEW=1 node shopping/build.mjs && SHOPPING_PREVIEW=1 node shopping/check.mjs`
+- 楽天リンクは `links.json` の各キーに、楽天が生成したHTMLをそのまま入れる(空なら通常検索)。
+- 出典は `ops/guides-source-ledger.md` に残す。

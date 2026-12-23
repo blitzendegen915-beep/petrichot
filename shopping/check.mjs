@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { activeGuides, guideLinkKeys, guidePath } from "./guides.mjs";
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outputRoot = path.resolve(here, "..", "dist", "shopping");
 const links = JSON.parse(await readFile(path.join(here, "links.json"), "utf8"));
@@ -48,7 +50,15 @@ const files = [
       "carry-on-measurement-guide-1200.webp"
     ],
     linkKeys: ["featured", "lightweight", "expandable"]
-  }
+  },
+  ...activeGuides.map((g) => ({
+    path: path.join(outputRoot, g.slug, "index.html"),
+    required: [
+      `rel="canonical" href="https://petrichot.com${guidePath(g)}"`,
+      'id="guide-form"', "買わなくてよい人", "入力内容は送信・保存しません", "実機レビューではなく"
+    ],
+    linkKeys: guideLinkKeys(g)
+  }))
 ];
 
 function assertLinkConfiguration(html, file) {
