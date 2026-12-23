@@ -61,7 +61,14 @@ function splitTitle(title) {
   return m ? { main: m[1], sub: m[2] } : { main: title, sub: "" };
 }
 
-function html({ title, category }) {
+// 記事専用の絵(static/eyecatch/<slug>-1360.webp)があれば、右側に斜めに切って置く。
+function pictureData(slug) {
+  const f = path.join(HERE, "static", "eyecatch", `${slug}-1360.webp`);
+  return fs.existsSync(f) ? `data:image/webp;base64,${fs.readFileSync(f).toString("base64")}` : "";
+}
+
+function html({ slug, title, category }) {
+  const pic = pictureData(slug);
   const { main, sub } = splitTitle(title);
   return `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
@@ -111,8 +118,18 @@ function html({ title, category }) {
   }
   .site { font-size: 30px; font-weight: 700; letter-spacing: 0.06em; }
   .host { font-family: "Space Grotesk", sans-serif; font-size: 24px; color: #a9c3ff; letter-spacing: 0.04em; }
+  .pic {
+    position: absolute; right: 0; top: 0; width: 640px; height: 630px;
+    background-size: cover; background-position: center;
+    clip-path: polygon(21% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .has-pic .title { right: 600px; }
+  .has-pic .title .sub { font-size: 28px; }
+  .has-pic .foot { right: 620px; }
+  .has-pic .host, .has-pic .slab { display: none; }
 </style></head>
-<body>
+<body class="${pic ? "has-pic" : ""}">
+  ${pic ? `<div class="pic" style="background-image:url(${pic})"></div>` : ""}
   <div class="lines"></div><div class="slab"></div><div class="slab inner"></div>
   <div class="bar"></div>
   ${category ? `<div class="cat">${escapeHtml(category)}</div>` : ""}
@@ -126,12 +143,14 @@ const FIT_SCRIPT = () => {
   const h = document.getElementById("t");
   const box = h.closest(".title");
   const block = h.parentElement;
-  for (let size = 72; size >= 44; size -= 2) {
+  const min = document.body.classList.contains("has-pic") ? 34 : 44;
+  const most = min === 34 ? 5 : 3;
+  for (let size = min === 34 ? 60 : 72; size >= min; size -= 2) {
     h.style.fontSize = `${size}px`;
     const lines = Math.round(h.getBoundingClientRect().height / (size * 1.36));
-    if (lines <= 3 && block.getBoundingClientRect().height <= box.clientHeight) return size;
+    if (lines <= most && block.getBoundingClientRect().height <= box.clientHeight) return size;
   }
-  return 44;
+  return min;
 };
 
 async function main() {

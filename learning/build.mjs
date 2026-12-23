@@ -729,6 +729,16 @@ function eyecatchPalette(category) {
   return EYECATCH_PALETTE[cls] || { main: "var(--accent)", soft: "var(--accent-soft)" };
 }
 
+// 記事専用の絵があれば使う。画像は affiliate/static/eyecatch/ にまとめて置く(3サイト同一ドメイン)。
+const EYECATCH_DIR = path.join(LEARNING_DIR, "..", "affiliate", "static", "eyecatch");
+function eyecatchHtml(article, place) {
+  const has = [1360, 720].every((w) => fs.existsSync(path.join(EYECATCH_DIR, `${article.slug}-${w}.webp`)));
+  if (!has) return article.eyecatchSvg;
+  const url = (w) => `/static/eyecatch/${article.slug}-${w}.webp`;
+  const hero = place === "hero";
+  return `<img class="eyecatch-img" src="${url(hero ? 1360 : 720)}" srcset="${url(720)} 720w, ${url(1360)} 1360w" sizes="${hero ? "(max-width: 720px) 100vw, 680px" : "(max-width: 700px) 100vw, 460px"}" width="1360" height="765" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+
 function generateEyecatch(slug, category) {
   const rand = mulberry32(hashStr(slug));
   const { main, soft } = eyecatchPalette(category);
@@ -1617,7 +1627,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 }
 .card-eyecatch {
   width: 100%;
-  height: 132px;
+  height: 150px;
   overflow: hidden;
   background: var(--surface-2);
   border-bottom: 1px solid var(--border);
@@ -1629,6 +1639,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
   width: 100%;
   height: 100%;
 }
+.eyecatch-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.eyecatch-hero:has(.eyecatch-img) { height: auto; max-height: none; aspect-ratio: 16 / 9; }
 .article-card:hover .card-eyecatch .eyecatch-svg { transform: scale(1.03); }
 .card-eyecatch .eyecatch-svg { transition: transform 0.3s ease; }
 .card-body {
@@ -2439,7 +2451,7 @@ function renderArticlePage(article) {
       <span class="chip chip-cat ${categoryChipClass(article.category)}">${escapeHtml(article.category)}</span>
       ${tagsHtml}
     </div>
-    <div class="eyecatch-hero">${article.eyecatchSvg}</div>
+    <div class="eyecatch-hero">${eyecatchHtml(article, "hero")}</div>
     ${article.bodyHtml}
     ${renderCourseBridge()}
   </article>
@@ -2512,7 +2524,7 @@ function renderBlogIndex(articles, courses) {
         .map(
       (a) => `<li class="article-card">
         <a class="card-link" href="${articlePath(a.slug)}">
-          <div class="card-eyecatch">${a.eyecatchSvg}</div>
+          <div class="card-eyecatch">${eyecatchHtml(a, "card")}</div>
           <div class="card-body">
             <div class="card-top">
               <span class="chip chip-cat ${categoryChipClass(a.category)}">${escapeHtml(a.category)}</span>
