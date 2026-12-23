@@ -18,7 +18,7 @@ const CHECKED = "2026年12月23日";
 const GUIDES = [
   {
     slug: "mobile-battery-flight-check",
-    published: false,
+    published: true,
     group: "持ち歩く",
     title: "モバイルバッテリーの選び方｜飛行機に持ち込めるかをWhで計算",
     short: "モバイルバッテリー",
@@ -55,7 +55,7 @@ const GUIDES = [
   },
   {
     slug: "web-meeting-mic-check",
-    published: false,
+    published: true,
     group: "会議・録音",
     title: "Web会議のマイクは必要？｜1分で分かる選び方",
     short: "Web会議のマイク",
@@ -89,7 +89,7 @@ const GUIDES = [
   },
   {
     slug: "ai-study-laptop-check",
-    published: false,
+    published: true,
     group: "仕事と学びの机",
     title: "AI・学習用ノートPCの選び方｜買い替えが必要か1分で判定",
     short: "AI・学習用ノートPC",
@@ -124,7 +124,7 @@ const GUIDES = [
   },
   {
     slug: "mobile-monitor-check",
-    published: false,
+    published: true,
     group: "仕事と学びの机",
     title: "モバイルモニターの選び方｜USB-Cで映るか買う前に判定",
     short: "モバイルモニター",
@@ -157,7 +157,7 @@ const GUIDES = [
   },
   {
     slug: "usb-c-charger-watt-check",
-    published: false,
+    published: true,
     group: "持ち歩く",
     title: "USB-C充電器の選び方｜必要なW数を計算する",
     short: "USB-C充電器",
@@ -193,7 +193,7 @@ const GUIDES = [
   },
   {
     slug: "external-ssd-capacity-check",
-    published: false,
+    published: true,
     group: "仕事と学びの机",
     title: "外付けSSDの容量の選び方｜必要なGBを計算する",
     short: "外付けSSD",
