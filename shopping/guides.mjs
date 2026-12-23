@@ -410,6 +410,7 @@ export const guideCss = `
 .guide-result p, .guide-result li { color: #dbe5ff; }
 .guide-result .rakuten-link-block span, .guide-result .rakuten-affiliate-source a { color: #dbe5ff; }
 .guide-result .button-warm span { color: #fff; }
+.guide-result .rakuten-affiliate-source { border-color: transparent; background: var(--warm-dark); }
 @media (prefers-reduced-motion: no-preference) { .guide-result { animation: mo-item 0.5s cubic-bezier(0.22, 1, 0.36, 1); } }
 @media (max-width: 620px) { .guide-options { grid-template-columns: 1fr; } .comparison { min-width: 560px; } }
 `;
