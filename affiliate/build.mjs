@@ -11,6 +11,7 @@ import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, ADS_TXT, adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
 import { TOOLS } from "./tools.mjs";
+import { ZUKAN, ZUKAN_CATEGORIES, ZUKAN_CHECKED } from "./ai-zukan.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1636,6 +1637,33 @@ code {
 }
 .sd-again { margin-top: 0.4rem; }
 
+.zk-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2.5rem; }
+.zk-nav a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.9rem; font-size: 0.88rem; font-weight: 600; line-height: 1.5;
+  color: var(--fg); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.zk-nav a:hover, .zk-nav a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.zk-nav span { font-family: var(--font-display); font-size: 0.78rem; color: var(--muted); }
+.zk-group { margin: 0 0 3rem; scroll-margin-top: 5.5rem; }
+.zk-group h2 { margin-bottom: 0.4rem; }
+.zk-lead { margin: 0 0 1.2rem; color: var(--muted); font-size: 0.95rem; }
+.zk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.zk-item {
+  display: flex; flex-direction: column; margin: 0; padding: 1.1rem 1.2rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  scroll-margin-top: 5.5rem; transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.zk-item:hover { border-color: var(--accent); }
+.zk-item:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.zk-item h3 { margin: 0 0 0.45rem; font-size: 1.05rem; line-height: 1.5; }
+.zk-maker { margin-left: 0.5rem; font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+.zk-item p { margin: 0; font-size: 0.92rem; line-height: 1.8; }
+.zk-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin-top: auto !important; padding-top: 0.6rem; }
+.zk-links a { padding: 0.25rem 0; font-weight: 600; }
+
 figure.diagram {
   margin: 1.8rem 0;
   padding: 1.1rem 1rem 0.9rem;
@@ -2340,6 +2368,7 @@ ${ogImage ? `<meta name="twitter:image" content="${ogImage}">\n` : ""}${renderJs
       <div class="site-menu-nav">
         <a class="site-menu-link" href="${TOOLS_URL}"><span>ツール</span><small>一覧を見る</small></a>
         <a class="site-menu-link" href="${SHINDAN_URL}"><span>ツール診断</span><small>選び方を整理</small></a>
+        <a class="site-menu-link" href="${ZUKAN_URL}"><span>AIツール図鑑</span><small>用途から探す</small></a>
       </div>
     </nav>
   </div>
@@ -2730,7 +2759,7 @@ function renderPetrichorJourney() {
 // トップは記事一覧が主役なので、ツールは名前だけ並べて専用ページ(/tools/)へ送る。
 // カード全展開は /tools/ 側にあり、トップに置くと重複するため。
 function renderToolsBand() {
-  const names = ["AIツール診断", ...TOOLS.map((t) => t.title)];
+  const names = ["AIツール診断", "AIツール図鑑", ...TOOLS.map((t) => t.title)];
   return `
 <section class="tools-band">
   <div class="tools-band-inner">
@@ -2782,7 +2811,7 @@ ${ARTICLE_SEARCH_SCRIPT}`;
 
   return pageShell({
     title: page > 1 ? `記事一覧 ${page}ページ目` : "AIツールの比較・使い方・選び方",
-    description: CONFIG.description,
+    description: page > 1 ? `${CONFIG.siteName}の記事一覧、${page}ページ目です。${CONFIG.description}` : CONFIG.description,
     canonical,
     ogType: "website",
     bodyHtml: body,
@@ -2790,6 +2819,14 @@ ${ARTICLE_SEARCH_SCRIPT}`;
     disclosureScope: "site",
   });
 }
+
+const CATEGORY_DESC = {
+  "AIをはじめて学ぶ": "生成AIの仕組み、指示文の書き方、個人情報や著作権の注意点など、はじめてAIを使う人に向けた基礎の記事をまとめています。",
+  "業務効率化": "メール、議事録、資料作り、問い合わせ対応など、仕事の作業をAIで軽くする手順と、任せないほうがよいことをまとめています。",
+  "ツール比較": "ChatGPT、Claude、Geminiをはじめ、AIツールの違いと選び方を、用途ごとに比べた記事をまとめています。",
+  "デザイン": "画像生成やバナー、図解作りにAIを使う方法と、仕事で使う前に確かめることをまとめています。",
+  "AI企業を知る": "OpenAI、Anthropic、Googleなど、AIを作っている会社の成り立ちと特徴をまとめています。",
+};
 
 const CATEGORY_EN = {
   "AIをはじめて学ぶ": "Basics",
@@ -2800,6 +2837,7 @@ const CATEGORY_EN = {
 };
 
 const SHINDAN_URL = `${CONFIG.baseUrl}${CONFIG.blogPath}/shindan/`;
+const ZUKAN_URL = `${CONFIG.baseUrl}${CONFIG.blogPath}/zukan/`;
 const TOOLS_URL = `${CONFIG.baseUrl}${CONFIG.blogPath}/tools/`;
 const SHOPPING_URL = `${CONFIG.baseUrl}/shopping/`;
 const LEARNING_URL = `${CONFIG.baseUrl}/learning/`;
@@ -3020,6 +3058,19 @@ function renderShindanPage() {
   const tools = {};
   for (const [id, t] of Object.entries(data.tools)) {
     if (isPaused(id)) continue;
+    // 図鑑だけに載せている道具。解説記事がないので、図鑑の該当箇所と公式サイトへ送る。
+    if (t.zukan) {
+      const z = ZUKAN.find((x) => x.id === t.zukan);
+      if (!z) throw new Error(`shindan.json の ${id} が ai-zukan.mjs にありません`);
+      tools[id] = {
+        name: z.name,
+        blurb: z.desc,
+        url: `${ZUKAN_URL}#${z.id}`,
+        more: "AIツール図鑑で見る",
+        cta: `<div class="aff-cta"><a class="aff-btn" href="${escapeHtml(z.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(z.name)} 公式サイト</a></div>`,
+      };
+      continue;
+    }
     tools[id] = {
       name: t.name,
       blurb: t.blurb,
@@ -3060,6 +3111,7 @@ function renderShindanPage() {
     <div id="sd-out"></div>
     <div id="sd-advice"></div>
     <p class="sd-note">この結果は、選んだ回答に近い用途のツールを並べたものです。実際の使い勝手、料金、機能は変更されることがあるため、契約前に必ず公式サイトで確認してください。ここでは使い心地までは判断できません。</p>
+    <p class="sd-more"><a href="${ZUKAN_URL}">ほかの道具もAIツール図鑑で探す</a></p>
     <button type="button" class="sd-again" id="sd-again">もう一度診断する</button>
   </div>
 
@@ -3201,7 +3253,7 @@ function renderShindanPage() {
       var more = el("p", "sd-more");
       var a = document.createElement("a");
       a.href = t.url;
-      a.textContent = t.name + "の解説を読む";
+      a.textContent = t.more || t.name + "の解説を読む";
       more.appendChild(a);
       card.appendChild(more);
       if (t.cta) {
@@ -3255,7 +3307,7 @@ function renderShindanPage() {
   return pageShell({
     title: data.title,
     description:
-      "用途を選ぶと、その用途に合わせた質問に進みます。文章作成・議事録・資料作り・画像生成・調べもの・プログラム・事務から、条件に合う候補と、そう判断した理由を示します。",
+      "用途を選ぶと、その用途に合わせた質問に進みます。文章、議事録、資料、画像、動画、音声、自動化、アプリ作り、論文や授業などから、条件に合う候補と、そう判断した理由を示します。",
     canonical: SHINDAN_URL,
     ogType: "website",
     bodyHtml: body,
@@ -3264,6 +3316,66 @@ function renderShindanPage() {
       "@type": "WebPage",
       name: data.title,
       url: SHINDAN_URL,
+    },
+    disclosureScope: "site",
+  });
+}
+
+// AIツール図鑑。用途ごとの一覧で、データは ai-zukan.mjs にある。
+function renderZukanPage() {
+  const official = (t) => {
+    const link = t.aff && LINKS[t.aff];
+    if (link?.paused) return "";
+    if (link?.url) return `<a href="${escapeHtml(link.url)}" rel="sponsored nofollow noopener" target="_blank">公式サイト（広告）</a>`;
+    return t.url ? `<a href="${escapeHtml(t.url)}" rel="nofollow noopener" target="_blank">公式サイト</a>` : "";
+  };
+  const groups = ZUKAN_CATEGORIES.map((c) => ({ ...c, list: ZUKAN.filter((t) => t.cat === c.id) }));
+  const body = `
+<main id="main" class="wide">
+  <section class="hero hero-sub">
+    <h1>AIツール図鑑</h1>
+    <p class="hero-en">AI Tool Index</p>
+    <p class="hero-lead">「こういうAIがある」を、用途から探せる一覧です。公式サイトや公式発表で用途を確かめたものだけを載せています。優劣は付けていません。</p>
+    <p class="hero-count">${ZUKAN.length}件 ・ ${escapeHtml(formatDateJa(ZUKAN_CHECKED))}確認</p>
+    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">どれか迷ったら → AIツール診断</a></p>
+  </section>
+  <nav class="zk-nav" aria-label="用途から探す">
+    ${groups.map((g) => `<a href="#cat-${g.id}">${escapeHtml(g.name)}<span>${g.list.length}</span></a>`).join("\n    ")}
+  </nav>
+  ${groups.map((g) => `
+  <section class="zk-group" id="cat-${g.id}">
+    <h2>${escapeHtml(g.name)}</h2>
+    <p class="zk-lead">${escapeHtml(g.lead)}</p>
+    <ul class="zk-list">
+      ${g.list.map((t) => `<li class="zk-item" id="${t.id}">
+        <h3>${escapeHtml(t.name)}${t.maker ? `<span class="zk-maker">${escapeHtml(t.maker)}</span>` : ""}</h3>
+        <p>${escapeHtml(t.desc)}</p>
+        <p class="zk-links">${[t.slug ? `<a href="${articleUrl(t.slug)}">解説を読む</a>` : "", official(t)].filter(Boolean).join("")}</p>
+      </li>`).join("\n      ")}
+    </ul>
+  </section>`).join("")}
+  <section class="zk-group">
+    <h2>使い始める前に確かめること</h2>
+    <ul>
+      <li>料金、無料で使える範囲、日本語への対応は変わります。登録の前に公式サイトで確認してください。</li>
+      <li>作った画像、動画、音声を仕事で使うなら、商用利用の条件を利用規約で確認してください。プランによって違う場合があります。</li>
+      <li>会社の資料や個人情報は、データの扱いを確かめるまで入れないでください。見る場所は<a href="${articleUrl("ai-riyoukiyaku-yomikata")}">利用規約の読み方の記事</a>にまとめています。</li>
+    </ul>
+  </section>
+</main>`;
+  return pageShell({
+    title: "AIツール図鑑｜用途から探せる一覧",
+    description: `動画、画像、資料、アプリ作り、自動化、論文、音声など、用途ごとに${ZUKAN.length}件のAIツールを短い説明と公式サイトへのリンクで一覧にしました。`,
+    canonical: ZUKAN_URL,
+    ogType: "website",
+    bodyHtml: body,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "AIツール図鑑",
+      url: ZUKAN_URL,
+      numberOfItems: ZUKAN.length,
+      itemListElement: ZUKAN.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `${ZUKAN_URL}#${t.id}` })),
     },
     disclosureScope: "site",
   });
@@ -3314,7 +3426,7 @@ function renderToolsIndex() {
   <section class="hero hero-sub">
     <h1>ツール</h1>
     <p class="hero-lead">読むだけで終わらせず、その場で判断できるように作った道具です。入力はすべてブラウザ内で処理され、送信されません。</p>
-    <p class="hero-count">${TOOLS.length + 1}件</p>
+    <p class="hero-count">${TOOLS.length + 2}件</p>
   </section>
   <ul class="article-grid">
     ${TOOLS.map((t) => `
@@ -3327,7 +3439,13 @@ function renderToolsIndex() {
     <li class="article-card">
       <a href="${SHINDAN_URL}">
         <h2>AIツール診断</h2>
-        <p>4つの質問に答えるだけで、用途に合ったAIツールを絞り込めます。</p>
+        <p>5つの質問に答えると、用途に合ったAIツールの候補と、そう判断した理由が出ます。</p>
+      </a>
+    </li>
+    <li class="article-card">
+      <a href="${ZUKAN_URL}">
+        <h2>AIツール図鑑</h2>
+        <p>動画、画像、資料、自動化など、用途ごとに${ZUKAN.length}件のAIツールを短い説明で並べています。</p>
       </a>
     </li>
   </ul>
@@ -3450,6 +3568,7 @@ function renderSitemap(articles, tagNames, categoryNames, pagedUrls = []) {
     ...(BLOG_INDEX_URL !== SITE_ROOT_URL ? [{ loc: BLOG_INDEX_URL }] : []),
     { loc: SHINDAN_URL },
     { loc: TOOLS_URL },
+    { loc: ZUKAN_URL, lastmod: ZUKAN_CHECKED },
     { loc: SHOPPING_URL },
     { loc: LEARNING_URL },
     ...TOOLS.map((t) => ({ loc: toolUrl(t.slug) })),
@@ -3549,7 +3668,7 @@ function build() {
         pagedOutPath(outDir, page),
         renderTaxonomyPage({
           heading: `タグ: ${tag}`,
-          description: `「${tag}」に関する記事一覧`,
+          description: `「${tag}」に関する記事の一覧です。${list.length}本の解説から、知りたいことに近いものを選べます。${page > 1 ? `（${page}ページ目）` : ""}`,
           canonical: pagedUrl(base, page),
           baseUrl: base,
           articles: pageArticles,
@@ -3572,7 +3691,7 @@ function build() {
         pagedOutPath(outDir, page),
         renderTaxonomyPage({
           heading: category,
-          description: `「${category}」の記事をまとめています。`,
+          description: `${CATEGORY_DESC[category] || `「${category}」の記事をまとめています。`}${page > 1 ? `（${page}ページ目）` : ""}`,
           canonical: pagedUrl(base, page),
           baseUrl: base,
           articles: pageArticles,
@@ -3603,6 +3722,7 @@ function build() {
 
   const shindanHtml = renderShindanPage();
   if (shindanHtml) writeFile(path.join(BLOG_OUT_DIR, "shindan", "index.html"), shindanHtml);
+  writeFile(path.join(BLOG_OUT_DIR, "zukan", "index.html"), renderZukanPage());
   writeFile(path.join(BLOG_OUT_DIR, "tools", "index.html"), renderToolsIndex());
   for (const tool of TOOLS) {
     writeFile(path.join(BLOG_OUT_DIR, "tools", tool.slug, "index.html"), renderToolPage(tool));

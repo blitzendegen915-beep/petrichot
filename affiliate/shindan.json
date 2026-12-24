@@ -6,7 +6,8 @@
     "scores はツールの候補順位に効く。用途の対応づけなので、記事で扱っている位置づけの範囲に留めること。",
     "advice は順位に効かせず、結果画面の注意書きにだけ使う。",
     "料金・機能・データの扱いを順位の条件に使わないこと。改定されるうえ、",
-    "こちらが確かめずに書けばそれは推測になる。"
+    "こちらが確かめずに書けばそれは推測になる。",
+    "tools の {zukan: ID} は、名前と説明を ai-zukan.mjs から取る。公式サイトで用途を確かめたものだけを置く。"
   ],
   "questions": [
     {
@@ -30,6 +31,14 @@
           "value": "image"
         },
         {
+          "label": "動画を作る・編集する",
+          "value": "video"
+        },
+        {
+          "label": "音声・音楽を作る",
+          "value": "audio"
+        },
+        {
           "label": "調べもの・情報収集",
           "value": "research"
         },
@@ -40,6 +49,18 @@
         {
           "label": "見積書・請求書などの事務",
           "value": "office"
+        },
+        {
+          "label": "くり返しの作業を自動にする",
+          "value": "auto"
+        },
+        {
+          "label": "アプリやサイトを作る",
+          "value": "build"
+        },
+        {
+          "label": "論文・授業・勉強に使う",
+          "value": "study"
         }
       ]
     },
@@ -144,7 +165,8 @@
           "label": "構成が思いつかない",
           "scores": {
             "irusiru": 4,
-            "miricanvas": 1
+            "miricanvas": 1,
+            "gamma": 2
           },
           "why": "内容の骨組みから作らせる用途を優先しました"
         },
@@ -161,9 +183,19 @@
           "scores": {
             "miricanvas": 4,
             "canva": 2,
-            "irusiru": 1
+            "irusiru": 1,
+            "gamma": 2
           },
           "why": "テンプレートから短時間で仕上げる進め方を想定しました"
+        },
+        {
+          "label": "調べものから資料まで、まとめて任せたい",
+          "scores": {
+            "genspark": 4,
+            "skywork": 3,
+            "manus": 3
+          },
+          "why": "調査と資料作りを続けて頼めるものを並べました"
         }
       ]
     },
@@ -198,6 +230,30 @@
             "miricanvas": 2
           },
           "why": "素材とレイアウトを組み合わせる作業が主だと判断しました"
+        },
+        {
+          "label": "ロゴや、拡大して使う画像",
+          "scores": {
+            "recraft": 4,
+            "lovart": 3
+          },
+          "why": "ベクター画像やロゴ作りを案内している道具を選びました"
+        },
+        {
+          "label": "文章の内容を図解にしたい",
+          "scores": {
+            "napkin": 4,
+            "canva": 2
+          },
+          "why": "文章から図を起こす道具を優先しました"
+        },
+        {
+          "label": "ネット販売の商品写真",
+          "scores": {
+            "photoroom": 4,
+            "canva": 1
+          },
+          "why": "商品写真を整える用途に合わせました"
         }
       ]
     },
@@ -248,7 +304,8 @@
         {
           "label": "書いている最中の補完",
           "scores": {
-            "github-copilot": 4
+            "github-copilot": 4,
+            "cursor": 2
           },
           "why": "エディタの中で動くものを優先しました"
         },
@@ -312,6 +369,236 @@
             "doraverse": 1
           },
           "why": "特定の帳票より、汎用の道具が合うと判断しました"
+        }
+      ]
+    },
+    {
+      "id": "video-need",
+      "showIf": {
+        "use": [
+          "video"
+        ]
+      },
+      "q": "動画づくりで、やりたいことに近いのはどれですか。",
+      "options": [
+        {
+          "label": "文章や画像から、新しい映像を作りたい",
+          "scores": {
+            "muse": 3,
+            "kling": 3,
+            "runway": 2,
+            "flow": 2
+          },
+          "why": "映像そのものを生成する道具を並べました"
+        },
+        {
+          "label": "長い動画を、短い動画に切り出したい",
+          "scores": {
+            "opusclip": 4,
+            "vrew": 2,
+            "capcut": 2
+          },
+          "why": "手元の動画から見どころを取り出す作業を優先しました"
+        },
+        {
+          "label": "記事や台本を、音声付きの動画にしたい",
+          "scores": {
+            "fliki": 4,
+            "invideo": 3
+          },
+          "why": "文章を出発点にできる道具を選びました"
+        },
+        {
+          "label": "顔を出さずに、人が話す解説動画を作りたい",
+          "scores": {
+            "heygen": 4,
+            "fliki": 1
+          },
+          "why": "アバターが話す動画を作れるものを優先しました"
+        },
+        {
+          "label": "撮った動画に字幕を付けて編集したい",
+          "scores": {
+            "vrew": 4,
+            "descript": 3,
+            "capcut": 3
+          },
+          "why": "文字起こしや字幕を使った編集を想定しました"
+        }
+      ]
+    },
+    {
+      "id": "audio-need",
+      "showIf": {
+        "use": [
+          "audio"
+        ]
+      },
+      "q": "音で作りたいものは、どれに近いですか。",
+      "options": [
+        {
+          "label": "日本語のナレーション・読み上げ",
+          "scores": {
+            "voicevox": 4,
+            "elevenlabs": 3
+          },
+          "why": "日本語で読み上げられる道具を優先しました"
+        },
+        {
+          "label": "いくつかの言語のナレーション",
+          "scores": {
+            "elevenlabs": 4
+          },
+          "why": "対応する言語の多さを案内しているものを選びました"
+        },
+        {
+          "label": "曲・BGM",
+          "scores": {
+            "suno": 4
+          },
+          "why": "言葉から曲を作る道具を選びました"
+        },
+        {
+          "label": "録った声の聞き取りやすさを直したい",
+          "scores": {
+            "adobe-podcast": 4,
+            "descript": 2
+          },
+          "why": "話し声の録音と編集に向けた道具を選びました"
+        },
+        {
+          "label": "曲から歌や楽器を分けたい",
+          "scores": {
+            "moises": 4
+          },
+          "why": "音を分けて練習に使う道具を選びました"
+        }
+      ]
+    },
+    {
+      "id": "auto-need",
+      "showIf": {
+        "use": [
+          "auto"
+        ]
+      },
+      "q": "自動にしたい作業の作り方は、どれが合いそうですか。",
+      "options": [
+        {
+          "label": "プログラムなしで、アプリどうしをつなぎたい",
+          "scores": {
+            "zapier": 4,
+            "make": 3
+          },
+          "why": "コードを書かずにつなぐ使い方を想定しました"
+        },
+        {
+          "label": "細かい条件まで、自分で作り込みたい",
+          "scores": {
+            "n8n": 4,
+            "make": 2
+          },
+          "why": "コードも使って作り込める道具を優先しました"
+        },
+        {
+          "label": "自社の資料に答えるAIなど、専用のAIを作りたい",
+          "scores": {
+            "dify": 4,
+            "gumloop": 2
+          },
+          "why": "AIエージェントを作って管理する道具を選びました"
+        },
+        {
+          "label": "調査から資料作りまで、まるごと頼みたい",
+          "scores": {
+            "manus": 4,
+            "genspark": 3,
+            "skywork": 2
+          },
+          "why": "手順ごと任せるタイプのAIエージェントを並べました"
+        }
+      ]
+    },
+    {
+      "id": "build-need",
+      "showIf": {
+        "use": [
+          "build"
+        ]
+      },
+      "q": "作り方として、どれが近いですか。",
+      "options": [
+        {
+          "label": "プログラムは書かず、言葉で頼んで作りたい",
+          "scores": {
+            "lovable": 4,
+            "bolt": 3,
+            "v0": 1
+          },
+          "why": "言葉での指示から組み立てる道具を優先しました"
+        },
+        {
+          "label": "画面を見ながら、少しは自分でも直したい",
+          "scores": {
+            "v0": 4,
+            "replit": 3,
+            "bolt": 2
+          },
+          "why": "できたものを開発者のように手直しできる環境を選びました"
+        },
+        {
+          "label": "自分の開発作業を、AIに任せたい",
+          "scores": {
+            "claude-code": 3,
+            "codex": 3,
+            "cursor": 3
+          },
+          "why": "プロジェクトの中で作業を進めるタイプを並べました"
+        }
+      ]
+    },
+    {
+      "id": "study-need",
+      "showIf": {
+        "use": [
+          "study"
+        ]
+      },
+      "q": "どんな場面で使いますか。",
+      "options": [
+        {
+          "label": "手元の資料や教科書を理解したい",
+          "scores": {
+            "gemini-notebook": 4,
+            "claude": 2
+          },
+          "why": "渡した資料をもとに答える使い方を想定しました"
+        },
+        {
+          "label": "論文を探して、根拠を確かめたい",
+          "scores": {
+            "consensus": 4,
+            "elicit": 3,
+            "scispace": 3
+          },
+          "why": "論文を対象にした道具を並べました"
+        },
+        {
+          "label": "論文を読んで、整理したい",
+          "scores": {
+            "scispace": 4,
+            "elicit": 3,
+            "gemini-notebook": 2
+          },
+          "why": "読む作業と文献の整理を優先しました"
+        },
+        {
+          "label": "授業の教材や小テストを作りたい",
+          "scores": {
+            "wayground": 4,
+            "magicschool": 4
+          },
+          "why": "先生の仕事に合わせた道具を選びました"
         }
       ]
     },
@@ -463,6 +750,132 @@
       "slug": "ai-agent-toha-hajimekata",
       "blurb": "受け答えを任せる仕組みを、自分で用意したいときの選択肢です。",
       "aff": "lolipop-ai"
+    },
+    "adobe-podcast": {
+      "zukan": "adobe-podcast"
+    },
+    "bolt": {
+      "zukan": "bolt"
+    },
+    "capcut": {
+      "zukan": "capcut"
+    },
+    "claude-code": {
+      "zukan": "claude-code"
+    },
+    "codex": {
+      "zukan": "codex"
+    },
+    "consensus": {
+      "zukan": "consensus"
+    },
+    "cursor": {
+      "zukan": "cursor"
+    },
+    "descript": {
+      "zukan": "descript"
+    },
+    "dify": {
+      "zukan": "dify"
+    },
+    "elevenlabs": {
+      "zukan": "elevenlabs"
+    },
+    "elicit": {
+      "zukan": "elicit"
+    },
+    "fliki": {
+      "zukan": "fliki"
+    },
+    "flow": {
+      "zukan": "flow"
+    },
+    "gamma": {
+      "zukan": "gamma"
+    },
+    "gemini-notebook": {
+      "zukan": "gemini-notebook"
+    },
+    "genspark": {
+      "zukan": "genspark"
+    },
+    "gumloop": {
+      "zukan": "gumloop"
+    },
+    "heygen": {
+      "zukan": "heygen"
+    },
+    "invideo": {
+      "zukan": "invideo"
+    },
+    "kling": {
+      "zukan": "kling"
+    },
+    "lovable": {
+      "zukan": "lovable"
+    },
+    "lovart": {
+      "zukan": "lovart"
+    },
+    "magicschool": {
+      "zukan": "magicschool"
+    },
+    "make": {
+      "zukan": "make"
+    },
+    "manus": {
+      "zukan": "manus"
+    },
+    "moises": {
+      "zukan": "moises"
+    },
+    "muse": {
+      "zukan": "muse"
+    },
+    "n8n": {
+      "zukan": "n8n"
+    },
+    "napkin": {
+      "zukan": "napkin"
+    },
+    "opusclip": {
+      "zukan": "opusclip"
+    },
+    "photoroom": {
+      "zukan": "photoroom"
+    },
+    "recraft": {
+      "zukan": "recraft"
+    },
+    "replit": {
+      "zukan": "replit"
+    },
+    "runway": {
+      "zukan": "runway"
+    },
+    "scispace": {
+      "zukan": "scispace"
+    },
+    "skywork": {
+      "zukan": "skywork"
+    },
+    "suno": {
+      "zukan": "suno"
+    },
+    "v0": {
+      "zukan": "v0"
+    },
+    "voicevox": {
+      "zukan": "voicevox"
+    },
+    "vrew": {
+      "zukan": "vrew"
+    },
+    "wayground": {
+      "zukan": "wayground"
+    },
+    "zapier": {
+      "zukan": "zapier"
     }
   }
 }

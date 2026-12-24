@@ -3,7 +3,7 @@ title: Claude Fable 5.1とChatGPT 6の違い｜仕事別の使い分けを解説
 description: Claude Fable 5.1とChatGPT 6の違いを、公式情報をもとに比較。長時間の開発、文書作成、ブラウザ操作、調査など、仕事に合わせた選び方を整理します。
 slug: fable-5-1-vs-gpt-6
 date: 2026-09-08
-updated: 2026-10-20
+updated: 2026-12-24
 category: ツール比較
 tags: [Claude, Fable 5.1, ChatGPT, GPT-6, AI比較]
 ---
@@ -13,6 +13,8 @@ tags: [Claude, Fable 5.1, ChatGPT, GPT-6, AI比較]
 この記事で扱う「ChatGPT 6」は、OpenAIが公式に使っている製品名ではなく、「ChatGPTで使えるGPT-6世代のモデル」を指す一般的な呼び方です。ここでは、ChatGPT上で選べるGPT-6 Proを指します。OpenAIのヘルプによると、GPT-6 ProはGPT-6 Astraを基盤とするモデルで、Pro、Business、Enterpriseなどの上位プランで使えるとされています。提供範囲は変わるため、最新の状況は公式ページでご確認ください。
 
 一方のClaude Fable 5.1は、AnthropicがClaudeシリーズで提供するFable 5世代のモデルで、2026年9月に公開されたと案内されています。公式ページでは、コーディングと知識労働に向けた、同社の最も高性能なモデルとして説明されています。Pro、Max、Team、Enterpriseの各プランで使えるとされています。
+
+なお、この比較のあとに、AnthropicはClaude Fable 5.2とOpus 5.6を、OpenAIはGPT-6.3 Astraを公開しました。ここで扱うのは一世代前の組み合わせなので、いまの顔ぶれは[AIの強さランキング【2026年12月暫定】｜トップ集団の顔ぶれと見方](/ai-tsuyosa-ranking-2026-10/)で確認してください。仕事の種類に合わせて選ぶ考え方は、新しい世代でも使えます。
 
 つまり、比較する対象は「Claude上のFable 5.1」と「ChatGPT上のGPT-6 Pro」です。どちらも高度な仕事を任せるためのAIですが、得意な運用の形が少し違います。この記事では、ベンチマークの数字だけで勝ち負けを決めるのではなく、仕事の種類に合わせてどう選ぶかを見ていきます。
 

@@ -1,0 +1,297 @@
+{
+  "chatgpt": {
+    "status": 200,
+    "host": "chatgpt.com",
+    "title": "ChatGPT"
+  },
+  "claude": {
+    "status": 403,
+    "host": "claude.ai",
+    "title": ""
+  },
+  "gemini": {
+    "status": 0,
+    "host": "",
+    "title": ""
+  },
+  "muse": {
+    "status": 200,
+    "host": "muse.ai",
+    "title": "Muse — Your Personal AI Agent from Meta"
+  },
+  "manus": {
+    "status": 200,
+    "host": "manus.im",
+    "title": "Manus: Hands On AI"
+  },
+  "genspark": {
+    "status": 403,
+    "host": "www.genspark.ai",
+    "title": ""
+  },
+  "skywork": {
+    "status": 200,
+    "host": "skywork.ai",
+    "title": "Skywork︱The Originator of AI Workspace Agents"
+  },
+  "seedance": {
+    "status": 200,
+    "host": "seed.bytedance.com",
+    "title": "Seedance"
+  },
+  "kling": {
+    "status": 200,
+    "host": "kling.ai",
+    "title": "Kling AI: Next-Gen AI Video &amp; Image Generator"
+  },
+  "higgsfield": {
+    "status": 503,
+    "host": "higgsfield.ai",
+    "title": ""
+  },
+  "runway": {
+    "status": 200,
+    "host": "runway.com",
+    "title": "The generative media platform trusted by the world’s top brands, agencies and studios"
+  },
+  "flow": {
+    "status": 200,
+    "host": "flow.google.com",
+    "title": "Google Flow - AI Creative Studio for Video, Images &amp; Custom Tools"
+  },
+  "vidu": {
+    "status": 200,
+    "host": "www.vidu.com",
+    "title": "AI Video Generator for Text, Image &amp; Reference Videos | Vidu AI"
+  },
+  "invideo": {
+    "status": 200,
+    "host": "invideo.io",
+    "title": "invideo Editor - Create videos without limits"
+  },
+  "fliki": {
+    "status": 200,
+    "host": "fliki.ai",
+    "title": "Fliki - Turn Any Idea Into Video With 2,000+ AI Voices"
+  },
+  "heygen": {
+    "status": 200,
+    "host": "www.heygen.com",
+    "title": "HeyGen: Create AI Videos with Your Personal Avatar"
+  },
+  "opusclip": {
+    "status": 200,
+    "host": "www.opus.pro",
+    "title": "OpusClip: #1 AI video clipping and editing tool"
+  },
+  "descript": {
+    "status": 200,
+    "host": "www.descript.com",
+    "title": "Descript: AI Video &amp; Audio Text-based Editor — Try Free"
+  },
+  "capcut": {
+    "status": 200,
+    "host": "www.capcut.com",
+    "title": "CapCut AI Video Editor: Smart Online Video Editing with Advanced AI Tools"
+  },
+  "vrew": {
+    "status": 200,
+    "host": "vrew.ai",
+    "title": "Vrew: Edit Less, Create More | All-in-One AI Video Editor"
+  },
+  "canva": {
+    "status": 403,
+    "host": "www.canva.com",
+    "title": ""
+  },
+  "midjourney": {
+    "status": 200,
+    "host": "www.midjourney.com",
+    "title": "Midjourney"
+  },
+  "lovart": {
+    "status": 200,
+    "host": "www.lovart.ai",
+    "title": "Lovart – World&#x27;s First AI Design Agent | Create Pro Designs in Minutes"
+  },
+  "recraft": {
+    "status": 200,
+    "host": "www.recraft.ai",
+    "title": "Recraft | AI for designers, creatives, sellers, and teams"
+  },
+  "ideogram": {
+    "status": 200,
+    "host": "ideogram.ai",
+    "title": "Ideogram | AI image generator, editing apps and video models"
+  },
+  "firefly": {
+    "status": 200,
+    "host": "firefly.adobe.com",
+    "title": "Adobe Firefly: Your all-in-one AI creative studio"
+  },
+  "photoroom": {
+    "status": 200,
+    "host": "www.photoroom.com",
+    "title": "The AI Photo and Video Editor for E‑commerce | Photoroom"
+  },
+  "napkin": {
+    "status": 200,
+    "host": "www.napkin.ai",
+    "title": "Napkin AI - Turn Text into AI Diagrams and Visuals"
+  },
+  "irusiru": {
+    "status": 200,
+    "host": "irusiru.jp",
+    "title": "スライド生成AI「イルシル」｜スライド作成・資料作成を自動化"
+  },
+  "miricanvas": {
+    "status": 200,
+    "host": "www.miricanvas.com",
+    "title": "MiriCanvas | Free design tool with unique templates"
+  },
+  "gamma": {
+    "status": 403,
+    "host": "gamma.app",
+    "title": ""
+  },
+  "decktopus": {
+    "status": 200,
+    "host": "www.decktopus.com",
+    "title": "Decktopus AI | AI Presentation Maker, Coach &amp; Analytics"
+  },
+  "lovable": {
+    "status": 403,
+    "host": "lovable.dev",
+    "title": ""
+  },
+  "bolt": {
+    "status": 200,
+    "host": "bolt.new",
+    "title": "Bolt AI builder: Websites, apps &amp; prototypes"
+  },
+  "v0": {
+    "status": 200,
+    "host": "v0.app",
+    "title": "v0 by Vercel - Build Full-Stack Web Apps with AI"
+  },
+  "replit": {
+    "status": 200,
+    "host": "replit.com",
+    "title": "Transform your business and become a Self-Driving Company | Replit"
+  },
+  "github-copilot": {
+    "status": 200,
+    "host": "github.com",
+    "title": "GitHub Copilot · Your AI coding agent · GitHub · GitHub"
+  },
+  "cursor": {
+    "status": 200,
+    "host": "cursor.com",
+    "title": "AI Coding Agent for Building Ambitious Software | Cursor"
+  },
+  "claude-code": {
+    "status": 200,
+    "host": "claude.com",
+    "title": "Claude Code by Anthropic | AI coding agent and assistant"
+  },
+  "codex": {
+    "status": 200,
+    "host": "openai.com",
+    "title": "Codex | AI Coding Partner from OpenAI | OpenAI"
+  },
+  "zapier": {
+    "status": 200,
+    "host": "zapier.com",
+    "title": "Zapier: Automate AI Workflows, Agents, and Apps"
+  },
+  "make": {
+    "status": 200,
+    "host": "www.make.com",
+    "title": "AI Workflow Automation Software &amp; Tools | Make"
+  },
+  "n8n": {
+    "status": 200,
+    "host": "n8n.io",
+    "title": "AI Workflow Automation Platform - n8n"
+  },
+  "dify": {
+    "status": 200,
+    "host": "dify.ai",
+    "title": "Dify - AI Agent Management Platform That Puts You in Control"
+  },
+  "gumloop": {
+    "status": 200,
+    "host": "www.gumloop.com",
+    "title": "Gumloop: The enterprise AI agent platform"
+  },
+  "perplexity": {
+    "status": 200,
+    "host": "www.perplexity.ai",
+    "title": "Perplexity"
+  },
+  "gemini-notebook": {
+    "status": 200,
+    "host": "notebook.google.com",
+    "title": "Gemini Notebook"
+  },
+  "elicit": {
+    "status": 200,
+    "host": "elicit.com",
+    "title": "Elicit — AI for research &amp; strategy"
+  },
+  "consensus": {
+    "status": 200,
+    "host": "consensus.app",
+    "title": "Consensus: AI for Research"
+  },
+  "scispace": {
+    "status": 403,
+    "host": "scispace.com",
+    "title": ""
+  },
+  "exa": {
+    "status": 200,
+    "host": "exa.ai",
+    "title": "Exa | Search API for AI Agents — Real-Time Web Data"
+  },
+  "magicschool": {
+    "status": 403,
+    "host": "www.magicschool.ai",
+    "title": ""
+  },
+  "wayground": {
+    "status": 202,
+    "host": "wayground.com",
+    "title": ""
+  },
+  "elevenlabs": {
+    "status": 200,
+    "host": "elevenlabs.io",
+    "title": "Free AI Voice Generator &amp; Voice Agents Platform | ElevenLabs"
+  },
+  "voicevox": {
+    "status": 200,
+    "host": "voicevox.hiroshiba.jp",
+    "title": "VOICEVOX | 無料のテキスト読み上げ・歌声合成ソフトウェア"
+  },
+  "suno": {
+    "status": 200,
+    "host": "suno.com",
+    "title": "Suno | AI Music Generator"
+  },
+  "moises": {
+    "status": 200,
+    "host": "moises.ai",
+    "title": "Moises App: The Musician&#x27;s App | Vocal Remover &amp; much more"
+  },
+  "adobe-podcast": {
+    "status": 200,
+    "host": "podcast.adobe.com",
+    "title": "Adobe Podcast | AI audio recording and editing, all on the web"
+  },
+  "notta-memo": {
+    "status": 200,
+    "host": "www.notta.ai",
+    "title": "AI Note Taker | Free AI Meeting Transcription"
+  }
+}

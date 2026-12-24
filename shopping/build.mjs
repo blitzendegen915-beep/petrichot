@@ -396,7 +396,7 @@ h1 {
   display: block;
   color: var(--muted);
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -842,7 +842,10 @@ function shell({ title, description, canonical, body, jsonLd, pageCss = "", page
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://petrichot.com/static/shopping/shopping-ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#10287d">
   <style>${css}${pageCss}${MOTION_CSS}</style>
   <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
