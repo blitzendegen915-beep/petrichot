@@ -17,6 +17,7 @@ const files = [
       'href="/learning/"',
       'href="/shopping/ai-recorder-cost-check/"',
       "AIレコーダーを1分診断",
+      'id="guides"',
       "ai-recorder-decision-1536.webp"
     ],
     linkKeys: []
@@ -29,12 +30,13 @@ const files = [
       'id="diagnosis-result" aria-live="polite"',
       'id="cost-preset"',
       "3年間の総額",
+      'id="picks"',
       "recorder_diagnosis_start",
       "recorder_diagnosis_complete",
       "recorder_diagnosis_result",
       "affiliate_outbound_click",
       "入力内容は送信・保存しません",
-      "実機レビューではなく",
+      "実際に使ったレビューではない",
       "2026年8月8日",
       "ai-recorder-decision-960.webp"
     ],
@@ -46,7 +48,7 @@ const files = [
       'rel="canonical" href="https://petrichot.com/shopping/carry-on-suitcase-1-3-nights/"',
       "航空会社、路線、機材、運賃種別",
       "楽天市場で候補を探す",
-      "本人が実際に使った条件と製品を確認できた段階",
+      "実際に使ったレビューではありません",
       "carry-on-measurement-guide-1200.webp"
     ],
     linkKeys: ["featured", "lightweight", "expandable"]
@@ -55,7 +57,7 @@ const files = [
     path: path.join(outputRoot, g.slug, "index.html"),
     required: [
       `rel="canonical" href="https://petrichot.com${guidePath(g)}"`,
-      'id="guide-form"', "買わなくてよい人", "入力内容は送信・保存しません", "実機レビューではなく"
+      'id="guide-form"', "買わなくてよい人", "入力内容は送信・保存しません", "実際に使ったレビューではありません", 'id="picks"'
     ],
     linkKeys: guideLinkKeys(g)
   }))

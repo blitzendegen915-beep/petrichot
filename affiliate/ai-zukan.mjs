@@ -11,12 +11,12 @@ export const ZUKAN_CHECKED = "2026-12-24";
 
 export const ZUKAN_CATEGORIES = [
   { id: "agent", name: "まとめて任せる・相談する", lead: "質問に答えるだけでなく、調べて形にするところまで頼める道具です。" },
-  { id: "video", name: "動画を作る・編集する", lead: "文章から映像を作るものと、手元の動画を編集するものがあります。目的が違うので、まずどちらかを決めてください。" },
+  { id: "video", name: "動画を作る・編集する", lead: "文章から映像を作るものと、手元の動画を編集するものがあります。やりたいのがどちらかで、選ぶ道具が変わります。" },
   { id: "image", name: "画像・デザイン", lead: "絵を作る、ロゴを作る、商品写真を整える、文章を図にする。作りたい物で向く道具が変わります。" },
   { id: "slide", name: "資料・スライド", lead: "構成から任せるものと、見た目を整えるものに分かれます。" },
   { id: "build", name: "アプリ・サイト・プログラム", lead: "言葉で頼んで形にするものと、プログラムを書く人を手伝うものがあります。" },
-  { id: "auto", name: "作業の自動化", lead: "いくつかのサービスをつなぎ、くり返しの作業を流れにする道具です。" },
-  { id: "study", name: "調べもの・論文・授業", lead: "答えの元になった資料までたどれるかどうかが、選ぶときの分かれ目です。" },
+  { id: "auto", name: "作業の自動化", lead: "いくつかのサービスをつなぎ、毎回同じ作業を自動で進める道具です。" },
+  { id: "study", name: "調べもの・論文・授業", lead: "答えの元になった資料を、自分で開いて確かめられるものを選びましょう。" },
   { id: "audio", name: "音声・音楽・録音", lead: "読み上げ、曲作り、音の補正、会議の記録に使う道具です。" },
 ];
 
@@ -35,6 +35,8 @@ export const ZUKAN = [
   { id: "higgsfield", cat: "video", name: "Higgsfield", desc: "動画、画像、音声の生成と編集を1か所で扱えます。", url: "https://higgsfield.ai/" },
   { id: "runway", cat: "video", name: "Runway", desc: "映像制作の現場も対象にした、動画の生成と編集のサービスです。", url: "https://runway.com/" },
   { id: "flow", cat: "video", name: "Google Flow", maker: "Google", desc: "Googleの生成AIを使って、映像や画像を作る制作環境です。", url: "https://flow.google.com/" },
+  { id: "pika", cat: "video", name: "Pika", desc: "文章や画像から動画を作ります。画像、音声、音楽も同じ場所で作れます。", url: "https://pika.art/" },
+  { id: "luma", cat: "video", name: "Luma", maker: "Luma AI", desc: "動画と画像を作るサービス。AIエージェントに、企画から仕上げまでの流れを頼むこともできます。", url: "https://lumalabs.ai/" },
   { id: "vidu", cat: "video", name: "Vidu", desc: "文章、画像、参考素材から、SNSや広告向けの動画を作ります。", url: "https://www.vidu.com/" },
   { id: "invideo", cat: "video", name: "invideo", desc: "AIエージェントに頼みながら、動画の作成と編集を進めます。", url: "https://invideo.io/" },
   { id: "fliki", cat: "video", name: "Fliki", desc: "台本やブログ記事の文章を、読み上げ音声の付いた動画に変えます。", url: "https://fliki.ai/" },
@@ -85,6 +87,7 @@ export const ZUKAN = [
   { id: "elevenlabs", cat: "audio", name: "ElevenLabs", desc: "文章を、多くの言語の自然な音声で読み上げます。", url: "https://elevenlabs.io/" },
   { id: "voicevox", cat: "audio", name: "VOICEVOX", desc: "日本語の読み上げと歌声の合成ができるソフト。抑揚を細かく直せます。", url: "https://voicevox.hiroshiba.jp/" },
   { id: "suno", cat: "audio", name: "Suno", desc: "言葉で伝えたイメージから曲を作ります。", url: "https://suno.com/" },
+  { id: "udio", cat: "audio", name: "Udio", desc: "言葉で伝えたイメージから曲を作ります。2025年10月に、作った曲のダウンロードを止めると公式が発表しました。曲を保存して使いたい人は、今できるかを先に確かめてください。", url: "https://www.udio.com/" },
   { id: "moises", cat: "audio", name: "Moises", desc: "曲から歌や楽器の音を分けます。楽器の練習に使えます。", url: "https://moises.ai/" },
   { id: "adobe-podcast", cat: "audio", name: "Adobe Podcast", maker: "Adobe", desc: "声の録音、文字起こし、編集をブラウザ上で行えます。", url: "https://podcast.adobe.com/" },
   { id: "notta-memo", cat: "audio", name: "Notta Memo", desc: "録音から文字起こし、要約までをつなげる録音機器です。", url: "https://www.notta.ai/", slug: "ai-voice-recorder-hikaku", aff: "notta-memo" },

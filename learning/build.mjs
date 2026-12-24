@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
+import { CARD_COUNT, PLAY_CSS, renderCardsBody, renderNextWord, renderPromptGrow, renderSort } from "./play.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -219,6 +220,9 @@ function renderInline(escapedText) {
 
 const WIDGETS = {
   "prompt-builder": renderPromptBuilder,
+  "next-word": renderNextWord,
+  "sort-work": () => renderSort("work"),
+  "sort-school": () => renderSort("school"),
 };
 
 // 「目的・条件・形式」を埋めるとプロンプトが組み上がるツール。
@@ -1165,6 +1169,8 @@ main {
 }
 main.wide { max-width: var(--wide); }
 .learning-home { padding-top: 2.25rem; }
+@media (min-width: 761px) { .learning-hero > div { grid-row: span 2; } }
+#learning-title { word-break: keep-all; overflow-wrap: anywhere; }
 .learning-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
@@ -1188,8 +1194,8 @@ main.wide { max-width: var(--wide); }
 .learning-hero h1 {
   max-width: 14em;
   margin: 0;
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
-  line-height: 1.25;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.35;
 }
 .learning-hero-lead {
   max-width: 42rem;
@@ -1936,6 +1942,8 @@ function categoryChipClass(category) {
 
 const COURSE_URL = `${CONFIG.baseUrl}${CONFIG.blogPath}/course/`;
 const COURSE_PATH = "/learning/course/";
+const CARDS_PATH = "/learning/cards/";
+const CARDS_URL = `${CONFIG.baseUrl}${CONFIG.blogPath}/cards/`;
 const lessonUrl = (slug) => `${COURSE_URL}${slug}/`;
 const lessonPath = (slug) => `${COURSE_PATH}${slug}/`;
 
@@ -1993,11 +2001,11 @@ function loadCourse(def) {
 // 完了数に応じた称号。全回数に対する割合で決めるので、
 // 講座が増えても閾値を直す必要がない。
 const COURSE_RANKS = [
-  { at: 0.0, name: "受講生", note: "ここから始まります" },
-  { at: 0.25, name: "使い手", note: "道具の性質が分かってきました" },
-  { at: 0.5, name: "使いこなし", note: "任せる範囲を自分で決められます" },
-  { at: 0.75, name: "案内役", note: "人に説明できる段階です" },
-  { at: 1.0, name: "修了", note: "全回を終えました" },
+  { at: 0.0, name: "受講生", note: "まずは第1回から" },
+  { at: 0.25, name: "使い手", note: "基本が分かってきました" },
+  { at: 0.5, name: "使いこなし", note: "何をAIに任せるか、自分で決められるころです" },
+  { at: 0.75, name: "案内役", note: "まわりの人に教えられるころです" },
+  { at: 1.0, name: "修了", note: "全部終わりました" },
 ];
 
 // 進捗はlocalStorageに保存する。アカウント不要で、静的サイトのまま完結する。
@@ -2147,7 +2155,7 @@ function renderLessonPage(lesson, index, ordered, course) {
 
     <div class="ls-done">
       <button type="button" class="ls-done-btn" id="ls-done" disabled>この回を完了にする</button>
-      <p class="ls-done-note" id="ls-done-note">確認問題に全問正解すると完了にできます</p>
+      <p class="ls-done-note" id="ls-done-note">確認問題に全問正解すると、完了にできます</p>
     </div>
   </article>
   ${nav}
@@ -2170,7 +2178,7 @@ ${courseProgressJs(course.storageKey)}
     } else {
       btn.textContent = "この回を完了にする";
       btn.classList.remove("is-done");
-      if (btn.disabled) note.textContent = "確認問題に全問正解すると完了にできます";
+      if (btn.disabled) note.textContent = "確認問題に全問正解すると、完了にできます";
     }
   }
 
@@ -2190,7 +2198,7 @@ ${courseProgressJs(course.storageKey)}
     var done = window.plCourse.read();
     if (!done[SLUG]) {
       btn.disabled = true;
-      note.textContent = "確認問題に全問正解すると完了にできます";
+      note.textContent = "確認問題に全問正解すると、完了にできます";
     }
   });
 
@@ -2351,7 +2359,7 @@ ${OGP_IMAGE_URL ? `<meta name="twitter:image" content="${OGP_IMAGE_URL}">\n` : "
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>${SITE_CSS}${MOTION_CSS}</style>
+<style>${SITE_CSS}${PLAY_CSS}${MOTION_CSS}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -2368,14 +2376,15 @@ ${OGP_IMAGE_URL ? `<meta name="twitter:image" content="${OGP_IMAGE_URL}">\n` : "
     <nav class="site-menu" id="site-menu" aria-label="サイトメニュー">
       <div class="site-menu-header"><span>サイトメニュー</span><span>Petrichor</span></div>
       <div class="site-menu-nav">
-        <a class="site-menu-link" href="${SHOPPING_PATH}"><span>Shopping</span><small>選ぶ</small></a>
-        <a class="site-menu-link" href="${AI_GUIDE_PATH}"><span>AI解説</span><small>理解する</small></a>
-        <a class="site-menu-link is-current" href="${LEARNING_PATH}" aria-current="page"><span>Learning</span><small>学ぶ</small></a>
+        <a class="site-menu-link" href="${SHOPPING_PATH}"><span>Shopping</span><small>買い物ガイド</small></a>
+        <a class="site-menu-link" href="${AI_GUIDE_PATH}"><span>AI解説</span><small>AIの使い方</small></a>
+        <a class="site-menu-link is-current" href="${LEARNING_PATH}" aria-current="page"><span>Learning</span><small>無料講座</small></a>
       </div>
       <div class="site-menu-divider"></div>
       <div class="site-menu-nav">
-        <a class="site-menu-link" href="${LEARNING_PATH}#articles"><span>記事一覧</span><small>読む</small></a>
-        <a class="site-menu-link" href="${COURSE_PATH}"><span>講座で学ぶ</span><small>実践する</small></a>
+        <a class="site-menu-link" href="${LEARNING_PATH}#articles"><span>記事一覧</span><small>独学・スクール・資格</small></a>
+        <a class="site-menu-link" href="${COURSE_PATH}"><span>無料講座</span><small>1回7分くらい</small></a>
+        <a class="site-menu-link" href="${CARDS_PATH}"><span>AI用語カード</span><small>${CARD_COUNT}語</small></a>
       </div>
     </nav>
   </div>
@@ -2432,9 +2441,8 @@ function formatDateJa(dateStr) {
 function renderCourseBridge() {
   return `
     <aside class="course-bridge" aria-labelledby="course-bridge-title">
-      <p class="learning-kicker">Practice next</p>
-      <h2 id="course-bridge-title">読んだ内容を、無料講座で試してみる</h2>
-      <p>全10回・約74分。登録不要で、進捗はこの端末のブラウザだけに保存されます。</p>
+      <h2 id="course-bridge-title">AIの使い方は、無料講座で練習できます</h2>
+      <p>1回7分くらいの講座が全10回。登録はいりません。読んで、問題を解いて、その場で試せます。</p>
       <a class="learning-button learning-button-primary" href="${COURSE_PATH}">生成AI 実践コースを始める</a>
     </aside>`;
 }
@@ -2481,6 +2489,18 @@ function renderArticlePage(article) {
   });
 }
 
+function renderCardsPage() {
+  return pageShell({
+    title: "AI用語カード",
+    description: `ハルシネーション、トークン、RAG、AIエージェントなど、よく聞くAIの言葉${CARD_COUNT}語をカードで覚えられます。登録なし・無料。一覧でも読めます。`,
+    canonical: CARDS_URL,
+    ogType: "website",
+    bodyHtml: renderCardsBody(COURSE_PATH),
+    jsonLd: { "@context": "https://schema.org", "@type": "LearningResource", name: "AI用語カード", url: CARDS_URL, learningResourceType: "flashcards", isAccessibleForFree: true },
+    showDisclosure: false,
+  });
+}
+
 function renderBlogIndex(articles, courses) {
   // 講座が2本以上あるときだけ、両方へ辿れるカード一覧に切り替える。
   // 1本しかない(または0本の)ときは既存の見た目を1バイトも変えない。
@@ -2488,24 +2508,24 @@ function renderBlogIndex(articles, courses) {
     courses.length > 1
       ? `
       <div class="learning-actions">
-        <a class="learning-button learning-button-primary" href="${COURSE_PATH}">無料講座を始める</a>
-        <a class="learning-button" href="#articles">${articles.length}本の記事から読む</a>
+        <a class="learning-button learning-button-primary" href="${COURSE_PATH}">第1回から始める</a>
+        <a class="learning-button" href="#articles">記事を読む（${articles.length}本）</a>
       </div>
     </div>
     ${courses
       .map(
         (c, i) => `<aside class="learning-course-card" aria-label="講座${i + 1}: ${escapeHtml(c.meta.title)}">
-      <span>COURSE ${String(i + 1).padStart(2, "0")}</span>
+      <span>全${c.ordered.length}回・合計${c.ordered.reduce((n, l) => n + l.minutes, 0)}分くらい</span>
       <strong>${escapeHtml(c.meta.title)}</strong>
-      <p>${escapeHtml(c.meta.lead).slice(0, 60)}${c.meta.lead.length > 60 ? "…" : ""}</p>
-      <a href="${c.coursePath}">この講座を見る →</a>
+      <p>${escapeHtml(c.meta.card)}</p>
+      <a href="${c.coursePath}">講座の中身を見る →</a>
     </aside>`
       )
       .join("\n    ")}`
       : `
       <div class="learning-actions">
-        <a class="learning-button learning-button-primary" href="${COURSE_PATH}">無料講座を始める</a>
-        <a class="learning-button" href="#articles">${articles.length}本の記事から読む</a>
+        <a class="learning-button learning-button-primary" href="${COURSE_PATH}">第1回から始める</a>
+        <a class="learning-button" href="#articles">記事を読む（${articles.length}本）</a>
       </div>
       <ul class="learning-facts" aria-label="講座の特徴">
         <li>全10回</li>
@@ -2517,7 +2537,7 @@ function renderBlogIndex(articles, courses) {
     <aside class="learning-course-card" aria-label="おすすめの開始地点">
       <span>COURSE 01</span>
       <strong>生成AI 実践コース</strong>
-      <p>基礎から実践までを順番に進める、Petrichor Learningの中心講座です。</p>
+      <p>指示の書き方から答えの確かめ方まで、10回で練習します。</p>
       <a href="${lessonPath("seiseiai-wa-nani-wo-shiteiruka")}">第1回から始める →</a>
     </aside>`;
 
@@ -2545,18 +2565,23 @@ function renderBlogIndex(articles, courses) {
 <main id="main" class="wide learning-home">
   <section class="learning-hero" aria-labelledby="learning-title">
     <div>
-      <p class="learning-kicker">Petrichor Learning</p>
-      <h1 id="learning-title">生成AIを、仕事と学びで使える力に。</h1>
-      <p class="learning-hero-lead">仕組みを知るだけで終わらず、指示・確認・仕事への組み込みまで手を動かして身につけます。</p>${heroSecondary}
+      <h1 id="learning-title">生成AIの<wbr>使い方を、<br>無料で<wbr>練習できます。</h1>
+      <p class="learning-hero-lead">読んで、問題を解いて、その場で試す。1回7分くらいの講座です。登録もお金もいりません。</p>${heroSecondary}
   </section>
+
+  ${renderPromptGrow(lessonPath("shiji-no-kihon-kata"))}
+
+  <aside class="cards-promo">
+    <p><strong>AI用語カード</strong>ハルシネーション、トークン、エージェント。よく聞く言葉を${CARD_COUNT}枚のカードで覚えられます。</p>
+    <a class="learning-button" href="${CARDS_PATH}">カードをめくる →</a>
+  </aside>
 
   <section class="learning-articles" id="articles" aria-labelledby="articles-title">
     <div class="learning-articles-head">
       <div>
-        <p class="learning-kicker">Guides</p>
-        <h2 id="articles-title">テーマから学ぶ</h2>
+        <h2 id="articles-title">独学・スクール・資格の記事</h2>
       </div>
-      <p>気になるテーマから読んでも、講座と組み合わせても大丈夫です。</p>
+      <p>プログラミングの始め方や、スクールの選び方はこちら。</p>
     </div>
     <ul class="article-grid">
       ${items}
@@ -2573,7 +2598,7 @@ function renderBlogIndex(articles, courses) {
   };
 
   return pageShell({
-    title: "記事一覧",
+    title: "生成AIの無料講座と、プログラミングの始め方",
     description: CONFIG.description,
     canonical: BLOG_INDEX_URL,
     ogType: "website",
@@ -2645,6 +2670,7 @@ function renderSitemap(articles, courses) {
     { loc: PRIVACY_URL },
     { loc: ABOUT_URL },
     { loc: CONTACT_URL },
+    { loc: CARDS_URL },
     ...courseUrlsForSitemap(courses),
     ...articles.map((a) => ({ loc: articleUrl(a.slug), lastmod: a.date })),
   ];
@@ -2698,6 +2724,8 @@ function build() {
   const courses = COURSE_DEFS.map((def) => loadCourse(def)).filter(Boolean);
 
   writeFile(path.join(BLOG_OUT_DIR, "index.html"), renderBlogIndex(articles, courses));
+
+  writeFile(path.join(BLOG_OUT_DIR, "cards", "index.html"), renderCardsPage());
 
   for (const course of courses) {
     writeFile(path.join(BLOG_OUT_DIR, course.def.dirName, "index.html"), renderCourseIndex(course));

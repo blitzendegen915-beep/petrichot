@@ -1,13 +1,13 @@
 ---
 title: Anthropicとはどんな会社？Claudeの開発元を解説
-description: 対話型AI「Claude」を開発するAnthropicはどんな会社なのか。設立の経緯、元OpenAI社員による創業、公益を定款に定めた法人形態、AIの安全性を軸にした研究方針を、2026年時点の情報で整理します。
+description: Claudeを作っているAnthropicは、どんな会社なのか。OpenAI出身の人たちが作った経緯、会社の形、安全性への取り組みを、2026年時点の情報で紹介します。
 slug: anthropic-toha-donna-kaisha
 date: 2026-08-02
 category: AI企業を知る
 tags: [Anthropic, Claude, AI, AI安全性, Constitutional AI, 企業解説]
 ---
 
-対話型AI「Claude」を使ったことがある人は多いと思いますが、それを開発している Anthropic（アンソロピック）がどんな会社なのかは、意外と知られていません。この記事では、設立の経緯、創業者、法人としての形態、研究方針という4つの軸から、この会社を中立的に整理します。
+対話型AI「Claude」を使ったことがある人は多いと思いますが、それを開発している Anthropic（アンソロピック）がどんな会社なのかは、意外と知られていません。この記事では、設立の経緯、創業者、法人としての形態、研究方針という4つの軸から、この会社を紹介します。
 
 ## 設立の経緯 — 元OpenAI社員による創業
 

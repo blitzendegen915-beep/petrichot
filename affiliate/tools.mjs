@@ -66,7 +66,7 @@ export const subscriptionTool = {
   title: "AIサブスク棚卸し表",
   description:
     "契約中のAIサービスと月額を入れると、年額に換算し、機能が重なっている組み合わせを指摘します。入力はブラウザから外に出ません。",
-  lead: "解約すべきかを判断する材料は、合計額だけでは足りません。同じことができるサービスに二重で払っていないかを見ます。",
+  lead: "毎月いくら払っているか、同じことができるサービスに二重で払っていないかが分かります。",
   render() {
     const capBtns = CAPS.map(
       ([id, label]) => `<button type="button" class="tool-tag" data-cap="${id}">${label}</button>`,
@@ -343,7 +343,7 @@ export const promptCheckTool = {
   title: "プロンプト添削ツール",
   description:
     "書いたプロンプトを貼ると、目的・相手・条件・形式のどれが欠けているか、曖昧な言い回しが残っていないかを指摘します。",
-  lead: "AIの出力が思ったものにならないとき、原因の多くは指示の側にあります。何が足りていないかを機械的に洗い出します。",
+  lead: "AIの答えがいまいちなとき、頼み方に何が足りないかをチェックします。指示文を貼るだけです。",
   render() {
     return `
 <div class="tool" id="pc-tool">
@@ -468,7 +468,7 @@ export const breakevenTool = {
   title: "定額プランと従量課金の損益分岐",
   description:
     "月額プランとAPIの従量課金、どちらが安く済むかを使用回数から計算します。乗り換えの分かれ目がどこにあるかが分かります。",
-  lead: "料金を並べただけでは判断できません。自分の使用量だと、どちらがいくら安いのかを出します。",
+  lead: "毎月どれくらい使うかを入れると、どちらがいくら安いかが出ます。",
   render() {
     return `
 <div class="tool" id="be-tool">
@@ -593,7 +593,7 @@ export const policyTool = {
   title: "社内AI利用ルールのたたき台",
   description:
     "業種と扱う情報、用途を選ぶと、社内で配る生成AI利用ルールの草案を作ります。そのままコピーして手を入れられます。",
-  lead: "ゼロから書くのが一番大変です。条件を選んで出た草案に、自社の事情を足していく形にしてください。",
+  lead: "条件を選ぶだけで、社内ルールの下書きができます。あとは会社の事情に合わせて書き足してください。",
   render() {
     return `
 <div class="tool" id="pol-tool">

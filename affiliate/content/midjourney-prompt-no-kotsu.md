@@ -1,6 +1,6 @@
 ---
 title: Midjourneyプロンプトのコツ10選
-description: Midjourneyのプロンプトを作るときのコツを10個紹介。書き方の考え方と、パラメータを公式で確認する方法を初心者向けに解説します。
+description: Midjourneyで思いどおりの絵に近づける、プロンプトのコツを10個紹介します。はじめての人にも分かるように、書く順番とパラメータの調べ方から説明します。
 slug: midjourney-prompt-no-kotsu
 date: 2026-08-03
 updated: 2026-10-31

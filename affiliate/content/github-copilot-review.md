@@ -1,6 +1,6 @@
 ---
 title: GitHub Copilotは買うべきか｜導入前に確かめる判断基準
-description: GitHub Copilotに課金するかどうかを、他人の感想ではなく自分の作業で判断するための記事です。効果が出る条件と出ない条件、試用中に測っておく項目、契約前に社内で確認すべきこと、解約の判断基準までを整理しました。
+description: GitHub Copilotにお金を払う価値はあるのか。他人の感想ではなく、自分の作業で試して決める方法です。試用中に見ておくこと、やめどきの決め方も紹介します。
 slug: github-copilot-review
 date: 2026-08-03
 updated: 2026-10-31

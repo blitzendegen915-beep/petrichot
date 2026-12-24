@@ -1,6 +1,6 @@
 ---
 title: Claude Fable 5.1とChatGPT 6の違い｜仕事別の使い分けを解説
-description: Claude Fable 5.1とChatGPT 6の違いを、公式情報をもとに比較。長時間の開発、文書作成、ブラウザ操作、調査など、仕事に合わせた選び方を整理します。
+description: Claude Fable 5.1とChatGPT 6、仕事で使うならどちらか。長い開発、文書作成、ブラウザ操作、調べものごとに、公式情報をもとに比べました。
 slug: fable-5-1-vs-gpt-6
 date: 2026-09-08
 updated: 2026-12-24

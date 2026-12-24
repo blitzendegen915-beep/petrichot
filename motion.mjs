@@ -281,7 +281,7 @@ function motionClient() {
   // --- スクロールで現れる ---
   if ("IntersectionObserver" in window && Element.prototype.animate) {
     const targets = document.querySelectorAll(
-      "article > ul, article > ol, .article-card, .journey-head, .journey-steps li, .tools-deck > li, article h2, figure.diagram, .table-wrap, .path-cta, .related li, .learning-articles-head, .section-head, .feature, .path-card, .principle, .cross-link");
+      "article > ul, article > ol, .article-card, .journey-head, .journey-steps li, .tools-deck > li, article h2, figure.diagram, .table-wrap, .path-cta, .related li, .learning-articles-head, .section-head, .feature, .path-card, .principle, .cross-link, .cs-item, .play, .grow, .cards-promo, .zk-item");
     const go = (el, frames, delay, duration) => el.animate(frames, { duration: duration || 700, delay, easing: EASE, fill: "backwards" });
     const RISE = [{ opacity: 0, translate: "0 22px" }, { opacity: 1, translate: "0 0" }];
     // 要素の種類ごとに、中身の出し方を変える

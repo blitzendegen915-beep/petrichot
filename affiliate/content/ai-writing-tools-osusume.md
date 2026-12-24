@@ -1,6 +1,6 @@
 ---
 title: AIライティングツールおすすめ6選|2026年最新ランキング
-description: 文章作成を効率化するAIライティングツールを徹底比較。ChatGPT・Notion AI・Grammarlyなど7つの特徴と、どんな人にどのツールが向くかの判断基準を整理して紹介します。
+description: ブログ、メール、英文、資料。書きたいもの別に、合うAIライティングツールを紹介します。ChatGPT、Notion AI、Grammarlyなどの違いと、選び方が分かります。
 slug: ai-writing-tools-osusume
 date: 2026-08-02
 category: ツール比較

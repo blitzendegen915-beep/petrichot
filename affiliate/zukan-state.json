@@ -59,6 +59,16 @@
     "host": "flow.google.com",
     "title": "Google Flow - AI Creative Studio for Video, Images &amp; Custom Tools"
   },
+  "pika": {
+    "status": 200,
+    "host": "pika.art",
+    "title": "Pika: AI Creative Tools for Video, Image &amp; Audio"
+  },
+  "luma": {
+    "status": 200,
+    "host": "lumalabs.ai",
+    "title": "Luma | AI Agents for Creative Work"
+  },
   "vidu": {
     "status": 200,
     "host": "www.vidu.com",
@@ -132,7 +142,7 @@
   "photoroom": {
     "status": 200,
     "host": "www.photoroom.com",
-    "title": "The AI Photo and Video Editor for E‑commerce | Photoroom"
+    "title": "The Full AI Visual Editor for E‑commerce | Photoroom"
   },
   "napkin": {
     "status": 200,
@@ -278,6 +288,11 @@
     "status": 200,
     "host": "suno.com",
     "title": "Suno | AI Music Generator"
+  },
+  "udio": {
+    "status": 200,
+    "host": "www.udio.com",
+    "title": "Udio | AI Music Generator - Official Website"
   },
   "moises": {
     "status": 200,

@@ -1,6 +1,6 @@
 ---
 title: 文書ツール内蔵AIと対話型AIの使い分け方
-description: メモやドキュメントツールに組み込まれたAIと、単体の対話型AI。どちらを使うか迷ったとき、材料の場所と作業の終着点で決める考え方を、依頼文の実物つきで解説します。
+description: WordやNotionの中のAIと、ChatGPTのようなAI。どちらに頼めばいいか迷ったら、元の文章がどこにあるかで決めます。依頼文の例つきで紹介します。
 slug: kumikomi-ai-tantai-ai-tsukaiwake
 date: 2026-10-19
 category: ツール比較

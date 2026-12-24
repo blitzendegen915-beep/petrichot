@@ -1063,7 +1063,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-band .hero-lead { color: rgba(255, 255, 255, 0.82); }
 .hero-band .hero-en { color: rgba(255, 255, 255, 0.62); }
 .hero-band .hero-count { color: rgba(255, 255, 255, 0.7); }
-.hero-band .hero-btn { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.tools-band .hero-btn, .hero-band .hero-btn { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
 .hero-band .hero-btn:hover, .hero-band .hero-btn:focus-visible {
   background: #fff;
   color: var(--deep);
@@ -1141,7 +1141,7 @@ img { max-width: 100%; height: auto; display: block; }
   margin: 0.2rem 0 0.7rem;
   padding: 0;
   border: 0;
-  font-size: clamp(1.55rem, 1.3rem + 1vw, 2.15rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
 }
 .journey-head > p:last-child {
   margin: 0;
@@ -2360,15 +2360,15 @@ ${ogImage ? `<meta name="twitter:image" content="${ogImage}">\n` : ""}${renderJs
     <nav class="site-menu" id="site-menu" aria-label="サイトメニュー">
       <div class="site-menu-header"><span>サイトメニュー</span><span>Petrichor</span></div>
       <div class="site-menu-nav">
-        <a class="site-menu-link" href="${SHOPPING_PATH}"><span>Shopping</span><small>選ぶ</small></a>
-        <a class="site-menu-link is-current" href="${AI_GUIDE_PATH}" aria-current="page"><span>AI解説</span><small>理解する</small></a>
-        <a class="site-menu-link" href="${LEARNING_PATH}"><span>Learning</span><small>学ぶ</small></a>
+        <a class="site-menu-link" href="${SHOPPING_PATH}"><span>Shopping</span><small>買い物ガイド</small></a>
+        <a class="site-menu-link is-current" href="${AI_GUIDE_PATH}" aria-current="page"><span>AI解説</span><small>AIの使い方</small></a>
+        <a class="site-menu-link" href="${LEARNING_PATH}"><span>Learning</span><small>無料講座</small></a>
       </div>
       <div class="site-menu-divider"></div>
       <div class="site-menu-nav">
-        <a class="site-menu-link" href="${TOOLS_URL}"><span>ツール</span><small>一覧を見る</small></a>
-        <a class="site-menu-link" href="${SHINDAN_URL}"><span>ツール診断</span><small>選び方を整理</small></a>
-        <a class="site-menu-link" href="${ZUKAN_URL}"><span>AIツール図鑑</span><small>用途から探す</small></a>
+        <a class="site-menu-link" href="${TOOLS_URL}"><span>無料ツール</span><small>計算・文章づくり</small></a>
+        <a class="site-menu-link" href="${SHINDAN_URL}"><span>AIツール診断</span><small>どれを使うか迷ったら</small></a>
+        <a class="site-menu-link" href="${ZUKAN_URL}"><span>AIツール図鑑</span><small>やりたいことから探す</small></a>
       </div>
     </nav>
   </div>
@@ -2380,7 +2380,7 @@ ${bodyHtml}
   <div class="inner">
     ${showDisclosure ? `<p class="footer-disclosure"><span class="disclosure-badge">PR</span><span>${disclosureText}</span></p>` : ""}
     <p>本サイトの情報は正確性に努めていますが、内容を保証するものではありません。掲載の商品・サービスの詳細は必ず公式サイトでご確認ください。</p>
-    <p class="footer-network"><span>Petrichor：</span><a href="${SHOPPING_PATH}">Shopping</a> ・ <a href="${AI_GUIDE_PATH}">AI解説</a> ・ <a href="${LEARNING_PATH}">Learning</a></p>
+    <p class="footer-network"><a href="${SHOPPING_PATH}">Shopping</a> ・ <a href="${AI_GUIDE_PATH}">AI解説</a> ・ <a href="${LEARNING_PATH}">Learning</a></p>
     <p><a href="${ABOUT_URL}">運営者情報</a> ・ <a href="${CONTACT_URL}">お問い合わせ</a> ・ <a href="${PRIVACY_URL}">プライバシーポリシー</a> ・ <a href="${X_URL}" target="_blank" rel="noopener">X（${X_HANDLE}）</a></p>
     <p>&copy; ${new Date().getFullYear()} ${escapeHtml(CONFIG.siteName)}</p>
   </div>
@@ -2465,7 +2465,6 @@ function renderRelatedHtml(article, allArticles) {
   return `
   <nav class="related" aria-label="関連記事">
     <h2 class="section-head">関連記事</h2>
-    <p class="section-en">Related</p>
     <ul>
       ${items}
     </ul>
@@ -2475,10 +2474,9 @@ function renderRelatedHtml(article, allArticles) {
 function renderLearningBridge() {
   return `
   <aside class="path-cta" aria-label="次の学び">
-    <span class="path-cta-kicker">Next step</span>
     <div>
-      <h2>知ったことを、使える力に変える</h2>
-      <p>AIの仕組みや使い分けを理解したら、Petrichor Learningの「生成AI 実践コース」で手を動かして学べます。</p>
+      <h2>AIの使い方を、問題を解きながら練習できます</h2>
+      <p>無料の「生成AI 実践コース」は、1回7分くらいで全10回。登録なしで始められます。</p>
     </div>
     <a href="${LEARNING_COURSE_PATH}">生成AI 実践コースへ <span aria-hidden="true">→</span></a>
   </aside>`;
@@ -2489,10 +2487,9 @@ function renderLearningBridge() {
 function renderShindanBridge() {
   return `
   <aside class="path-cta" aria-label="ツール選び">
-    <span class="path-cta-kicker">Next step</span>
     <div>
       <h2>どのAIツールを使うか迷ったら</h2>
-      <p>用途についての質問にいくつか答えると、合いそうな候補と、そう判断した理由を表示します。入力した内容はどこにも送信しません。</p>
+      <p>やりたいことを選んで質問に答えると、合いそうなAIと、選んだ理由が出ます。登録はいりません。</p>
     </div>
     <a href="${SHINDAN_URL}">AIツール診断へ <span aria-hidden="true">→</span></a>
   </aside>`;
@@ -2721,33 +2718,28 @@ function renderPetrichorJourney() {
 <section class="journey-band" aria-labelledby="journey-title">
   <div class="journey-inner">
     <div class="journey-head">
-      <p class="journey-kicker">Petrichor Path</p>
-      <h2 id="journey-title">選ぶ。理解する。身につける。</h2>
-      <p>暮らしの選択からAIの理解、実践学習までを、ひとつのドメインでつなぎます。</p>
+      <h2 id="journey-title">AIの記事のほかに、こんなページもあります</h2>
     </div>
     <ol class="journey-steps">
       <li>
-        <a href="${SHOPPING_PATH}">
-          <span class="journey-no">01</span>
-          <span class="journey-label">選ぶ</span>
-          <strong>Shopping</strong>
-          <small>条件と違いを整理する</small>
-        </a>
-      </li>
-      <li class="is-current">
-        <a href="${AI_GUIDE_PATH}" aria-current="page">
-          <span class="journey-no">02</span>
-          <span class="journey-label">理解する</span>
-          <strong>AI解説</strong>
-          <small>仕組みと使い分けを知る</small>
+        <a href="${LEARNING_PATH}">
+          <span class="journey-label">無料講座</span>
+          <strong>AIの使い方を練習する</strong>
+          <small>1回7分くらい。登録なしで、問題を解きながら進めます。</small>
         </a>
       </li>
       <li>
-        <a href="${LEARNING_PATH}">
-          <span class="journey-no">03</span>
-          <span class="journey-label">身につける</span>
-          <strong>Learning</strong>
-          <small>講座で手を動かして学ぶ</small>
+        <a href="${SHOPPING_PATH}">
+          <span class="journey-label">買い物ガイド</span>
+          <strong>仕事と勉強の道具を選ぶ</strong>
+          <small>AIレコーダー、モニター、マイク、充電器などの選び方。</small>
+        </a>
+      </li>
+      <li>
+        <a href="${ZUKAN_URL}">
+          <span class="journey-label">図鑑</span>
+          <strong>やりたいことからAIを探す</strong>
+          <small>動画、画像、資料、音楽など、${ZUKAN.length}のツールを紹介。</small>
         </a>
       </li>
     </ol>
@@ -2764,10 +2756,10 @@ function renderToolsBand() {
 <section class="tools-band">
   <div class="tools-band-inner">
     <div class="tools-band-head">
-      <h2>使えるツール</h2>
-      <span class="tools-band-en">Tools</span>
+      <h2>無料で使えるツール</h2>
+      
     </div>
-    <p class="tools-band-lead">読んで終わりにしないための道具です。入力はすべてブラウザの中で処理され、こちらに送信されません。登録も料金も不要です。</p>
+    <p class="tools-band-lead">登録なしで、すぐ使えます。入力した内容は、こちらには送られません。</p>
     <ul class="tools-band-list">
       ${names.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
     </ul>
@@ -2782,16 +2774,14 @@ function renderBlogIndex(pageArticles, { totalCount, page = 1, totalPages = 1 } 
 <div class="hero-band">
   <section class="hero">
     <h1>${escapeHtml(CONFIG.siteName)}</h1>
-    <p class="hero-en">AI Tools, Explained</p>
     <p class="hero-lead">${escapeHtml(CONFIG.description)}</p>
     <p class="hero-count">${totalCount}本の記事を公開中</p>
-    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">どれを使うか迷ったら → AIツール診断</a><a class="hero-btn" href="${X_URL}" target="_blank" rel="noopener">Xやってます → ${X_HANDLE}</a></p>
+    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">自分に合うAIを1分で診断 →</a><a class="hero-btn" href="${X_URL}" target="_blank" rel="noopener">X（${X_HANDLE}）</a></p>
   </section>
 </div>
 ${page === 1 ? `${renderPetrichorJourney()}${renderToolsBand()}` : ""}
 <main id="main" class="wide">
   <h2 class="section-head">新着記事</h2>
-  <p class="section-en">Latest</p>
   ${renderSearchBoxHtml()}
   <ul class="article-grid" id="article-grid-static">
     ${renderArticleGrid(pageArticles)}
@@ -3088,7 +3078,6 @@ function renderShindanPage() {
 <main id="main">
   <section class="hero hero-sub">
     <h1>${escapeHtml(data.title)}</h1>
-    <p class="hero-en">Find Your Tool</p>
     <p class="hero-lead">${escapeHtml(data.lead)}</p>
   </section>
 
@@ -3106,7 +3095,6 @@ function renderShindanPage() {
 
   <div class="sd-result" id="sd-result" hidden>
     <h2 class="section-head">診断結果</h2>
-    <p class="section-en">Result</p>
     <div id="sd-why"></div>
     <div id="sd-out"></div>
     <div id="sd-advice"></div>
@@ -3307,7 +3295,7 @@ function renderShindanPage() {
   return pageShell({
     title: data.title,
     description:
-      "用途を選ぶと、その用途に合わせた質問に進みます。文章、議事録、資料、画像、動画、音声、自動化、アプリ作り、論文や授業などから、条件に合う候補と、そう判断した理由を示します。",
+      "文章、議事録、資料、画像、動画、音楽、アプリ作り。やりたいことを選んで質問に答えると、合うAIツールと、選んだ理由が分かります。",
     canonical: SHINDAN_URL,
     ogType: "website",
     bodyHtml: body,
@@ -3334,10 +3322,9 @@ function renderZukanPage() {
 <main id="main" class="wide">
   <section class="hero hero-sub">
     <h1>AIツール図鑑</h1>
-    <p class="hero-en">AI Tool Index</p>
-    <p class="hero-lead">「こういうAIがある」を、用途から探せる一覧です。公式サイトや公式発表で用途を確かめたものだけを載せています。優劣は付けていません。</p>
+    <p class="hero-lead">動画を作りたい、資料を早く仕上げたい、曲を作ってみたい。やりたいことから、使えるAIを探せます。どれも公式サイトで中身を確かめてから載せています。</p>
     <p class="hero-count">${ZUKAN.length}件 ・ ${escapeHtml(formatDateJa(ZUKAN_CHECKED))}確認</p>
-    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">どれか迷ったら → AIツール診断</a></p>
+    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">迷ったら1分で診断 →</a></p>
   </section>
   <nav class="zk-nav" aria-label="用途から探す">
     ${groups.map((g) => `<a href="#cat-${g.id}">${escapeHtml(g.name)}<span>${g.list.length}</span></a>`).join("\n    ")}
@@ -3364,8 +3351,8 @@ function renderZukanPage() {
   </section>
 </main>`;
   return pageShell({
-    title: "AIツール図鑑｜用途から探せる一覧",
-    description: `動画、画像、資料、アプリ作り、自動化、論文、音声など、用途ごとに${ZUKAN.length}件のAIツールを短い説明と公式サイトへのリンクで一覧にしました。`,
+    title: "AIツール図鑑｜やりたいことから探せる一覧",
+    description: `動画、画像、資料、アプリ作り、自動化、論文、音楽。やりたいことから${ZUKAN.length}件のAIツールを探せます。何ができるかの短い説明と、公式サイトへのリンクつき。`,
     canonical: ZUKAN_URL,
     ogType: "website",
     bodyHtml: body,
@@ -3425,7 +3412,7 @@ function renderToolsIndex() {
 <main id="main" class="wide">
   <section class="hero hero-sub">
     <h1>ツール</h1>
-    <p class="hero-lead">読むだけで終わらせず、その場で判断できるように作った道具です。入力はすべてブラウザ内で処理され、送信されません。</p>
+    <p class="hero-lead">登録なしで、すぐ使えるツールです。入力した内容は、こちらには送られません。</p>
     <p class="hero-count">${TOOLS.length + 2}件</p>
   </section>
   <ul class="article-grid">
@@ -3486,7 +3473,6 @@ function renderTaxonomyPage({
 <main id="main" class="wide">
   <section class="hero hero-sub">
     <h1>${escapeHtml(heading)}</h1>
-    ${enLabel ? `<p class="hero-en">${escapeHtml(enLabel)}</p>` : ""}
     <p class="hero-lead">${escapeHtml(description)}</p>
     <p class="hero-count">${totalCount ?? articles.length}本</p>
   </section>

@@ -1,6 +1,6 @@
 ---
 title: Googleとはどんな会社？Geminiの提供元を解説
-description: 検索やGmailを持つGoogleは、AI分野で何をしている会社なのか。Gemini、Google DeepMind、検索とAIの関係を、AI専業の会社との違いとあわせて整理し、最初の一歩まで紹介します。
+description: 検索やGmailのGoogleは、AIでは何をしている会社なのか。GeminiとGoogle DeepMindのこと、AI専門の会社との違いを紹介します。
 slug: google-toha-donna-kaisha
 date: 2026-09-30
 category: AI企業を知る

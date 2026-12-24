@@ -44,6 +44,9 @@ const ALLOWED_URL_PREFIXES = [
   "https://dotinstall.com/",
   "https://www.udemy.com/",
   "https://schoo.jp/",
+  // プログラミングの公式資料(2026-12-24に存在を確認)
+  "https://git-scm.com/",
+  "https://docs.python.org/ja/3/",
   // 公的機関
   "https://www.mext.go.jp/",
   "https://www.ipa.go.jp/",

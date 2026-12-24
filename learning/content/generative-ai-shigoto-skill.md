@@ -1,6 +1,6 @@
 ---
 title: 生成AIを仕事で実際に活用できるスキルにする方法
-description: ChatGPTやClaudeの基本的な使い方を超えて、仕事の生産性を高める生成AI活用スキルを身につけるための考え方と、段階的な学習の進め方を紹介します。
+description: ChatGPTやClaudeを少し触ったけれど、仕事ではあまり使えていない。そんな人へ、ふだんの作業に組み込むまでの練習の順番を紹介します。
 slug: generative-ai-shigoto-skill
 date: 2026-08-03
 category: 学習ロードマップ

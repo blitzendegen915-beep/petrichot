@@ -1,6 +1,6 @@
 ---
 title: ConoHa AI Canvasでブラウザから画像生成
-description: ConoHa AI Canvasは、GMOインターネットグループが提供するブラウザから使える画像生成サービスです。何ができるサービスか、試す前の確認手順、プロンプトの考え方を整理します。
+description: ConoHa AI Canvasは、GMOインターネットグループの画像生成サービスです。ブラウザで何ができるのか、申し込む前に見ておくこと、指示の書き方を紹介します。
 slug: conoha-ai-canvas-gazou-seisei
 date: 2026-08-03
 updated: 2026-10-27

@@ -1,6 +1,6 @@
 ---
 title: Notta Brainとは?情報整理から資料作成まで
-description: Notta Brainは会議の録音や社内資料をもとに質問への回答や資料づくりを支援するAIエージェントです。確認できた機能と、使う前の見極め方を整理します。
+description: Notta Brainは、会議の録音や社内の資料をもとに、質問に答えたり資料を作ったりするAIです。何ができるのか、使う前に何を確かめるかを紹介します。
 slug: notta-brain-shoukai
 date: 2026-08-02
 updated: 2026-10-20

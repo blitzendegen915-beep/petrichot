@@ -1,6 +1,6 @@
 ---
 title: AIチャットを選ぶ観点｜機能名に頼らない比べ方
-description: AIチャットを選ぶときの観点を、機能名ではなく自分の使い方から整理。用途の書き出し、比べる観点の表、同じ課題で試す方法、採点表、迷ったときの決め方を紹介します。
+description: ChatGPT、Claude、Gemini。どれがいいか迷ったら、同じ仕事を頼んで比べるのが早道です。試し方と、そのまま使える採点表を紹介します。
 slug: ai-chat-erabikata-kanten
 date: 2026-11-02
 category: ツール比較

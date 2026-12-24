@@ -77,7 +77,7 @@ function cta(key, ctaPosition = "article_inline", extraClass = "") {
   if (target.isAffiliate) {
     return `
       <div class="rakuten-link-block ${escapeHtml(extraClass)}" ${wrapperAttributes}>
-        <span class="affiliate-nearby-disclosure">広告｜このリンクは楽天市場のアフィリエイトリンクです。価格・在庫・送料・返品条件は移動先でご確認ください。</span>
+        <span class="affiliate-nearby-disclosure">広告｜このリンクは楽天市場のアフィリエイトリンクです。</span>
         <span class="rakuten-affiliate-source">${target.affiliateHtml}</span>
       </div>
     `;
@@ -360,14 +360,18 @@ h1 {
   line-height: 1.55;
 }
 .rakuten-affiliate-source {
-  display: inline-block;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  display: block;
+  border-radius: 6px;
+  background: var(--warm-dark);
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  text-align: center;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
+.rakuten-affiliate-source:hover { background: #8a3208; box-shadow: var(--shadow); }
+/* 楽天が作ったaタグには手を加えず、見た目だけをCSSで整える */
+.rakuten-affiliate-source a { display: block; padding: 0.85rem 1rem; color: #fff; text-decoration: none; }
 
 .route-map {
   position: relative;
@@ -388,6 +392,7 @@ h1 {
   text-decoration: none;
   box-shadow: var(--shadow);
 }
+main h1 { word-break: keep-all; overflow-wrap: anywhere; font-size: clamp(1.85rem, 4.2vw, 3rem); }
 .route-card:hover,
 .route-card:focus-visible { border-color: var(--cobalt); }
 .route-card:first-child { border-left-color: var(--warm); transform: translateX(-1.5rem); }
@@ -769,13 +774,13 @@ function nav() {
         <nav class="site-menu" id="site-menu" aria-label="サイトメニュー">
           <div class="site-menu-header"><span>サイトメニュー</span><span>Petrichor</span></div>
           <div class="site-menu-nav">
-            <a class="site-menu-link is-current" href="${shoppingPath}" aria-current="page"><span>Shopping</span><small>選ぶ</small></a>
-            <a class="site-menu-link" href="${aiGuidePath}"><span>AI解説</span><small>理解する</small></a>
-            <a class="site-menu-link" href="${learningPath}"><span>Learning</span><small>学ぶ</small></a>
+            <a class="site-menu-link is-current" href="${shoppingPath}" aria-current="page"><span>Shopping</span><small>買い物ガイド</small></a>
+            <a class="site-menu-link" href="${aiGuidePath}"><span>AI解説</span><small>AIの使い方</small></a>
+            <a class="site-menu-link" href="${learningPath}"><span>Learning</span><small>無料講座</small></a>
           </div>
           <div class="site-menu-divider"></div>
           <div class="site-menu-nav">
-            <a class="site-menu-link" href="${recorderPath}"><span>AIレコーダー診断</span><small>1分で整理</small></a>
+            <a class="site-menu-link" href="${recorderPath}"><span>AIレコーダー診断</span><small>1分で分かる</small></a>
           </div>
         </nav>
       </div>
@@ -784,12 +789,12 @@ function nav() {
 }
 
 function disclosure({ hasAffiliateLink = false, hasRakutenButtons = false } = {}) {
-  const label = hasAffiliateLink ? "広告・PR" : "広告方針";
+  const label = hasAffiliateLink ? "広告・PR" : "広告・PR";
   const disclosureText = hasAffiliateLink
-    ? "本ページには楽天アフィリエイトの広告リンクが含まれます。リンク経由で購入されると、運営者に報酬が入る場合があります。"
+    ? "このページには楽天アフィリエイトの広告リンクがあります。リンク先で購入されると、運営者に報酬が入ることがあります。"
     : hasRakutenButtons
       ? "現在の楽天ボタンは広告リンクではなく、楽天市場の通常検索へ移動します。広告リンクを設定した場合は、この位置で明示します。"
-      : "当サイトは楽天アフィリエイトを利用します。広告リンクを含むページでは、最初に「広告・PR」と明示します。";
+      : "各ガイドには楽天アフィリエイトの広告リンクがあります。リンク先で購入されると、運営者に報酬が入ることがあります。";
   return `
     <aside class="disclosure" aria-label="広告・PRについて">
       <strong>${label}</strong>
@@ -808,7 +813,7 @@ function footer() {
               <img class="brand-mark" src="/static/favicon.svg" alt="" width="28" height="28">
               <span class="brand-name">Petrichor Shopping</span>
             </a>
-            <p>比較軸と確認手順を先に示し、買う前の迷いを小さくするガイド。AI解説と学びのコンテンツも、同じPetrichorの中でつながっています。</p>
+            <p>仕事と勉強の道具を、困りごとから選べる買い物ガイドです。</p>
           </div>
           <nav class="footer-links" aria-label="フッターナビゲーション">
             <a href="${shoppingPath}">Shopping</a>
@@ -817,7 +822,7 @@ function footer() {
             <a href="${privacyPath}">プライバシー</a>
           </nav>
         </div>
-        <p class="copyright">© ${new Date().getFullYear()} Petrichor. 商品条件は移動先の販売ページでご確認ください。</p>
+        <p class="copyright">© ${new Date().getFullYear()} Petrichor. 価格と在庫は、移動先の商品ページでご確認ください。</p>
       </div>
     </footer>
   `;
@@ -915,43 +920,41 @@ const hubBody = `
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Petrichor Shopping Guide</p>
-          <h1>買う前に、<br>「必要か」を確かめる。</h1>
-          <p class="hero-lead">仕事と学びのデジタル道具を、ランキングではなく失敗回避から考えるガイド。費用、使う場面、データ条件を先に整理します。</p>
+          <p class="eyebrow">仕事と勉強の道具えらび</p>
+          <h1>毎日の<wbr>「地味に不便」、<br>道具で<wbr>片づけませんか。</h1>
+          <p class="hero-lead">会議のあとの議事録。何度も切り替えるウィンドウ。カバンの中の充電器3つ。よくある困りごとから、合う道具を選べます。買わなくても直せるときは、その方法も書いています。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="${recorderPath}">AIレコーダーを1分診断 <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="${aiGuidePath}">AI解説を読む <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="#guides">困りごとから選ぶ <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="route-map" aria-label="Petrichor内の導線">
-          <a class="route-card" href="${shoppingPath}">
-            <span class="route-step">01 / CHOOSE</span>
-            <strong>Shopping</strong>
-            <p>必要性と総費用を確かめ、買わない選択も残す。</p>
+        <div class="route-map" aria-label="よく見られる困りごと">
+          <a class="route-card" href="${recorderPath}">
+            <strong>議事録に時間を取られる</strong>
+            <p>AIレコーダーで、録音から要約まで</p>
           </a>
-          <a class="route-card" href="${aiGuidePath}">
-            <span class="route-step">02 / UNDERSTAND</span>
-            <strong>AI解説</strong>
-            <p>AIの仕組みと使いどころを、平易な言葉で理解する。</p>
+          <a class="route-card" href="/shopping/mobile-monitor-check/">
+            <strong>画面が狭くて作業が進まない</strong>
+            <p>持ち運べる2枚目のモニター</p>
           </a>
-          <a class="route-card" href="${learningPath}">
-            <span class="route-step">03 / PRACTICE</span>
-            <strong>Petrichor Learning</strong>
-            <p>理解したことを、仕事や学びで使える形にする。</p>
+          <a class="route-card" href="/shopping/usb-c-charger-watt-check/">
+            <strong>充電器が多くてカバンが重い</strong>
+            <p>PCもスマホも充電できる1台</p>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    ${guideShelf()}
+
+    <section class="section section-soft">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Featured guide</p>
-            <h2>AIレコーダー、本当に必要？</h2>
-            <p class="section-intro">5つの条件と3年間の費用から、「買う」「スマホで試す」「規定を先に確認」を分ける購入前診断です。</p>
+            <p class="eyebrow">会議が多い人へ</p>
+            <h2>会議のあと、まだ議事録を書いていますか。</h2>
+            <p class="section-intro">AIレコーダーは、録音を文字にして、要約まで作ってくれる道具です。会議中はメモより会話に集中できます。</p>
           </div>
-          <a class="text-link" href="${recorderPath}">1分診断へ →</a>
+          <a class="text-link" href="${recorderPath}">自分に合う1台を見る →</a>
         </div>
         <article class="feature">
           <figure class="editorial-figure feature-visual">
@@ -960,92 +963,47 @@ const hubBody = `
               <source type="image/webp" srcset="/static/shopping/ai-recorder-decision-640.webp 640w, /static/shopping/ai-recorder-decision-960.webp 960w, /static/shopping/ai-recorder-decision-1536.webp 1536w" sizes="(max-width: 760px) calc(100vw - 2rem), 1200px">
               <img class="editorial-image" src="/static/shopping/ai-recorder-decision-1536.webp" alt="録音、文字起こし、情報管理、費用確認から購入判断へ進む流れのイメージ図" width="1536" height="983" loading="lazy" decoding="async">
             </picture>
-            <figcaption>特定の商品・順位を示さず、録音から費用・情報管理の確認までを表した編集用イメージです。</figcaption>
+            <figcaption>録音から文字起こし、要約までの流れ（イメージ図）</figcaption>
           </figure>
           <div class="feature-copy">
-            <div class="meta-row">
-              <span class="tag">1分診断</span>
-              <span class="tag">3年総額</span>
-              <span class="tag">データ条件</span>
-            </div>
-            <h3>AIレコーダー必要度・3年総額診断</h3>
-            <p>月間利用量、通話・対面・装着、スマホでの代替、継続費用、AI学習条件を順に確認。実機未検証の精度ランキングはしません。</p>
+            <h3>通話も録りたい？　手ぶらで録りたい？</h3>
+            <p>使い方で選ぶ機種が変わります。5つの質問に答えると、合う1台が分かります。毎月の料金まで入れた、3年間の合計も計算できます。</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="${recorderPath}">5つの条件で判定する <span aria-hidden="true">→</span></a>
+              <a class="button button-primary" href="${recorderPath}">AIレコーダーを1分診断 <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <aside class="decision-panel" aria-label="このガイドで確認する順序">
-            <span>BUY OR NOT</span>
-            <strong>買う理由がなければ、買わない。</strong>
+          <aside class="decision-panel" aria-label="AIレコーダーが向く人">
+            <span>こんな人に</span>
+            <strong>1つでも当てはまるなら、試す価値があります。</strong>
             <ol>
-              <li>月に何分使うか</li>
-              <li>スマホでは何が不足か</li>
-              <li>3年間でいくらかかるか</li>
-              <li>録音許可とデータ条件</li>
+              <li>週に何度も会議がある</li>
+              <li>メモを取ると話に集中できない</li>
+              <li>電話の内容も残しておきたい</li>
+              <li>録音を聞き返す時間がない</li>
             </ol>
           </aside>
         </article>
-        <aside class="cross-link" style="margin-top:1.25rem">
-          <div>
-            <h3>旅行用品の既存ガイドも残しています</h3>
-            <p>1〜3泊向けスーツケースを、航空会社の条件・外寸・重さ・使う場面から確認します。</p>
-          </div>
-          <a class="button button-secondary" href="${articlePath}">スーツケース比較へ <span aria-hidden="true">→</span></a>
-        </aside>
       </div>
     </section>
-
-    ${guideShelf()}
 
     <section class="section section-soft">
       <div class="container">
-        <p class="eyebrow">Editorial promise</p>
-        <h2>数字を盛らず、確認できることから書く。</h2>
-        <p class="section-intro">価格やプランは動き、AI機能のデータ条件もサービスごとに違います。変わりやすい事実を断定せず、読者が公式情報で確かめられる順序を大切にします。</p>
-        <div class="principles" style="margin-top:2rem">
+        <h2>このサイトの決めごと</h2>
+        <div class="principles" style="margin-top:1.5rem">
           <article class="principle">
-            <span class="principle-no">01 / SOURCE</span>
-            <h3>最新条件は公式で確認</h3>
-            <p>メーカー、料金ページ、販売ページの最新情報を、購入直前の判断材料にします。</p>
+            <h3>弱点も書きます</h3>
+            <p>良いところだけ並べると、届いてからがっかりします。どのタイプにも、気をつけることを1つ以上書いています。</p>
           </article>
           <article class="principle">
-            <span class="principle-no">02 / AXIS</span>
-            <h3>比較軸を先に示す</h3>
-            <p>商品名の羅列ではなく、用途ごとに見るポイントを整理します。</p>
+            <h3>使ったふりはしません</h3>
+            <p>実際に使っていない商品を、使った感想のように書くことはありません。公式情報と仕様をもとにしています。</p>
           </article>
           <article class="principle">
-            <span class="principle-no">03 / HONESTY</span>
-            <h3>体験は本人の言葉だけ</h3>
-            <p>使っていないものを使ったように書かず、未確認事項は明示します。</p>
+            <h3>買わずに済むなら、そう書きます</h3>
+            <p>設定を変えるだけで直ることもあります。お金をかける前に試せることは、先に書いています。</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <p class="eyebrow">One domain, three paths</p>
-        <h2>買い物の先に、理解と学びを。</h2>
-        <div class="path-grid" style="margin-top:2rem">
-          <article class="path-card">
-            <span class="path-label">SHOPPING</span>
-            <h3>必要性を診断する</h3>
-            <p>仕事や学びの道具を、費用と使う条件から選びます。</p>
-            <p><a class="text-link" href="${recorderPath}">AIレコーダー診断へ →</a></p>
-          </article>
-          <article class="path-card">
-            <span class="path-label">AI GUIDE</span>
-            <h3>AIを理解する</h3>
-            <p>話題の言葉を、初めての人にもわかる形でほどきます。</p>
-            <p><a class="text-link" href="${aiGuidePath}">AI解説へ →</a></p>
-          </article>
-          <article class="path-card">
-            <span class="path-label">LEARNING</span>
-            <h3>手を動かして学ぶ</h3>
-            <p>知識を仕事や学習で使えるスキルへつなげます。</p>
-            <p><a class="text-link" href="${learningPath}">Learningへ →</a></p>
-          </article>
-        </div>
+        <p style="margin-top:2rem">道具がそろったら、使い方も。<a class="text-link" href="${aiGuidePath}">AIの使い方の記事</a>と、<a class="text-link" href="${learningPath}">登録なしで受けられる無料講座</a>もあります。</p>
       </div>
     </section>
   </main>
@@ -1057,7 +1015,7 @@ const hubJsonLd = [
     "@type": "WebSite",
     name: "Petrichor Shopping",
     url: hubCanonical,
-    description: "必要性、総費用、データ条件から失敗を避ける、Petrichorの買い物ガイド。"
+    description: "仕事と勉強の道具を、困りごとから選べる買い物ガイド。"
   },
   {
     "@context": "https://schema.org",
@@ -1085,195 +1043,111 @@ const articleBody = `
     <header class="hero article-hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Carry-on suitcase guide</p>
-          <h1>1〜3泊向け<br>機内持ち込み対応<br>スーツケースの選び方</h1>
-          <p class="hero-lead">「対応」と書いてあるだけでは決めない。航空会社の条件、外寸、重さ、開き方を順番に確認するための比較ガイドです。</p>
-          <div class="article-meta">
-            <span>選定テーマ：短期旅行・出張</span>
-            <span>価格・在庫：移動先で要確認</span>
-            <span>実体験：未掲載・未確認の体験は断定しません</span>
-          </div>
+          <p class="eyebrow">1〜3泊の旅行・出張に</p>
+          <h1>預けずに乗って、<br>着いたら<wbr>すぐ街へ。</h1>
+          <p class="hero-lead">機内に持ち込めるスーツケースなら、到着後に荷物が出てくるのを待たなくて済みます。預けた荷物が届かない心配もありません。1〜3泊に合う大きさのものを、使い方別に3タイプから選べます。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#types">3タイプを比較する</a>
-            <a class="button button-secondary" href="#steps">購入前チェックを見る</a>
+            <a class="button button-primary" href="#types">合うタイプを見る <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#steps">注文前に見るところ</a>
           </div>
         </div>
-        <div class="route-map" aria-hidden="true">
-          <div class="route-card">
-            <span class="route-step">CHECK 01</span>
-            <strong>航空会社の最新条件</strong>
-            <p>路線・機材・運賃種別も確認。</p>
-          </div>
-          <div class="route-card">
-            <span class="route-step">CHECK 02</span>
-            <strong>外寸と重量</strong>
-            <p>キャスターや持ち手を含む表記を見る。</p>
-          </div>
-          <div class="route-card">
-            <span class="route-step">CHECK 03</span>
-            <strong>使う場面</strong>
-            <p>移動中に何を取り出すかで機能を選ぶ。</p>
-          </div>
+        <div class="route-map" aria-label="使い方から選ぶ">
+          <a class="route-card" href="#types">
+            <strong>移動中もPCを使う</strong>
+            <p>前が開くフロントオープン</p>
+          </a>
+          <a class="route-card" href="#types">
+            <strong>階段や乗り換えが多い</strong>
+            <p>とにかく軽いタイプ</p>
+          </a>
+          <a class="route-card" href="#types">
+            <strong>帰りにお土産が増える</strong>
+            <p>広げられる拡張機能付き</p>
+          </a>
         </div>
       </div>
     </header>
 
     <article class="article-body">
-      <div class="reading">
-        <div class="lead-box">
-          <strong>先に結論：</strong>
-          機内持ち込みの可否を商品名だけで判断せず、利用する航空会社の公式条件と、購入候補の外寸・重量を照合してください。そのうえで、移動中にPCや書類を出すならフロントオープン、荷物量の余裕を優先するなら拡張機能、取り回しを優先するなら軽さを比較します。
-        </div>
-
-        <nav class="toc" aria-label="目次">
-          <strong>この記事で確認すること</strong>
-          <ol>
-            <li><a href="#why-check">「対応」だけで決められない理由</a></li>
-            <li><a href="#axes">4つの比較軸</a></li>
-            <li><a href="#types">3タイプの違い</a></li>
-            <li><a href="#steps">購入前の確認手順</a></li>
-            <li><a href="#experience">実体験の掲載方針</a></li>
-            <li><a href="#candidates">楽天市場で候補を探す</a></li>
-          </ol>
-        </nav>
-
-        <h2 id="why-check">「機内持ち込み対応」だけで決められない理由</h2>
-        <p>手荷物の条件は、航空会社だけでなく、路線、機材、運賃種別などで変わる場合があります。さらに、スーツケースのサイズ表記が本体だけなのか、キャスターやハンドルを含む外寸なのかも確認が必要です。</p>
-        <p>拡張機能付きなら、通常時には条件内でも、拡張した状態では外れる可能性があります。購入前には「使う便の公式条件」と「実際に持ち込む状態の外寸・重量」を組み合わせて判断するのが安全です。</p>
-        <aside class="note-box">
-          <strong>このガイドの役割</strong>
-          <p>特定の航空会社に共通する上限値を断定するものではありません。搭乗前には、利用する航空会社の公式サイトで最新情報を確認してください。</p>
-        </aside>
-
-        <figure class="editorial-figure article-visual">
-          <picture>
-            <source type="image/avif" srcset="/static/shopping/carry-on-measurement-guide-640.avif 640w, /static/shopping/carry-on-measurement-guide-960.avif 960w, /static/shopping/carry-on-measurement-guide-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 2rem), 760px">
-            <source type="image/webp" srcset="/static/shopping/carry-on-measurement-guide-640.webp 640w, /static/shopping/carry-on-measurement-guide-960.webp 960w, /static/shopping/carry-on-measurement-guide-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 2rem), 760px">
-            <img class="editorial-image" src="/static/shopping/carry-on-measurement-guide-1200.webp" alt="一般的なスーツケースの外寸測定位置と、通常時・拡張時を分けて確認する方法のイメージ図" width="1200" height="800" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>イメージ図。外寸はキャスター・ハンドルを含むか、拡張前後で変わるかを確認し、利用便の公式条件と照合してください。</figcaption>
-        </figure>
-
-        <h2 id="axes">迷いを減らす4つの比較軸</h2>
-        <h3>1. 外寸は「移動時の状態」で見る</h3>
-        <p>キャスター、固定されたハンドル、ポケットなどを含む外寸かを商品ページで確かめます。拡張できる場合は、通常時と拡張時の両方を確認します。</p>
-        <h3>2. 本体重量は荷物の余白になる</h3>
-        <p>同じ大きさでも本体重量は異なります。持ち込める総重量に条件がある場合、本体が重いほど中に入れられる荷物の余白は小さくなります。</p>
-        <h3>3. 開き方は「どこで取り出すか」で選ぶ</h3>
-        <p>フロントオープンは、移動中にPCや書類へアクセスしたい場面と相性があります。一方で、収納部の構成や開口部の広さは商品ごとに違うため、写真と寸法を確認します。</p>
-        <h3>4. ストッパーや拡張は使う場面で判断する</h3>
-        <p>電車移動が多いならキャスターストッパー、帰りの荷物が増えやすいなら拡張機能が候補になります。ただし、機構の追加による重量や、拡張後の外寸も合わせて見ます。</p>
-
-        <div class="comparison-wrap" role="region" aria-label="スーツケース機能の比較表" tabindex="0">
-          <table class="comparison">
-            <thead>
-              <tr>
-                <th scope="col">比較タイプ</th>
-                <th scope="col">向きやすい場面</th>
-                <th scope="col">確認したい点</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>フロントオープン＋ストッパー</td>
-                <td>PCを取り出す、電車で移動する</td>
-                <td>収納部の形、機構を含む重量、操作位置</td>
-              </tr>
-              <tr>
-                <td>軽量スタンダード</td>
-                <td>階段や乗り換えが多い、重量の余白を残したい</td>
-                <td>耐久性に関する仕様、持ち手、キャスター</td>
-              </tr>
-              <tr>
-                <td>拡張機能付き</td>
-                <td>帰りに荷物が増えやすい</td>
-                <td>拡張後の外寸、持ち込み条件、ファスナー部</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="types">用途から選ぶ3タイプ</h2>
-      </div>
-
       <div class="container">
+        <h2 id="types">使い方で選ぶ、3つのタイプ</h2>
         <div class="type-grid">
           <article class="type-card featured-type">
-            <span class="tag">移動中の出し入れ重視</span>
+            <span class="tag">移動中もPCを使うなら</span>
             <h3>フロントオープン＋ストッパー</h3>
-            <p>PCや書類を開きやすく、電車内で転がりにくい機能を探す人向け。機構を含む重量と、内部の仕切り方まで確認します。</p>
+            <p>前のポケットを開けるだけで、PCや書類をさっと出せます。新幹線の席や保安検査の前で、床にスーツケースを広げなくて済みます。ストッパー付きなら、電車で転がっていく心配も減ります。</p>
+            <p><strong>気をつけること：</strong>仕組みが増えるぶん、重くなりやすいタイプです。</p>
             ${cta("featured")}
           </article>
           <article class="type-card">
-            <span class="tag">取り回し重視</span>
+            <span class="tag">階段や乗り換えが多いなら</span>
             <h3>軽量スタンダード</h3>
-            <p>階段や長い乗り換えを想定し、本体の軽さを優先したい人向け。軽さだけでなく、持ち手やキャスターの仕様も見ます。</p>
+            <p>駅の階段で持ち上げるとき、軽さの差はそのまま体の楽さになります。本体が軽ければ、重さの制限の中で荷物も多めに入れられます。</p>
+            <p><strong>気をつけること：</strong>軽さだけで選ばず、持ち手とキャスターの作りも写真で見てください。</p>
             ${cta("lightweight")}
           </article>
           <article class="type-card">
-            <span class="tag">荷物の増加に備える</span>
+            <span class="tag">帰りに荷物が増えるなら</span>
             <h3>拡張機能付き</h3>
-            <p>帰りの荷物が増えやすい人向け。拡張後の状態が機内持ち込み条件から外れないか、必ず別に確認します。</p>
+            <p>行きはすっきり、帰りはファスナーを開いて広げる。お土産のために紙袋を増やさなくて済みます。</p>
+            <p><strong>気をつけること：</strong>広げた状態では、機内に持ち込める大きさを超えることがあります。帰りは預ける前提で考えると安心です。</p>
             ${cta("expandable")}
           </article>
         </div>
       </div>
 
       <div class="reading">
-        <h2 id="steps">購入前の確認手順</h2>
-        <ol class="checklist">
-          <li><strong>使う便を決める。</strong><br>航空会社、路線、機材、運賃種別がわかる範囲で整理します。</li>
-          <li><strong>公式の手荷物条件を見る。</strong><br>サイズだけでなく、個数と重量、注意事項も確認します。</li>
-          <li><strong>候補の外寸と本体重量を照合する。</strong><br>キャスターや持ち手を含むか、拡張時はどうなるかを見ます。</li>
-          <li><strong>移動中に出すものを決める。</strong><br>PC、書類、充電器などを出すなら、開口部と収納場所を確認します。</li>
-          <li><strong>販売条件を購入直前に再確認する。</strong><br>価格、送料、納期、在庫、返品条件は楽天市場の商品ページを優先します。</li>
-        </ol>
-
-        <section class="experience-box" id="experience" aria-labelledby="experience-title">
-          <strong id="experience-title">実体験の掲載について</strong>
-          <p>この記事では、運営者が確認していない使用感を「使った感想」として掲載しません。本人が実際に使った条件と製品を確認できた段階で、便利だった点と困った点を追記します。</p>
-        </section>
-
-        <h2 id="candidates">楽天市場で候補を探す</h2>
-        <p>この時点では、特定商品を順位づけしていません。まず自分に必要なタイプを決め、移動先の商品ページで最新の仕様と販売条件を確認してください。</p>
         <div class="lead-box">
-          <strong>最初の候補：</strong>
-          短期の出張や旅行でPCを持ち歩き、電車移動も多いなら、フロントオープンとキャスターストッパーを軸に探せます。
-          <div class="hero-actions">
-            ${cta("featured")}
-          </div>
+          <strong>迷ったら：</strong>
+          出張でPCを持ち歩く人はフロントオープン、旅行が中心の人は軽量タイプ。どちらも、乗る航空会社の大きさと重さの制限に入るかを見てから注文してください。
         </div>
 
-        <h2>買い物の次に、AIを理解する</h2>
-        <p>比較や検索にAIを使うなら、「AIがもっともらしく間違えることがある」という前提も大切です。PetrichorのAI解説とLearningで、情報を確かめながら使う考え方を続けて学べます。</p>
-        <aside class="cross-link">
-          <div>
-            <h3>AIの仕組みをやさしく読む</h3>
-            <p>言葉の意味から、できること・できないことまで。</p>
-          </div>
-          <a class="button button-primary" href="${aiGuidePath}">AI解説へ <span aria-hidden="true">→</span></a>
-        </aside>
-        <aside class="cross-link">
-          <div>
-            <h3>Petrichor Learningで手を動かす</h3>
-            <p>情報の確かめ方を、実践できる学びに変える。</p>
-          </div>
-          <a class="button button-secondary" href="${learningPath}">Learningへ <span aria-hidden="true">→</span></a>
-        </aside>
+        <h2 id="why-check">「機内持ち込み対応」でも、持ち込めないことがある</h2>
+        <p>持ち込める大きさと重さは、航空会社、路線、機材、運賃種別などで変わります。商品名に「対応」と書いてあっても、すべての便に当てはまるわけではありません。乗る便が決まっていれば、航空会社のサイトで上限を見て、商品ページの外寸と比べます。</p>
+        <figure class="editorial-figure article-visual">
+          <picture>
+            <source type="image/avif" srcset="/static/shopping/carry-on-measurement-guide-640.avif 640w, /static/shopping/carry-on-measurement-guide-960.avif 960w, /static/shopping/carry-on-measurement-guide-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 2rem), 760px">
+            <source type="image/webp" srcset="/static/shopping/carry-on-measurement-guide-640.webp 640w, /static/shopping/carry-on-measurement-guide-960.webp 960w, /static/shopping/carry-on-measurement-guide-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 2rem), 760px">
+            <img class="editorial-image" src="/static/shopping/carry-on-measurement-guide-1200.webp" alt="一般的なスーツケースの外寸測定位置と、通常時・拡張時を分けて確認する方法のイメージ図" width="1200" height="800" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>外寸は、キャスターと持ち手を含めた大きさで見ます。拡張できるものは、広げたときの大きさも確かめてください（イメージ図）。</figcaption>
+        </figure>
+
+        <h2 id="axes">商品ページで見るのは、この4つ</h2>
+        <h3>1. 外寸</h3>
+        <p>キャスターと持ち手を含めた大きさかどうかを見ます。本体だけの寸法が書かれている商品もあります。</p>
+        <h3>2. 本体の重さ</h3>
+        <p>機内に持ち込む荷物には、重さの上限もあります。本体が軽いほど、中に入れられる量が増えます。</p>
+        <h3>3. 開き方</h3>
+        <p>前から開くタイプは、移動中の出し入れが楽です。PCが入る大きさかどうか、ポケットの寸法も確かめます。</p>
+        <h3>4. ストッパーと拡張</h3>
+        <p>電車によく乗るならストッパー、帰りに荷物が増えるなら拡張機能。両方付いたものは重くなりやすいので、使わない機能は外して選びます。</p>
+
+        <h2 id="steps">注文する前に見るところ</h2>
+        <ol class="checklist">
+          <li>乗る航空会社のサイトで、大きさ、重さ、個数の上限を見る。</li>
+          <li>商品ページの外寸が、キャスターと持ち手を含むか確かめる。</li>
+          <li>PCを入れるなら、前ポケットの寸法と比べる。</li>
+          <li>届く日、返品の条件、保証の期間を見る。</li>
+        </ol>
+
+        <h2 id="candidates">楽天市場で候補を探す</h2>
+        <p>出張でも旅行でも使うなら、前から開いてストッパーも付いたタイプが使いやすい組み合わせです。</p>
+        ${cta("featured")}
 
         <section class="faq" aria-labelledby="faq-title">
-          <h2 id="faq-title">よくある確認</h2>
+          <h2 id="faq-title">よくある質問</h2>
           <details>
             <summary>「機内持ち込み対応」なら、どの便でも持ち込めますか？</summary>
-            <p>一律には言えません。航空会社、路線、機材、運賃種別などで条件が変わる場合があります。搭乗する便について、航空会社の公式情報を確認してください。</p>
+            <p>いいえ。航空会社、路線、機材、運賃種別などで上限が変わります。乗る便の条件を、航空会社のサイトで確かめてください。</p>
           </details>
           <details>
             <summary>拡張機能を使っても機内持ち込みできますか？</summary>
-            <p>拡張すると外寸が変わるため、通常時と同じ扱いになるとは限りません。拡張後の外寸と、利用する便の条件を照合してください。</p>
+            <p>広げると外寸が大きくなるので、上限を超えることがあります。機内に持ち込むときは、広げずに使うのが安全です。</p>
           </details>
           <details>
             <summary>このページの商品は実際に使って比較していますか？</summary>
-            <p>現段階では運営者の実体験は未記入です。使っていない商品を使ったようには書かず、本人が確認できた体験だけを上の専用欄へ追記します。</p>
+            <p>いいえ。実際に使ったレビューではありません。仕様と、航空会社ごとに条件が違うという前提をもとに、選び方をまとめています。</p>
           </details>
         </section>
       </div>
@@ -1287,7 +1161,7 @@ const faqEntities = [
     name: "「機内持ち込み対応」なら、どの便でも持ち込めますか？",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "一律には言えません。航空会社、路線、機材、運賃種別などで条件が変わる場合があります。搭乗する便について、航空会社の公式情報を確認してください。"
+      text: "いいえ。航空会社、路線、機材、運賃種別などで上限が変わります。乗る便の条件を、航空会社のサイトで確かめてください。"
     }
   },
   {
@@ -1295,7 +1169,7 @@ const faqEntities = [
     name: "拡張機能を使っても機内持ち込みできますか？",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "拡張すると外寸が変わるため、通常時と同じ扱いになるとは限りません。拡張後の外寸と、利用する便の条件を照合してください。"
+      text: "広げると外寸が大きくなるので、上限を超えることがあります。機内に持ち込むときは、広げずに使うのが安全です。"
     }
   },
   {
@@ -1303,7 +1177,7 @@ const faqEntities = [
     name: "このページの商品は実際に使って比較していますか？",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "現段階では運営者の実体験は未記入です。使っていない商品を使ったようには書かず、本人が確認できた体験だけを専用欄へ追記します。"
+      text: "いいえ。実際に使ったレビューではありません。仕様と、航空会社ごとに条件が違うという前提をもとに、選び方をまとめています。"
     }
   }
 ];
@@ -1313,7 +1187,7 @@ const articleJsonLd = [
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "1〜3泊向け機内持ち込み対応スーツケースの選び方",
-    description: "航空会社の条件、外寸、重量、開き方から、短期旅行向けスーツケースの比較軸を整理するガイド。",
+    description: "1〜3泊の旅行と出張に合う機内持ち込みスーツケースを、使い方別に3タイプから選べるガイド。",
     mainEntityOfPage: articleCanonical,
     author: { "@type": "Organization", name: "Petrichor" },
     publisher: { "@type": "Organization", name: "Petrichor", url: siteUrl },
@@ -1336,8 +1210,8 @@ const articleJsonLd = [
 ];
 
 const hubHtml = shell({
-  title: "Petrichor Shopping｜買う前に必要性と総費用を診断",
-  description: "仕事と学びのデジタル道具を、ランキングではなく失敗回避から考えるPetrichorの買い物ガイド。AIレコーダーの必要度と3年総額を診断できます。",
+  title: "Petrichor Shopping｜困りごとから選ぶ、仕事と勉強の道具",
+  description: "議事録、狭い画面、重い充電器。仕事と勉強の困りごとから、AIレコーダー、モニター、マイク、充電器などの合うタイプを選べる買い物ガイドです。",
   canonical: hubCanonical,
   body: hubBody,
   jsonLd: hubJsonLd,
@@ -1346,7 +1220,7 @@ const hubHtml = shell({
 
 const articleHtml = shell({
   title: "1〜3泊向け機内持ち込み対応スーツケースの選び方｜Petrichor Shopping",
-  description: "機内持ち込み対応の表示だけで決めず、航空会社の条件、外寸、重量、フロントオープンやストッパーを比較する短期旅行向けガイド。",
+  description: "預けずに乗って、着いたらすぐ動ける。1〜3泊に合う機内持ち込みスーツケースを、フロントオープン、軽量、拡張の3タイプから選べます。持ち込めないケースと、注文前の確認も。",
   canonical: articleCanonical,
   body: articleBody,
   jsonLd: articleJsonLd

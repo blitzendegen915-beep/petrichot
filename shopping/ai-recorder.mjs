@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 export const recorderPath = "/shopping/ai-recorder-cost-check/";
 
 export const recorderPageCss = `
@@ -212,15 +214,8 @@ export const recorderPageCss = `
   font-size: 0.72rem;
   line-height: 1.55;
 }
-.rakuten-affiliate-source {
-  display: inline-block;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
+.diagnosis-result .rakuten-affiliate-source { background: #fff; }
+.diagnosis-result .rakuten-affiliate-source a { color: #8a3208; }
 .rakuten-link-block + .rakuten-link-block { margin-top: 0.8rem; }
 .cost-calculator {
   display: grid;
@@ -357,39 +352,39 @@ export const recorderPageScript = String.raw`
 
   const resultCopy = {
     policy_first: {
-      heading: "購入より先に、録音許可とデータ規定を確認",
-      summary: "学校・勤務先・取引先・個人情報を含む音声は、端末選びだけでは安全性を判断できません。録音の同意と組織ルール、保存先、AI学習条件を確認してから候補を絞ります。",
-      reasons: ["情報管理の条件が未確認", "録音には相手の同意が必要", "購入しても業務利用できない可能性"]
+      heading: "先に、録音してよいかを会社や学校に聞きましょう",
+      summary: "買ったあとで「仕事では使えない」と分かるのが、いちばんもったいない失敗です。ルールさえ確認できれば、機種選びはすぐ終わります。",
+      reasons: ["録音してよい会議か確認する", "音声の保存先に決まりがないか聞く", "相手にも録音することを伝える"]
     },
     smartphone_first: {
-      heading: "まずはスマホで試す",
-      summary: "月5時間以内で、まだスマホ録音を試していないなら、専用端末の前に短い録音から始める方が失敗を減らせます。録音開始の手間と文字起こしの使い道を確認してください。",
-      reasons: ["専用端末の必要性が未確認", "追加ハード費用は0円から試せる", "3分程度の短いテストで流れを確認"]
+      heading: "まずはスマホで1回、録ってみましょう",
+      summary: "次の会議をスマホで録って、文字にしてみてください。毎回アプリを開くのが面倒、通話が録れない、電池が心配。そう感じたら、専用機に替える意味があります。",
+      reasons: ["お金をかけずに試せる", "3分の録音で流れが分かる", "不便な点が分かると機種を選びやすい"]
     },
     smartphone_continue: {
-      heading: "いまのスマホ運用を続ける",
-      summary: "すでにスマホで不足がないなら、専用端末を増やす理由は薄い状態です。録音開始の速さや通話録音など、明確な不便が出たときに再検討できます。",
-      reasons: ["現状の手段で足りている", "端末代を追加しない", "不便が具体化してから比較できる"]
+      heading: "今のスマホ録音で足りています",
+      summary: "困っていないなら、そのままで大丈夫です。通話も録りたい、録音の開始をもっと早くしたいと感じたら、専用機の出番です。",
+      reasons: ["今の方法で困っていない", "本体代がかからない", "不便が出たらまた診断できる"]
     },
     cost_first: {
-      heading: "端末より先に、継続費用を確認",
-      summary: "月5時間を超えて使い、月額・年額プランを避けたい場合、端末を買っても文字起こし枠が足りない可能性があります。下の計算機で3年間の費用を先に出してください。",
-      reasons: ["無料枠を超える利用量", "有料プランを許容しない", "本体価格だけでは総額にならない"]
+      heading: "本体より、毎月の料金を先に見ましょう",
+      summary: "録る時間が長いので、無料で使える分を超えそうです。本体代だけで決めると、あとから料金が増えます。下の計算で、3年間の合計を見てから選んでください。",
+      reasons: ["月5時間を超えて使う", "無料の範囲に収まりにくい", "3年間の合計で比べると選びやすい"]
     },
     plaud_note: {
-      heading: "PLAUD Noteを候補に、仕様とデータ条件を確認",
-      summary: "通話または対面録音が必要で、音声認識学習への利用を避けたい条件です。公式情報上のデータ処理方針を確認しつつ、無料枠と3年間の費用を照合してください。",
-      reasons: ["通話・対面の両モード", "公式はAI学習に使わないと案内", "月300分を超えると追加費用を確認"]
+      heading: "PLAUD Noteが合いそうです",
+      summary: "会議も電話も1台で録れて、音声をAIの学習に使わないと公式に案内しています。仕事の会話を残したい人に合う組み合わせです。",
+      reasons: ["対面と通話の両方を録れる", "音声をAIの学習に使わないと案内", "月300分までは追加料金なしで始められる"]
     },
     plaud_notepin: {
-      heading: "PLAUD NotePinを候補に、装着方法を確認",
-      summary: "身につけて対面録音したい条件です。NotePinは公式情報上、対面録音向けで通話録音には非対応です。装着位置と録音同意、月間利用時間を確認してください。",
-      reasons: ["ハンズフリーの対面録音", "通話録音には使わない", "月300分を超えると追加費用を確認"]
+      heading: "PLAUD NotePinが合いそうです",
+      summary: "身につけて使えるので、両手が空きます。現場の打ち合わせや立ち話のように、机がない場面でも録り逃しを減らせます。",
+      reasons: ["手ぶらで録れる", "対面の会話向け（通話は録れない）", "月300分までは追加料金なしで始められる"]
     },
     card_compare: {
-      heading: "カード型2機種を、用途とデータ条件で比較",
-      summary: "スマホだけでは不足があり、通話または対面録音をすぐ始めたい条件です。PLAUD NoteとNotta Memoを、無料枠・継続費用・データ方針で比較してください。",
-      reasons: ["専用端末の不便解消が具体的", "通話と対面の用途を確認", "価格ではなく3年総額で比較"]
+      heading: "PLAUD NoteかNotta Memoが合いそうです",
+      summary: "どちらも会議と電話の両方を録れるカード型です。音声の扱いを重視するならPLAUD Note、最初の出費を抑えたいならNotta Memoから見てください。",
+      reasons: ["スマホ録音の不便をなくせる", "対面と通話の両方に対応", "毎月の料金も含めて比べる"]
     }
   };
 
@@ -531,6 +526,13 @@ export const recorderPageScript = String.raw`
 })();
 `;
 
+// 記事へのリンクの文言は、実在する記事のタイトルから取る。
+function articleTitle(slug) {
+  const m = readFileSync(new URL(`../affiliate/content/${slug}.md`, import.meta.url), "utf8").match(/^title:\s*(.+)$/m);
+  if (!m) throw new Error(`記事が見つかりません: ${slug}`);
+  return m[1].trim();
+}
+
 export function createAiRecorderPage({
   siteUrl,
   shoppingPath,
@@ -556,17 +558,12 @@ export function createAiRecorderPage({
     <header class="hero recorder-hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">AI recorder decision check</p>
-          <h1>AIレコーダー、<br>本当に必要？</h1>
-          <p class="hero-lead">5つの条件と3年間の費用から、「買う」「スマホで試す」「規定を先に確認」を分けます。実機レビューではなく、公式情報を照合する購入前チェックです。</p>
-          <div class="article-meta">
-            <span>所要時間：約1分</span>
-            <span>入力：端末内だけで処理</span>
-            <span>公式情報確認：2026年8月8日</span>
-          </div>
+          <p class="eyebrow">AIレコーダーの選び方</p>
+          <h1>会議のあと、<br>まだ議事録を<br>書いて<wbr>いますか。</h1>
+          <p class="hero-lead">録音して、文字にして、要約まで。AIレコーダーに任せると、会議中はメモより会話に集中できます。聞き返しながら打ち直す時間も減らせます。あなたに合う1台と、3年間でかかるお金が1分で分かります。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#diagnosis">5つの条件で判定する</a>
-            <a class="button button-secondary" href="#cost">3年総額を計算する</a>
+            <a class="button button-primary" href="#picks">3機種の違いを見る <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#diagnosis">1分で診断する <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="recorder-hero-visual">
@@ -575,19 +572,48 @@ export function createAiRecorderPage({
             <source type="image/webp" srcset="/static/shopping/ai-recorder-decision-640.webp 640w, /static/shopping/ai-recorder-decision-960.webp 960w, /static/shopping/ai-recorder-decision-1536.webp 1536w" sizes="(max-width: 900px) calc(100vw - 2rem), 520px">
             <img class="editorial-image" src="/static/shopping/ai-recorder-decision-960.webp" alt="録音、文字起こし、情報管理、費用確認から購入判断へ進む流れのイメージ図" width="960" height="614" loading="eager" decoding="async">
           </picture>
-          <figcaption>特定の商品を再現した画像ではありません。録音から費用・情報管理の確認までを示す編集用イメージです。</figcaption>
+          <figcaption>録音から文字起こし、要約までの流れ（イメージ図）</figcaption>
         </figure>
       </div>
     </header>
 
-    <section class="section" id="diagnosis" aria-labelledby="diagnosis-title">
+    <section class="section" id="picks" aria-labelledby="picks-title">
+      <div class="container">
+        <h2 id="picks-title">使い方で選ぶ、3つの機種</h2>
+        <div class="type-grid" style="margin-top:1.5rem">
+          <article class="type-card featured-type">
+            <span class="tag">会議も電話も録りたいなら</span>
+            <h3>PLAUD Note</h3>
+            <p>カード型で、対面の会話とスマホの通話の両方に対応します。電話で決まった内容を、あとから文字で見返せます。音声をAIの学習に使わないと公式に案内しているので、仕事の会話を録る人にも選びやすい機種です。</p>
+            <p><strong>気をつけること：</strong>月300分を超えて文字にするなら、有料プランの料金もかかります。</p>
+            ${ctas.plaudNote}
+          </article>
+          <article class="type-card">
+            <span class="tag">手ぶらで録りたいなら</span>
+            <h3>PLAUD NotePin</h3>
+            <p>身につけて使うタイプです。現場の打ち合わせや立ち話など、机にスマホを置けない場面でも録れます。両手が空くので、作業しながらの記録にも向きます。</p>
+            <p><strong>気をつけること：</strong>スマホの通話は録音できません。</p>
+            ${ctas.plaudNotePin}
+          </article>
+          <article class="type-card">
+            <span class="tag">最初の出費を抑えたいなら</span>
+            <h3>Notta Memo</h3>
+            <p>対面と通話の両方に対応しながら、公式の本体価格はこの3つの中でいちばん低めでした（2026年8月8日時点）。文字起こしサービスのNottaと一緒に使えます。</p>
+            <p><strong>気をつけること：</strong>プランによっては、音声が認識の学習に使われることがあります。仕事の録音なら、下の「録音データの扱い」を読んでから選んでください。</p>
+            ${ctas.nottaMemo}
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="diagnosis" aria-labelledby="diagnosis-title">
       <div class="container">
         <div class="diagnosis-wrap">
           <div class="diagnosis-intro">
             <div>
-              <p class="eyebrow">Step 1 / Need check</p>
-              <h2 id="diagnosis-title">5つの条件を選ぶ</h2>
-              <p>判定は優劣ランキングではありません。専用端末を買わない結果も、同じ重さで出します。</p>
+              <p class="eyebrow">1分診断</p>
+              <h2 id="diagnosis-title">5つの質問で<wbr>合う1台が<wbr>分かります</h2>
+              <p>スマホで足りる人には、そうお伝えします。</p>
             </div>
             <span class="privacy-chip">入力内容は送信・保存しません</span>
           </div>
@@ -595,7 +621,7 @@ export function createAiRecorderPage({
           <form id="recorder-diagnosis" novalidate>
             <fieldset class="diagnosis-question">
               <legend><span class="question-no">01</span>月に何分くらい文字起こししますか？</legend>
-              <p class="question-help">無料枠に収まるか、有料プランが必要かを見る基準です。</p>
+              <p class="question-help">1時間の会議が週1回なら、月に約240分です。</p>
               <div class="answer-grid answer-grid-4">
                 <label class="answer-option"><input type="radio" name="minutes" value="under120"><span>120分以下</span></label>
                 <label class="answer-option"><input type="radio" name="minutes" value="under300"><span>121〜300分</span></label>
@@ -623,26 +649,26 @@ export function createAiRecorderPage({
             </fieldset>
 
             <fieldset class="diagnosis-question">
-              <legend><span class="question-no">04</span>文字起こしの月額・年額費用を許容できますか？</legend>
+              <legend><span class="question-no">04</span>毎月・毎年の料金がかかってもいいですか？</legend>
               <div class="answer-grid">
-                <label class="answer-option"><input type="radio" name="subscription" value="yes"><span>必要なら許容できる</span></label>
-                <label class="answer-option"><input type="radio" name="subscription" value="no"><span>継続費用は避けたい</span></label>
-                <label class="answer-option"><input type="radio" name="subscription" value="unknown"><span>総額を見て決める</span></label>
+                <label class="answer-option"><input type="radio" name="subscription" value="yes"><span>必要なら払える</span></label>
+                <label class="answer-option"><input type="radio" name="subscription" value="no"><span>本体代だけにしたい</span></label>
+                <label class="answer-option"><input type="radio" name="subscription" value="unknown"><span>合計を見て決める</span></label>
               </div>
             </fieldset>
 
             <fieldset class="diagnosis-question">
-              <legend><span class="question-no">05</span>録音データの扱いで、外せない条件は？</legend>
+              <legend><span class="question-no">05</span>録った音声の扱いで、気になることは？</legend>
               <div class="answer-grid">
-                <label class="answer-option"><input type="radio" name="data_policy" value="standard"><span>一般的な個人利用</span></label>
-                <label class="answer-option"><input type="radio" name="data_policy" value="no_training"><span>音声認識学習への利用不可</span></label>
-                <label class="answer-option"><input type="radio" name="data_policy" value="unconfirmed"><span>学校・会社の規定が未確認</span></label>
+                <label class="answer-option"><input type="radio" name="data_policy" value="standard"><span>特にない</span></label>
+                <label class="answer-option"><input type="radio" name="data_policy" value="no_training"><span>AIの学習に使われたくない</span></label>
+                <label class="answer-option"><input type="radio" name="data_policy" value="unconfirmed"><span>会社・学校のルールが分からない</span></label>
               </div>
             </fieldset>
 
             <div class="diagnosis-submit">
               <button class="button button-primary" type="submit">判定結果を見る</button>
-              <a class="text-link" href="#comparison">比較条件を先に確認 →</a>
+              <a class="text-link" href="#comparison">先に比較表を見る →</a>
               <p class="form-status" id="diagnosis-form-status" tabindex="-1" aria-live="polite"></p>
             </div>
           </form>
@@ -659,36 +685,36 @@ export function createAiRecorderPage({
 
             <div class="result-panel" data-result-panel="policy_first" hidden>
               <h4>次にすること</h4>
-              <p>録音相手の同意、学校・勤務先の規定、クラウド保存とAI学習条件を確認してください。条件が決まるまで購入リンクは表示しません。</p>
-              <a href="#data-policy">公式データ条件を確認する →</a>
+              <p>機種ごとの音声の扱いは、下にまとめています。確認のときに見せる資料としても使えます。</p>
+              <a href="#data-policy">録音データの扱いを見る →</a>
             </div>
             <div class="result-panel" data-result-panel="smartphone_first" hidden>
-              <h4>3分のテストから始める</h4>
-              <p>Notta Freeは公式上、月120分ですが1回3分までです。iPhone 12以降のボイスメモや対応Pixelの標準レコーダーも候補です。</p>
-              <a href="#smartphone-options">スマホの公式情報を見る →</a>
+              <h4>無料で試せる方法</h4>
+              <p>iPhone 12以降のボイスメモや、対応するPixelのレコーダーは、録音を文字にできます。Nottaの無料プランは月120分、1回3分までです。</p>
+              <a href="#smartphone-options">スマホとの違いを見る →</a>
             </div>
             <div class="result-panel" data-result-panel="smartphone_continue" hidden>
-              <h4>買わない判断</h4>
-              <p>専用端末でしか解決できない不便が出るまでは、現在の方法を続ける方が総額も機器管理も増えません。</p>
+              <h4>買わなくて大丈夫です</h4>
+              <p>専用機が必要になるのは、通話を録りたいときや、録音の時間が長くなってきたときです。</p>
             </div>
             <div class="result-panel" data-result-panel="cost_first" hidden>
-              <h4>3年間の総額を先に出す</h4>
-              <p>本体だけでなく有料プランを含めてから、予算内か判断します。</p>
-              <a href="#cost">総額計算へ移動する →</a>
+              <h4>3年間の合計を計算する</h4>
+              <p>本体代と毎年の料金を足した金額が分かります。</p>
+              <a href="#cost">計算する →</a>
             </div>
             <div class="result-panel" data-result-panel="plaud_note" hidden>
-              <h4>購入前に公式仕様を再確認</h4>
-              <p>PLAUD Noteは通話・対面の両モード。価格、無料枠、データ処理条件は購入日に公式ページと販売ページで照合してください。</p>
+              <h4>PLAUD Noteを見てみる</h4>
+              <p>価格はセールで変わります。今の値段は商品ページで見られます。</p>
               ${ctas.plaudNote}
             </div>
             <div class="result-panel" data-result-panel="plaud_notepin" hidden>
-              <h4>購入前に公式仕様を再確認</h4>
-              <p>PLAUD NotePinはウェアラブルの対面録音向けで、公式上は通話録音非対応です。</p>
+              <h4>PLAUD NotePinを見てみる</h4>
+              <p>価格はセールで変わります。今の値段は商品ページで見られます。</p>
               ${ctas.plaudNotePin}
             </div>
             <div class="result-panel" data-result-panel="card_compare" hidden>
-              <h4>カード型2機種の候補を探す</h4>
-              <p>楽天市場では価格・在庫・販売者・返品条件を確認し、公式仕様と一致するか照合してください。</p>
+              <h4>2つの機種を見比べる</h4>
+              <p>今の値段、届く日、販売しているお店を見比べてください。</p>
               ${ctas.aiRecorder}
               ${ctas.plaudNote}
               ${ctas.nottaMemo}
@@ -699,16 +725,16 @@ export function createAiRecorderPage({
       </div>
     </section>
 
-    <section class="section section-soft" id="cost" aria-labelledby="cost-title">
+    <section class="section" id="cost" aria-labelledby="cost-title">
       <div class="container">
-        <p class="eyebrow">Step 2 / Three-year cost</p>
-        <h2 id="cost-title">3年間の総費用を比べる</h2>
-        <p class="section-intro">本体価格だけではなく、年額プランと追加費用を同じ式に入れます。初期値は2026年8月8日の公式表示です。購入前に必ず上書きしてください。</p>
+        <p class="eyebrow">かかるお金</p>
+        <h2 id="cost-title">3年間でいくらかかる？</h2>
+        <p class="section-intro">本体が安くても、毎年の料金で逆転することがあります。機種を選ぶと、3年間の合計が出ます。金額は2026年8月8日の公式表示なので、今の値段に直して使ってください。</p>
 
         <div class="cost-calculator">
           <div class="calculator-fields">
             <div class="calculator-field">
-              <label for="cost-preset">公式表示の初期値</label>
+              <label for="cost-preset">機種とプラン</label>
               <select id="cost-preset">
                 <option value="plaud_note_starter">PLAUD Note＋Starter（月300分）</option>
                 <option value="plaud_note_pro">PLAUD Note＋Pro年額</option>
@@ -750,61 +776,52 @@ export function createAiRecorderPage({
 
     <article class="article-body" id="comparison">
       <div class="reading">
-        <p class="eyebrow">Step 3 / Official facts</p>
-        <h2>公式情報で比較できること</h2>
-        <p>ここでは実機の音質や精度を順位づけしません。価格、録音方法、無料枠、有料プラン、データ方針のように、一次情報で照合できる条件だけを扱います。</p>
+        <h2>スマホと3機種の比較表</h2>
         <div class="comparison-wrap" role="region" aria-label="AIレコーダーとスマホ録音の公式条件比較" tabindex="0">
           <table class="comparison">
             <thead>
               <tr>
                 <th scope="col">候補</th>
-                <th scope="col">公式表示の価格・無料枠</th>
-                <th scope="col">録音方法</th>
-                <th scope="col">購入前の注意</th>
+                <th scope="col">価格と、無料で文字にできる量</th>
+                <th scope="col">録れるもの</th>
+                <th scope="col">気をつけること</th>
               </tr>
             </thead>
             <tbody>
               <tr id="smartphone-options">
                 <td>スマホだけ</td>
-                <td>既存端末なら追加ハード0円。Notta Freeは月120分、1回3分まで</td>
-                <td>端末・アプリによる</td>
-                <td>まず短い録音で、開始操作と出力の使い道を確認</td>
+                <td>本体代なし。Notta無料プランは月120分、1回3分まで</td>
+                <td>機種とアプリによる</td>
+                <td>毎回アプリを開く手間がある</td>
               </tr>
               <tr>
                 <td>PLAUD Note</td>
-                <td>27,500円（通常価格表示）・Starter月300分。Pro年額16,800円</td>
+                <td>27,500円・月300分まで。増やすなら年16,800円</td>
                 <td>対面＋スマホ通話</td>
-                <td>セール価格は変動。月300分を超えるならプラン費用を追加</td>
+                <td>月300分を超えると有料プランが必要</td>
               </tr>
               <tr>
                 <td>PLAUD NotePin</td>
-                <td>27,500円（通常価格表示）・Starter月300分</td>
+                <td>27,500円・月300分まで</td>
                 <td>身につける対面録音</td>
-                <td>公式上、通話録音には非対応</td>
+                <td>通話は録れない</td>
               </tr>
               <tr>
                 <td>Notta Memo</td>
-                <td>23,500円・端末紐付け中はStarter月300分。Premium年額14,220円</td>
+                <td>23,500円・月300分まで。増やすなら年14,220円</td>
                 <td>対面＋スマホ通話</td>
-                <td>Starterは端末の紐付け解除で失効。データ条件をプラン別に確認</td>
+                <td>本体の登録を外すと、無料分も使えなくなる</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="data-policy">録音とデータ管理を先に決める</h2>
-        <div class="source-note"><strong>録音前に相手へ伝え、同意を得る。</strong><br>学校、勤務先、取引先、医療・相談などの音声は、所属組織の規定と保存場所も確認してください。</div>
-        <p>PLAUDは公式サポートで、AI処理時の音声・文字起こしデータをAIモデル学習に使わないと案内しています。一方、Nottaの公式FAQは、通常の音声認識で音声と認識結果がランダムに抽出され学習に使われる場合があり、「AI学習なし」はEnterpriseとBusiness Plusで提供すると案内しています。用途に合う最新条件を、契約前に確認してください。</p>
-
-        <h2>このページで断定しないこと</h2>
-        <ul class="checklist">
-          <li><strong>文字起こし精度の順位。</strong><br>同じ音声・同じ環境で実測していないため、No.1や最も正確とは書きません。</li>
-          <li><strong>音質や装着感。</strong><br>運営者の実機体験がないため、使用感を作りません。</li>
-          <li><strong>価格・在庫の継続。</strong><br>表示価格は確認日のスナップショットです。購入日の販売ページを優先します。</li>
-        </ul>
+        <h2 id="data-policy">録音データの扱い</h2>
+        <div class="source-note"><strong>録音するときは、先に相手へ伝えます。</strong><br>会社や学校の話を録るなら、録音のルールと、音声を保存してよい場所も聞いておきましょう。</div>
+        <p>PLAUDは、音声と文字起こしをAIの学習に使わないと公式サポートで案内しています。Nottaは、音声と文字起こしの一部が認識の学習に使われる場合があり、使われないようにできるのはEnterpriseとBusiness Plusのプランだと案内しています（どちらも2026年8月8日確認）。社外に出せない会話を録るなら、この違いは大きなポイントです。</p>
 
         <h2>確認した公式情報</h2>
-        <p>確認日：2026年8月8日。価格・プランは変動します。</p>
+        <p>2026年8月8日に確認しました。価格とプランは変わることがあります。商品を実際に使ったレビューではないので、音質や文字起こしの正確さの順位は付けていません。</p>
         <ul class="source-list">
           <li><a href="https://jp.plaud.ai/products/plaud-note-ai-voice-recorder" target="_blank" rel="noopener">PLAUD Note 公式商品ページ</a></li>
           <li><a href="https://jp.plaud.ai/products/notepin" target="_blank" rel="noopener">PLAUD NotePin 公式商品ページ</a></li>
@@ -818,22 +835,12 @@ export function createAiRecorderPage({
           <li><a href="https://support.google.com/pixelphone/answer/16267698?hl=ja" target="_blank" rel="noopener">Google Pixel レコーダーの文字起こし</a></li>
         </ul>
 
-        <h2>比較の次に、AIの扱い方を学ぶ</h2>
-        <p>文字起こしや要約は、録音できれば終わりではありません。出力を確認し、誤りを直し、必要な範囲だけ共有する運用が必要です。</p>
-        <aside class="cross-link">
-          <div>
-            <h3>AIの仕組みをやさしく読む</h3>
-            <p>文字起こしや生成AIの得意・不得意を理解する。</p>
-          </div>
-          <a class="button button-primary" href="${aiGuidePath}">AI解説へ <span aria-hidden="true">→</span></a>
-        </aside>
-        <aside class="cross-link">
-          <div>
-            <h3>Petrichor Learningで実践する</h3>
-            <p>確認と編集の手順を、仕事や学びで使える形にする。</p>
-          </div>
-          <a class="button button-secondary" href="${learningPath}">Learningへ <span aria-hidden="true">→</span></a>
-        </aside>
+        <h2>録ったあとを、もっと楽にする</h2>
+        <ul>
+          <li><a href="/ai-gijiroku-memo-jutsu/">${articleTitle("ai-gijiroku-memo-jutsu")}</a></li>
+          <li><a href="/ai-mojiokoshi-seido-kaizen/">${articleTitle("ai-mojiokoshi-seido-kaizen")}</a></li>
+          <li><a href="/kaigi-rokuon-mae-kakunin/">${articleTitle("kaigi-rokuon-mae-kakunin")}</a></li>
+        </ul>
       </div>
     </article>
   </main>
@@ -844,7 +851,7 @@ export function createAiRecorderPage({
       "@context": "https://schema.org",
       "@type": "WebApplication",
       name: "AIレコーダー必要度・3年総額診断",
-      description: "5つの条件と3年間の総費用から、AIレコーダーを買う前の判断材料を整理する無料診断。",
+      description: "5つの質問に答えると、合うAIレコーダーと3年間の合計金額が分かる無料診断。",
       url: canonical,
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web browser",
@@ -865,7 +872,7 @@ export function createAiRecorderPage({
   return {
     canonical,
     title: "AIレコーダーは必要？3年総額と用途で診断｜Petrichor Shopping",
-    description: "AIレコーダーを買う前に、月間利用量、録音方法、スマホでの代替、継続費用、データ条件を確認。3年間の総額もブラウザ内で計算できます。",
+    description: "会議も電話も録れるPLAUD Note、手ぶらのNotePin、本体価格が低めのNotta Memo。5つの質問で合う1台が分かり、毎年の料金を含めた3年間の合計も計算できます。",
     body,
     jsonLd
   };
