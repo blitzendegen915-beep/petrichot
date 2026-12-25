@@ -3530,21 +3530,27 @@ function renderToolsIndex() {
   <ul class="article-grid">
     ${TOOLS.map((t) => `
     <li class="article-card">
-      <a href="${toolUrl(t.slug)}">
-        <h2>${escapeHtml(t.title)}</h2>
-        <p>${escapeHtml(t.description)}</p>
+      <a class="card-link" href="${toolUrl(t.slug)}">
+        <div class="card-body">
+          <h2>${escapeHtml(t.title)}</h2>
+          <p class="desc">${escapeHtml(t.description)}</p>
+        </div>
       </a>
     </li>`).join("")}
     <li class="article-card">
-      <a href="${SHINDAN_URL}">
-        <h2>AIツール診断</h2>
-        <p>いくつかの質問に答えると、用途に合ったAIツールの候補と、そう判断した理由が出ます。</p>
+      <a class="card-link" href="${SHINDAN_URL}">
+        <div class="card-body">
+          <h2>AIツール診断</h2>
+          <p class="desc">いくつかの質問に答えると、用途に合ったAIツールの候補と、そう判断した理由が出ます。</p>
+        </div>
       </a>
     </li>
     <li class="article-card">
-      <a href="${ZUKAN_URL}">
-        <h2>AIツール図鑑</h2>
-        <p>動画、画像、資料、自動化など、用途ごとに${ZUKAN.length}件のAIツールを短い説明で並べています。</p>
+      <a class="card-link" href="${ZUKAN_URL}">
+        <div class="card-body">
+          <h2>AIツール図鑑</h2>
+          <p class="desc">動画、画像、資料、自動化など、用途ごとに${ZUKAN.length}件のAIツールを短い説明で並べています。</p>
+        </div>
       </a>
     </li>
   </ul>

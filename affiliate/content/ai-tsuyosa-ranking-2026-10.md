@@ -86,7 +86,7 @@ Geminiのアプリで最上位のモデルが使えるかどうかは、プラ�
 
 {{aff:gemini}}
 
-ClaudeとGPT-6の違いをもう少し詳しく知りたい方は、[Claude Fable 5.1とChatGPT 6の違い｜仕事別の使い分けを解説](/fable-5-1-vs-gpt-6/)で、仕事の種類ごとの使い分けを解説しています。Claudeのモデルの種類については[Claudeとは？開発元・モデルの種類・得意分野を解説](/claude-toha-nani/)もあわせてどうぞ。
+ClaudeとGPT-6の違いをもう少し詳しく知りたい方は、[Claude Fable 5.2とGPT-6.3 Astraの違い｜月20ドルで使えるのはどちらか](/fable-5-1-vs-gpt-6/)で、仕事の種類ごとの使い分けを解説しています。Claudeのモデルの種類については[Claudeとは？開発元・モデルの種類・得意分野を解説](/claude-toha-nani/)もあわせてどうぞ。
 
 ## 自分の仕事で「強さ」を確かめる手順
 
