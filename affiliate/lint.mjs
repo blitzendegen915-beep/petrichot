@@ -53,6 +53,9 @@ const ALLOWED_URL_PREFIXES = [
   // 2026-12-25 提携サービスの公式サイト(料金と機種の確認で開いたページ)
   "https://jp.plaud.ai/",
   "https://doraverse.com/",
+  // 2026-12-25 料金とプライバシー設定の確認で開いた公式ページ
+  "https://chatgpt.com/",
+  "https://privacy.claude.com/",
   // スマホの標準アプリの公式ヘルプ
   "https://support.apple.com/ja-jp/",
   "https://support.google.com/",

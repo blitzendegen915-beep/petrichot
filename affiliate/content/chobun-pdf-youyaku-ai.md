@@ -140,7 +140,7 @@ AIに長文を要約させるときは、「何のために」「どの形式で
 
 **関連記事**
 
-- [AIへの指示文(プロンプト)の書き方基本ガイド](https://petrichot.com/prompt-no-kakikata-kihon/)
+- [AIへの指示文（プロンプト）の書き方｜4つの欄を埋める基本の型](https://petrichot.com/prompt-no-kakikata-kihon/)
 - [AI議事録の作り方｜録音から共有まで、そのまま使える指示文つき](https://petrichot.com/ai-gijiroku-memo-jutsu/)
 
 **公式サイト**
