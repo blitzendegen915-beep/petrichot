@@ -723,7 +723,7 @@ function eyecatchHtml(article, place) {
   const file = (w) => `eyecatch/${article.slug}-${w}.webp`;
   if (![1360, 720].every((w) => fs.existsSync(path.join(STATIC_DIR, file(w))))) return article.eyecatchSvg;
   const hero = place === "hero";
-  return `<img class="eyecatch-img" src="/static/${file(hero ? 1360 : 720)}" srcset="/static/${file(720)} 720w, /static/${file(1360)} 1360w" sizes="${hero ? "(max-width: 720px) 100vw, 680px" : "(max-width: 700px) 100vw, 460px"}" width="1360" height="765" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img class="eyecatch-img" src="/static/${file(hero ? 1360 : 720)}" srcset="/static/${file(720)} 720w, /static/${file(1360)} 1360w" sizes="${hero ? "(max-width: 720px) 100vw, 680px" : "auto, (max-width: 700px) calc(100vw - 40px), 460px"}" width="1360" height="765" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function generateEyecatch(slug, category) {

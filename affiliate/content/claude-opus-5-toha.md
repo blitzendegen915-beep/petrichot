@@ -98,7 +98,7 @@ Anthropicの公式発表では、Opus 5の用途として次のような分野�
 - Microsoft Foundry
 - Claude Platform on AWS
 
-すでにAWSやGoogle Cloudを基盤に使っている企業であれば、既存のクラウド環境からモデルを呼び出せる場合があります。提供状況は世代交代とともに変わるため、利用前に各社の公式ドキュメントで対応モデルをご確認ください。より基本的な使い方については[Claudeの使い方入門｜特徴と得意なこと](https://petrichot.com/claude-tsukaikata-nyumon/)も参考にしてください。
+すでにAWSやGoogle Cloudを基盤に使っている企業であれば、既存のクラウド環境からモデルを呼び出せる場合があります。提供状況は世代交代とともに変わるため、利用前に各社の公式ドキュメントで対応モデルをご確認ください。より基本的な使い方については[Claudeの使い方入門｜無料でできることと、得意な頼み方5つ](https://petrichot.com/claude-tsukaikata-nyumon/)も参考にしてください。
 
 ## 実務導入を検討する際のポイント
 

@@ -6,6 +6,7 @@ date: 2026-10-31
 updated: 2026-12-23
 category: 学習ロードマップ
 tags: [HTML, CSS, JavaScript, Web]
+point: HTML、CSS、JavaScriptの順に学ぶ|1つ覚えたら、自分のページで使ってみる|JavaScriptで止まったら、HTMLを見直す
 ---
 
 

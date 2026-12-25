@@ -746,7 +746,7 @@ function eyecatchHtml(article, place) {
   if (!has) return article.eyecatchSvg;
   const url = (w) => `/static/eyecatch/${article.slug}-${w}.webp`;
   const hero = place === "hero";
-  return `<img class="eyecatch-img" src="${url(hero ? 1360 : 720)}" srcset="${url(720)} 720w, ${url(1360)} 1360w" sizes="${hero ? "(max-width: 720px) 100vw, 680px" : "(max-width: 700px) 100vw, 460px"}" width="1360" height="765" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img class="eyecatch-img" src="${url(hero ? 1360 : 720)}" srcset="${url(720)} 720w, ${url(1360)} 1360w" sizes="${hero ? "(max-width: 720px) 100vw, 680px" : "auto, (max-width: 700px) calc(100vw - 40px), 460px"}" width="1360" height="765" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function generateEyecatch(slug, category) {

@@ -29,7 +29,7 @@ point: 検索やGmailの会社で、AIではGeminiを出している|研究はGo
 
 ## AI分野で何を出しているか｜GeminiとGoogle DeepMind
 
-Googleは、生成AIとして**Gemini**を提供しています。Geminiは、文章での質問に答えたり、文章の下書きや要約を手伝ったり、アイデアを一緒に考えたりできる対話型のAIです。Gemini自体の使い方や特徴は[Geminiとは？できることと使いどころを実例で解説](/gemini-toha-nani/)で詳しく説明しているので、ここでは「Googleが提供している生成AIの名前」として押さえておけば十分です。
+Googleは、生成AIとして**Gemini**を提供しています。Geminiは、文章での質問に答えたり、文章の下書きや要約を手伝ったり、アイデアを一緒に考えたりできる対話型のAIです。Gemini自体の使い方や特徴は[Geminiとは？無料でできること・料金・向いている人](/gemini-toha-nani/)で詳しく説明しているので、ここでは「Googleが提供している生成AIの名前」として押さえておけば十分です。
 
 {{aff:gemini}}
 

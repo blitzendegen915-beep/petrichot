@@ -56,6 +56,9 @@ const ALLOWED_URL_PREFIXES = [
   // 2026-12-25 料金とプライバシー設定の確認で開いた公式ページ
   "https://chatgpt.com/",
   "https://privacy.claude.com/",
+  "https://claude.com/",
+  "https://gemini.google/",
+  "https://www.perplexity.ai/",
   // スマホの標準アプリの公式ヘルプ
   "https://support.apple.com/ja-jp/",
   "https://support.google.com/",

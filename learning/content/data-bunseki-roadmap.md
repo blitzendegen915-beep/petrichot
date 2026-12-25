@@ -5,6 +5,7 @@ slug: data-bunseki-roadmap
 date: 2026-10-31
 category: 学習ロードマップ
 tags: [データ分析, SQL, Python, 表計算]
+point: 道具より先に、知りたいことを1つ決める|表計算、SQL、Pythonの順に進む|表計算で困ることが出てから、次の道具へ移る
 ---
 
 

@@ -31,7 +31,7 @@ Web版に加えて、スマートフォン向けのアプリやパソコン向�
 
 {{aff:claude}}
 
-具体的な始め方は、[Claudeの使い方入門｜特徴と得意なこと](/claude-tsukaikata-nyumon/)で説明しています。
+具体的な始め方は、[Claudeの使い方入門｜無料でできることと、得意な頼み方5つ](/claude-tsukaikata-nyumon/)で説明しています。
 
 ## Claudeのモデルの種類（2026年12月時点）
 

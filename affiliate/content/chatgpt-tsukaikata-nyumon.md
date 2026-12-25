@@ -134,7 +134,7 @@ ChatGPTは、知らないことでも自信のある書き方で答えること�
 - 仕事のメールを早く返したい：[メール対応をAIで短くする方法と、任せてはいけない部分](/ai-mail-taiou-jitan/)
 - 会議のあとを楽にしたい：[AI議事録の作り方｜録音から共有まで、そのまま使える指示文つき](/ai-gijiroku-memo-jutsu/)
 - 家族や自分の勉強に使いたい：[勉強にAIをどう使う？正しい活用法](/benkyou-ni-ai-wo-tsukau-houhou/)
-- ほかのAIとも比べたい：[ChatGPTとClaudeの選び方｜特徴の違いと試して決める手順](/chatgpt-vs-claude-hikaku/)
+- ほかのAIとも比べたい：[ChatGPTとClaudeの選び方｜同じ仕事を頼んで決める](/chatgpt-vs-claude-hikaku/)
 
 ## 参考リンク
 
