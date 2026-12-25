@@ -37,7 +37,7 @@ const files = [
       "affiliate_outbound_click",
       "入力内容は送信・保存しません",
       "実際に使ったレビューではない",
-      "2026年8月8日",
+      "2026年12月25日",
       "ai-recorder-decision-960.webp"
     ],
     linkKeys: ["aiRecorder", "plaudNote", "plaudNotePin", "nottaMemo"]

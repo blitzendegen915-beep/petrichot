@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
+import { COPY_SCRIPT, formatDateJa, insertToc, partsCss, renderDates, renderFence, renderPoint } from "../article-parts.mjs";
 import { CARD_COUNT, PLAY_CSS, renderCardsBody, renderNextWord, renderPromptGrow, renderSort } from "./play.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -184,14 +185,17 @@ function renderCta(id, standalone) {
     console.warn(`[build] Unknown affiliate id in {{aff:${id}}} — skipping.`);
     return "";
   }
-  const href = link.url && link.url.trim() ? link.url : link.official;
-  if (!href) {
+  if (link.url && link.url.trim()) {
+    const btn = `<a class="aff-btn" href="${escapeHtml(link.url)}" rel="sponsored nofollow noopener" target="_blank">${escapeHtml(link.label || id)}</a>`;
+    return standalone ? `<div class="aff-cta">${btn}</div>` : btn;
+  }
+  if (!link.official) {
     console.warn(`[build] Affiliate id "${id}" has no url or official fallback — skipping.`);
     return "";
   }
-  const label = escapeHtml(link.label || id);
-  const btn = `<a class="aff-btn" href="${escapeHtml(href)}" rel="sponsored nofollow noopener" target="_blank">${label}</a>`;
-  return standalone ? `<div class="aff-cta">${btn}</div>` : btn;
+  // 報酬の出ない公式リンク。広告ではないので、目立つボタンやPR表示は付けない。
+  const plain = `<a href="${escapeHtml(link.official)}" rel="noopener" target="_blank">${escapeHtml(link.name || id)}の公式サイトを開く</a>`;
+  return standalone ? `<p class="official-link">${plain}</p>` : plain;
 }
 
 const AFF_RE = /\{\{aff:([\w-]+)\}\}/g;
@@ -504,6 +508,7 @@ function renderMarkdown(md) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const htmlParts = [];
   let i = 0;
+  let h2Count = 0;
 
   function flushParagraph(buf) {
     if (!buf.length) return;
@@ -550,7 +555,7 @@ function renderMarkdown(md) {
         htmlParts.push(widget());
         continue;
       }
-      htmlParts.push(`<pre><code>${escapeHtml(rawBlock)}</code></pre>`);
+      htmlParts.push(renderFence(lang, rawBlock));
       continue;
     }
 
@@ -607,7 +612,8 @@ function renderMarkdown(md) {
     if (headingMatch) {
       flush();
       const level = Math.max(headingMatch[1].length, 2); // body h1 demoted: page h1 is the frontmatter title
-      htmlParts.push(`<h${level}>${renderInline(escapeHtml(headingMatch[2]))}</h${level}>`);
+      const id = level === 2 ? ` id="sec-${++h2Count}"` : "";
+      htmlParts.push(`<h${level}${id}>${renderInline(escapeHtml(headingMatch[2]))}</h${level}>`);
       i++;
       continue;
     }
@@ -677,7 +683,7 @@ function renderMarkdown(md) {
 // than a markdown-parser change, since the section is just a normal h2 + list.
 
 function wrapSourcesSection(html) {
-  const headingRe = /<h2>[\s\S]*?<\/h2>/g;
+  const headingRe = /<h2[^>]*>[\s\S]*?<\/h2>/g;
   let match;
   let sourcesStart = -1;
   while ((match = headingRe.exec(html))) {
@@ -812,7 +818,7 @@ function generateEyecatch(slug, category) {
     const gx = rightAligned ? W - 34 : 34;
     const anchor = rightAligned ? "end" : "start";
     shapes.push(
-      `<text x="${gx}" y="${H - 26}" text-anchor="${anchor}" font-family="'Space Grotesk','Zen Kaku Gothic New',sans-serif" font-weight="700" font-size="86" fill="${main}" fill-opacity="0.10">AI</text>`
+      `<text x="${gx}" y="${H - 26}" text-anchor="${anchor}" font-family="sans-serif" font-weight="700" font-size="86" fill="${main}" fill-opacity="0.10">AI</text>`
     );
   }
 
@@ -870,9 +876,12 @@ function loadArticles() {
       description: data.description || "",
       slug: data.slug,
       date: data.date || "1970-01-01",
+      // 記事を書き直したときだけ frontmatter に updated: を足す。
+      updated: /^\d{4}-\d{2}-\d{2}$/.test(data.updated || "") ? data.updated : "",
       category,
       tags: data.tags || [],
-      bodyHtml: wrapSourcesSection(renderMarkdown(body)),
+      pointHtml: renderPoint(data.point, renderInline),
+      bodyHtml: insertToc(wrapSourcesSection(renderMarkdown(body))),
       eyecatchSvg: generateEyecatch(data.slug, category),
       sourceFile: file,
     });
@@ -885,6 +894,8 @@ function loadArticles() {
 // ---------------------------------------------------------------------------
 // HTML page shell (shared CSS, OGP, JSON-LD)
 // ---------------------------------------------------------------------------
+
+const PARTS_CSS = partsCss({ ink: "var(--edu)", tint: "var(--edu-soft)" });
 
 const SITE_CSS = `
 :root {
@@ -922,8 +933,8 @@ const SITE_CSS = `
   --eye-d-soft: #e6efd2;
   --eye-e: #7a4420;
   --eye-e-soft: #f0ded0;
-  --font-display: "Space Grotesk", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-  --font-body: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -1152,7 +1163,7 @@ img { max-width: 100%; height: auto; display: block; }
 .disclosure-badge {
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 0.18rem 0.5rem;
@@ -2247,7 +2258,7 @@ function renderPolicyPages() {
     <p>当サイトは、アフィリエイトサービスプロバイダ(ASP)が提供する成果報酬型広告プログラムに参加しています。当サイトに掲載しているリンクの一部には、ASPを経由した広告リンクが含まれます。これらのリンクを利用者がクリックした場合、ASPおよび提携先企業によってCookie等を用いた計測が行われることがあります。</p>
 
     <h2>Cookieの利用について</h2>
-    <p>Cookieとは、ウェブサイトが利用者のブラウザに送信し、端末に保存される情報です。当サイトでは、上記アフィリエイトプログラムの成果計測のためにCookieが利用される場合があります。また、将来的にアクセス解析ツールや第三者配信の広告サービスを導入する場合、これらのサービス提供者によってもCookieが利用されることがあります。その場合、収集される情報に個人を特定できる情報は含まれません。</p>
+    <p>Cookieとは、ウェブサイトが利用者のブラウザに送信し、端末に保存される情報です。当サイトでは、上記アフィリエイトプログラムの成果計測のためにCookieが利用される場合があります。また、将来的にアクセス解析ツールや第三者配信の広告サービスを導入する場合、これらのサービス提供者によってもCookieが利用されることがあります。</p>
     <p>Cookieの利用を望まない場合は、ブラウザの設定で無効化することができます。無効化した場合、当サイトの一部機能が正しく動作しない可能性があります。</p>
 ${ADS_ANY_ENABLED ? `
     <h2>広告の配信について</h2>
@@ -2277,23 +2288,26 @@ ${ADS_ANY_ENABLED ? `
     ABOUT_URL,
     `    <h1>運営者情報</h1>
 
-    <h2>サイトについて</h2>
-    <p>${escapeHtml(CONFIG.siteName)}は、プログラミングとAIの学習について扱う情報サイトです。独学とスクールの選び方、学習の進め方、未経験からの転職といったテーマを取り上げています。</p>
+    <h2>このサイトについて</h2>
+    <p>${escapeHtml(CONFIG.siteName)}は、生成AIの使い方を無料で練習できる講座と、プログラミングをこれから始める人向けの記事を載せているサイトです。独学とスクールの選び方や、続けるための工夫も扱っています。</p>
 
-    <h2>運営体制</h2>
-    <p>当サイトは個人運営です。専属のライターや大規模な編集部を持つメディアではなく、運営者自身が調査・執筆・確認を行っています。</p>
+    <h2>だれが作っているか</h2>
+    <p>個人で運営しています。記事や講座の下調べ、下書き、点検にはAIを使っています。公開している内容の責任は、運営者が負います。</p>
 
-    <h2>編集方針</h2>
-    <p>学習方法や進路は、読者の時間とお金に直接関わるテーマです。そのため、公開前に次の点を確認する工程を設けています。</p>
+    <h2>記事を書くときの決まり</h2>
+    <p>学び方や進路は、読む人の時間とお金に関わります。公開する前に、次のことを確かめています。</p>
     <ul>
-      <li>出典を確認できない統計や調査結果を書いていないか</li>
-      <li>断定的な効果保証や誇張表現を含んでいないか</li>
-      <li>料金など変動する情報を、断定的に書いていないか</li>
+      <li>出どころの分からない統計や調査結果を書いていないか</li>
+      <li>「必ず転職できる」のような、結果を約束する言い方をしていないか</li>
+      <li>料金のように変わるものを、いつの情報か分からないまま書いていないか</li>
     </ul>
-    <p>特に料金やカリキュラムは各社の判断で随時変更されるため、記事内の情報が常に最新であるとは限りません。重要な判断をする際は、必ず公式サイトで最新の情報をご確認ください。</p>
+    <p>それでも、料金やカリキュラムは各社の都合で変わります。申し込む前に、公式サイトで確かめてください。</p>
 
-    <h2>収益について</h2>
-    <p>当サイトは、アフィリエイトによる成果報酬で運営されています。紹介しているサービスは調査したうえで掲載していますが、提携の有無が記事の評価内容を左右することはありません。詳細は<a href="${PRIVACY_URL}">プライバシーポリシー</a>をご覧ください。</p>
+    <h2>広告について</h2>
+    <p>ペトリコールのサイトは、広告の収入で運営しています。広告を載せるときは「PR」と表示します。Cookieの扱いなどは<a href="${PRIVACY_URL}">プライバシーポリシー</a>をご覧ください。</p>
+
+    <h2>まちがいを見つけたら</h2>
+    <p>お問い合わせページから教えてください。確かめたうえで直し、記事に更新日を載せます。</p>
 
     <h2>お問い合わせ</h2>
     <p>サイトの内容に関するご意見・ご指摘は<a href="${CONTACT_URL}">お問い合わせページ</a>からお願いします。</p>`,
@@ -2356,10 +2370,7 @@ ${OGP_IMAGE_URL ? `<meta property="og:image" content="${OGP_IMAGE_URL}">\n` : ""
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 ${OGP_IMAGE_URL ? `<meta name="twitter:image" content="${OGP_IMAGE_URL}">\n` : ""}<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>${SITE_CSS}${PLAY_CSS}${MOTION_CSS}</style>
+<style>${SITE_CSS}${PARTS_CSS}${PLAY_CSS}${MOTION_CSS}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -2429,13 +2440,9 @@ ${bodyHtml}
   });
 })();
 </script>
-${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
+${bodyHtml.includes("data-copy") ? COPY_SCRIPT : ""}${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
 </html>
 `;
-}
-
-function formatDateJa(dateStr) {
-  return dateStr;
 }
 
 function renderCourseBridge() {
@@ -2447,24 +2454,37 @@ function renderCourseBridge() {
     </aside>`;
 }
 
-function renderArticlePage(article) {
+// 同じカテゴリを優先し、共通するタグが多い順に3本。
+function renderRelated(article, allArticles) {
+  const list = allArticles
+    .filter((a) => a.slug !== article.slug)
+    .map((a) => ({ a, score: (a.category === article.category ? 2 : 0) + a.tags.filter((t) => article.tags.includes(t)).length }))
+    .sort((x, y) => y.score - x.score || (x.a.date < y.a.date ? 1 : -1))
+    .slice(0, 3);
+  if (!list.length) return "";
+  return `
+  <nav class="related" aria-label="関連記事">
+    <h2>あわせて読みたい</h2>
+    <ul>
+      ${list.map(({ a }) => `<li><a href="${articlePath(a.slug)}"><span class="related-pic">${eyecatchHtml(a, "card")}</span><span class="related-title">${escapeHtml(a.title)}</span></a></li>`).join("\n      ")}
+    </ul>
+  </nav>`;
+}
+
+function renderArticlePage(article, allArticles) {
   const url = articleUrl(article.slug);
-  const tagsHtml = article.tags.length
-    ? article.tags.map((t) => `<span class="chip chip-tag">${escapeHtml(t)}</span>`).join("")
-    : "";
   const body = `
 <main id="main">
   <article>
+    <nav class="crumbs" aria-label="現在の場所"><a href="${LEARNING_PATH}">ラーニング</a><span aria-hidden="true">›</span><a href="${LEARNING_PATH}#articles">${escapeHtml(article.category)}</a></nav>
     <h1>${escapeHtml(article.title)}</h1>
-    <div class="article-meta">
-      <time datetime="${escapeHtml(article.date)}">${escapeHtml(formatDateJa(article.date))}</time>
-      <span class="chip chip-cat ${categoryChipClass(article.category)}">${escapeHtml(article.category)}</span>
-      ${tagsHtml}
-    </div>
+    <p class="article-meta">${renderDates(article)}</p>
     <div class="eyecatch-hero">${eyecatchHtml(article, "hero")}</div>
+    ${article.pointHtml}
     ${article.bodyHtml}
     ${renderCourseBridge()}
   </article>
+${renderRelated(article, allArticles)}
 </main>`;
 
   const jsonLd = {
@@ -2473,6 +2493,7 @@ function renderArticlePage(article) {
     headline: article.title,
     description: article.description,
     datePublished: article.date,
+    dateModified: article.updated || article.date,
     author: { "@type": "Organization", name: CONFIG.author },
     publisher: { "@type": "Organization", name: CONFIG.siteName },
     mainEntityOfPage: url,
@@ -2485,7 +2506,7 @@ function renderArticlePage(article) {
     ogType: "article",
     bodyHtml: body,
     jsonLd,
-    showDisclosure: article.bodyHtml.includes("aff-btn"),
+    showDisclosure: article.bodyHtml.includes('rel="sponsored'),
   });
 }
 
@@ -2550,7 +2571,7 @@ function renderBlogIndex(articles, courses) {
           <div class="card-body">
             <div class="card-top">
               <span class="chip chip-cat ${categoryChipClass(a.category)}">${escapeHtml(a.category)}</span>
-              <time class="card-date" datetime="${escapeHtml(a.date)}">${escapeHtml(a.date)}</time>
+              <time class="card-date" datetime="${escapeHtml(a.updated || a.date)}">${escapeHtml(formatDateJa(a.updated || a.date))}${a.updated ? "更新" : ""}</time>
             </div>
             <h2>${escapeHtml(a.title)}</h2>
             <p class="desc">${escapeHtml(a.description)}</p>
@@ -2654,25 +2675,27 @@ ${items}
 `;
 }
 
+// 講座・用語カード・運営者情報の中身を最後に直した日。直したら書き換える。
+const PAGES_UPDATED = "2026-12-25";
+
 function courseUrlsForSitemap(courses) {
   const urls = [];
   for (const course of courses) {
-    urls.push({ loc: course.courseUrl });
-    for (const l of course.ordered) urls.push({ loc: course.lessonUrl(l.slug) });
+    urls.push({ loc: course.courseUrl, lastmod: PAGES_UPDATED });
+    for (const l of course.ordered) urls.push({ loc: course.lessonUrl(l.slug), lastmod: PAGES_UPDATED });
   }
   return urls;
 }
 
 function renderSitemap(articles, courses) {
   const urls = [
-    { loc: SITE_ROOT_URL },
-    ...(BLOG_INDEX_URL !== SITE_ROOT_URL ? [{ loc: BLOG_INDEX_URL }] : []),
-    { loc: PRIVACY_URL },
-    { loc: ABOUT_URL },
-    { loc: CONTACT_URL },
-    { loc: CARDS_URL },
+    { loc: BLOG_INDEX_URL, lastmod: PAGES_UPDATED },
     ...courseUrlsForSitemap(courses),
-    ...articles.map((a) => ({ loc: articleUrl(a.slug), lastmod: a.date })),
+    { loc: CARDS_URL, lastmod: PAGES_UPDATED },
+    ...articles.map((a) => ({ loc: articleUrl(a.slug), lastmod: a.updated || a.date })),
+    { loc: ABOUT_URL, lastmod: PAGES_UPDATED },
+    { loc: CONTACT_URL, lastmod: PAGES_UPDATED },
+    { loc: PRIVACY_URL, lastmod: PAGES_UPDATED },
   ];
   const entries = urls
     .map((u) => {
@@ -2716,7 +2739,7 @@ function build() {
 
   for (const article of articles) {
     const outPath = path.join(BLOG_OUT_DIR, article.slug, "index.html");
-    writeFile(outPath, renderArticlePage(article));
+    writeFile(outPath, renderArticlePage(article, articles));
   }
 
   // 2本目以降は json またはディレクトリが無ければ loadCourse() が null を返す

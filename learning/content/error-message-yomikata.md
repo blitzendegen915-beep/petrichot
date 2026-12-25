@@ -41,7 +41,7 @@ tags: [エラー, デバッグ, 初心者, プログラミング]
 
 次のコードブロックは、エラー表示のイメージを示した例です。実際の表示は言語や環境によって異なります。
 
-```
+```code
 Traceback (most recent call last):
   File "main.py", line 行番号, in <module>
     print(namae)

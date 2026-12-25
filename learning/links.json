@@ -2,41 +2,49 @@
   "techacademy": {
     "label": "TechAcademy 公式サイトはこちら",
     "url": "",
-    "official": "https://techacademy.jp/"
+    "official": "https://techacademy.jp/",
+    "name": "TechAcademy"
   },
   "progate": {
     "label": "Progate 公式サイトはこちら",
     "url": "",
-    "official": "https://prog-8.com/"
+    "official": "https://prog-8.com/",
+    "name": "Progate"
   },
   "dotinstall": {
     "label": "ドットインストール 公式サイトはこちら",
     "url": "",
-    "official": "https://dotinstall.com/"
+    "official": "https://dotinstall.com/",
+    "name": "ドットインストール"
   },
   "udemy": {
     "label": "Udemy 公式サイトはこちら",
     "url": "",
-    "official": "https://www.udemy.com/"
+    "official": "https://www.udemy.com/",
+    "name": "Udemy"
   },
   "schoo": {
     "label": "Schoo 公式サイトはこちら",
     "url": "",
-    "official": "https://schoo.jp/"
+    "official": "https://schoo.jp/",
+    "name": "Schoo"
   },
   "chatgpt": {
     "label": "ChatGPT 公式サイトはこちら",
     "url": "",
-    "official": "https://chatgpt.com/"
+    "official": "https://chatgpt.com/",
+    "name": "ChatGPT"
   },
   "claude": {
     "label": "Claude 公式サイトはこちら",
     "url": "",
-    "official": "https://claude.ai/"
+    "official": "https://claude.ai/",
+    "name": "Claude"
   },
   "github-copilot": {
     "label": "GitHub Copilot 公式サイトはこちら",
     "url": "",
-    "official": "https://github.com/features/copilot"
+    "official": "https://github.com/features/copilot",
+    "name": "GitHub Copilot"
   }
 }

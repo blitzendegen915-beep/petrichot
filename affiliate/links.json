@@ -2,67 +2,145 @@
   "chatgpt": {
     "label": "ChatGPT 公式サイトはこちら",
     "url": "",
-    "official": "https://chatgpt.com/"
+    "official": "https://chatgpt.com/",
+    "name": "ChatGPT"
   },
   "claude": {
     "label": "Claude 公式サイトはこちら",
     "url": "",
-    "official": "https://claude.ai/"
+    "official": "https://claude.ai/",
+    "name": "Claude"
   },
   "gemini": {
     "label": "Gemini 公式サイトはこちら",
     "url": "",
-    "official": "https://gemini.google.com/"
+    "official": "https://gemini.google.com/",
+    "name": "Gemini"
   },
   "notion-ai": {
     "label": "Notion AI 公式サイトはこちら",
     "url": "",
-    "official": "https://www.notion.so/product/ai"
+    "official": "https://www.notion.so/product/ai",
+    "name": "Notion AI"
   },
   "canva": {
     "label": "Canva 公式サイトはこちら",
     "url": "",
-    "official": "https://www.canva.com/"
+    "official": "https://www.canva.com/",
+    "name": "Canva"
   },
   "midjourney": {
     "label": "Midjourney 公式サイトはこちら",
     "url": "",
-    "official": "https://www.midjourney.com/"
+    "official": "https://www.midjourney.com/",
+    "name": "Midjourney"
   },
   "github-copilot": {
     "label": "GitHub Copilot 公式サイトはこちら",
     "url": "",
-    "official": "https://github.com/features/copilot"
+    "official": "https://github.com/features/copilot",
+    "name": "GitHub Copilot"
   },
   "perplexity": {
     "label": "Perplexity 公式サイトはこちら",
     "url": "",
-    "official": "https://www.perplexity.ai/"
+    "official": "https://www.perplexity.ai/",
+    "name": "Perplexity"
   },
   "notta-memo": {
     "label": "Notta Memo 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D2XWAA+5988+BYLJL",
-    "official": ""
+    "official": "",
+    "name": "Notta Memo",
+    "offer": {
+      "name": "Notta Memo",
+      "kind": "カードサイズのAI録音機",
+      "lead": "ボタンを押して机に置いておくだけで、会議も電話も録れます。録った声はアプリが文字にして、決まったことと宿題を要約にまとめてくれます。",
+      "points": [
+        "本体は23,500円（税込）。月600分までの文字起こしと要約が、追加料金なしで付いてきます",
+        "重さは約28g。1回の充電で約30時間録れるので、会議が続く日でも足ります",
+        "電波のない場所でも録音でき、文字にするのはあとからで大丈夫です"
+      ],
+      "cta": "いまの値段と在庫を見る",
+      "note": "プランによっては、音声が文字起こしの学習に使われることがあります。2026年12月20〜22日に、外部からの攻撃でNottaのサービスが止まりました。22日に復旧し、録音や文字起こしの流出は確認されていないと発表しています（12月23日時点。調査は続いています）。",
+      "checked": "2026-12-25"
+    }
   },
   "notta-brain": {
     "label": "Notta Brain 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D3JBW2+5988+HV7V6",
-    "official": ""
+    "official": "",
+    "name": "Notta Brain",
+    "offer": {
+      "name": "Notta Brain",
+      "kind": "会議と資料をまとめて読むAI",
+      "lead": "会議の録音、PDF、Excelをまとめて入れて「先月決まったことは？」と聞くと、手元の資料をもとに答えてくれます。探す時間を減らしたい人に向いています。",
+      "points": [
+        "無料プランがあり、クレジットカードを登録せずに始められます",
+        "無料プランは毎月1,000クレジット付き。資料への質問は1回100クレジットなので、月10回まで試せます",
+        "入力した内容をAIの学習に使わないと公式に案内しています"
+      ],
+      "cta": "Notta Brainを無料で試す",
+      "note": "画像、スライド、Word・Excelを作る機能は、12月23日の発表時点で止まっています。2026年12月20〜22日に、外部からの攻撃でNottaのサービスが止まりました。22日に復旧し、録音や文字起こしの流出は確認されていないと発表しています（12月23日時点。調査は続いています）。",
+      "checked": "2026-12-25"
+    }
   },
   "irusiru": {
     "label": "イルシル 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D5BMPE+5UMS+5YZ75",
-    "official": ""
+    "official": "",
+    "name": "イルシル",
+    "offer": {
+      "name": "イルシル",
+      "kind": "日本語の資料づくりAI",
+      "lead": "メモや議事録を貼りつけると、構成から本文、デザインまで入ったスライドが出てきます。白紙の前で悩む時間を減らせます。",
+      "points": [
+        "無料プランで月3枚まで作れるので、仕上がりを見てから決められます",
+        "月1,848円（税込）のプランなら月40枚まで。PowerPoint形式で書き出して手直しできます",
+        "入力した内容は、無料プランでもAIの学習に使われません"
+      ],
+      "cta": "イルシルを無料で試す",
+      "note": "パソコンのGoogle ChromeかMicrosoft Edgeで使います。2026年11月に外部からの攻撃を受け、URLで共有していた資料 約2,000件が見られた可能性があると公表しました。社外に出せない資料は、URL共有をオフのまま使ってください。",
+      "checked": "2026-12-25"
+    }
   },
   "value-ai-writer": {
     "label": "Value AI Writer 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D0K5V6+1JUK+1HL85U",
-    "official": ""
+    "official": "",
+    "name": "Value AI Writer",
+    "offer": {
+      "name": "Value AI Writer",
+      "kind": "ブログ記事の下書きAI",
+      "lead": "キーワードを入れると、タイトル案、見出し、本文の順に下書きを作ります。書き出しで手が止まる人の、たたき台づくりに向いています。",
+      "points": [
+        "毎月1記事まで無料。仕上がりを見てから、有料にするか決められます",
+        "有料は月840円（税込）から。月に何本書くかで選べます",
+        "WordPressとつなげば、下書きの保存まで同じ画面で済みます"
+      ],
+      "cta": "Value AI Writerを無料で試す",
+      "note": "作られるのは文章だけです。事実の確認、画像、文字の飾りつけは自分で行います。",
+      "checked": "2026-12-25"
+    }
   },
   "doraverse": {
     "label": "Doraverse 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D2CGOI+5UU0+5YJRM",
-    "official": ""
+    "official": "",
+    "name": "Doraverse",
+    "offer": {
+      "name": "Doraverse",
+      "kind": "チームで使うAIツール",
+      "lead": "AIチャット、会議の議事録、資料づくり、タスク管理が1つの画面に入っています。ばらばらに契約していた道具を、まとめたいチーム向けです。",
+      "points": [
+        "5人までなら無料。クレジットカードの登録もいりません",
+        "無料プランでも1人1日150クレジット分、AIを使えます",
+        "入力したデータをAIの学習に使わないと公式に案内しています"
+      ],
+      "cta": "Doraverseを無料で始める",
+      "note": "人数が増えたり、AIをたくさん使ったりする場合は有料です（ビジネスは年払いで1人月25ドルから）。",
+      "checked": "2026-12-25"
+    }
   },
   "conoha-ai-canvas": {
     "label": "ConoHa AI Canvas 公式サイトはこちら",
@@ -76,7 +154,21 @@
   "plaud": {
     "label": "Plaud 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+7MGUNM+5J4W+5YRHE",
-    "official": ""
+    "official": "",
+    "name": "Plaud Note",
+    "offer": {
+      "name": "Plaud Note",
+      "kind": "カードサイズのAI録音機",
+      "lead": "スマホの裏に付けて、電話も対面の会話も録れます。話した内容は文字になり、要約まで出来上がります。",
+      "points": [
+        "公式ストアで22,000円（税込）。通常は27,500円で、12月25日に確認した価格です",
+        "月300分までの文字起こしは追加料金なし。足りなければ年16,800円で月1,200分まで増やせます",
+        "厚さ約3mm、重さ30g。1回の充電で最大30時間録れます"
+      ],
+      "cta": "いまの値段と在庫を見る",
+      "note": "服に付けて使う形や、離れた声に強い上位機種もあります。違いは公式サイトの比較表で確かめられます。",
+      "checked": "2026-12-25"
+    }
   },
   "lolipop-ai": {
     "label": "ロリポップ！AIエージェントクラウド 公式サイトはこちら",
@@ -90,6 +182,20 @@
   "miricanvas": {
     "label": "MiriCanvas 公式サイトはこちら",
     "url": "https://px.a8.net/svt/ejp?a8mat=4B82L2+D15LGY+5EX8+BX3J6",
-    "official": ""
+    "official": "",
+    "name": "MiriCanvas",
+    "offer": {
+      "name": "MiriCanvas",
+      "kind": "見本から作れるデザインサービス",
+      "lead": "チラシ、名刺、プレゼン、サムネイル。見本を選んで文字を入れ替えるだけで、人に見せられる形になります。",
+      "points": [
+        "ずっと無料のプランで、5万点以上の見本と35万点以上の写真・イラストを使えます",
+        "有料のProなら、写真の背景を消す機能が使い放題です",
+        "パソコン、タブレット、スマホのどれでも作れます"
+      ],
+      "cta": "MiriCanvasを無料で使ってみる",
+      "note": "仕事で使うときは、素材ごとの利用条件を公式のライセンスポリシーで確かめてください。",
+      "checked": "2026-12-25"
+    }
   }
 }

@@ -118,8 +118,8 @@ const css = `
   --radius: 6px;
   --wide: 1120px;
   --reading: 760px;
-  --font-display: "Space Grotesk", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-  --font-body: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -838,9 +838,6 @@ function shell({ title, description, canonical, body, jsonLd, pageCss = "", page
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="${escapeHtml(canonical)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Petrichor Shopping">
@@ -1261,20 +1258,21 @@ for (const g of activeGuides) {
 
 // robots.txt が /shopping/sitemap.xml を指しているので、必ずここで生成する。
 // 記事を追加したらこの配列に足すこと(足し忘れは check.mjs が検出する)。
+// lastmod は中身を直した日。ビルドした日にすると、毎回「更新した」と伝えることになる。
+const CONTENT_UPDATED = { default: "2026-12-23", recorder: "2026-12-25" };
 const sitemapEntries = [
-  { loc: hubCanonical, priority: "0.9" },
-  { loc: recorderPage.canonical, priority: "0.9" },
-  { loc: articleCanonical, priority: "0.8" },
-  ...activeGuides.map((g) => ({ loc: siteUrl + guidePath(g), priority: "0.8" }))
+  { loc: hubCanonical, priority: "0.9", lastmod: CONTENT_UPDATED.default },
+  { loc: recorderPage.canonical, priority: "0.9", lastmod: CONTENT_UPDATED.recorder },
+  { loc: articleCanonical, priority: "0.8", lastmod: CONTENT_UPDATED.default },
+  ...activeGuides.map((g) => ({ loc: siteUrl + guidePath(g), priority: "0.8", lastmod: g.updated || CONTENT_UPDATED.default }))
 ];
-const lastmod = new Date().toISOString().slice(0, 10);
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries
   .map(
     (e) => `  <url>
     <loc>${e.loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${e.lastmod}</lastmod>
     <priority>${e.priority}</priority>
   </url>`
   )

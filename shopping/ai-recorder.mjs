@@ -324,7 +324,7 @@ export const recorderPageScript = String.raw`
   const resultPanels = [...document.querySelectorAll("[data-result-panel]")];
   const formStatus = document.querySelector("#diagnosis-form-status");
   const resetButton = document.querySelector("#diagnosis-reset");
-  const diagnosisVersion = "2026-08-08-v2";
+  const diagnosisVersion = "2026-12-25-v3";
   let currentResultId = "not_run";
   let startTracked = false;
 
@@ -377,14 +377,19 @@ export const recorderPageScript = String.raw`
       reasons: ["対面と通話の両方を録れる", "音声をAIの学習に使わないと案内", "月300分までは追加料金なしで始められる"]
     },
     plaud_notepin: {
-      heading: "PLAUD NotePinが合いそうです",
+      heading: "PLAUD NotePin Sが合いそうです",
       summary: "身につけて使えるので、両手が空きます。現場の打ち合わせや立ち話のように、机がない場面でも録り逃しを減らせます。",
       reasons: ["手ぶらで録れる", "対面の会話向け（通話は録れない）", "月300分までは追加料金なしで始められる"]
     },
+    notta_memo: {
+      heading: "Notta Memoが合いそうです",
+      summary: "月600分までの文字起こしと要約が、本体に付いてきます。1時間の会議を月10回録っても、毎月の料金は増えません。",
+      reasons: ["月600分までは追加料金なし", "対面と通話の両方を録れる", "本体は23,500円（2026年12月25日確認）"]
+    },
     card_compare: {
       heading: "PLAUD NoteかNotta Memoが合いそうです",
-      summary: "どちらも会議と電話の両方を録れるカード型です。音声の扱いを重視するならPLAUD Note、最初の出費を抑えたいならNotta Memoから見てください。",
-      reasons: ["スマホ録音の不便をなくせる", "対面と通話の両方に対応", "毎月の料金も含めて比べる"]
+      summary: "どちらも会議と電話の両方を録れるカード型です。音声の扱いを重視するならPLAUD Note、毎月の料金を増やしたくないならNotta Memoから見てください。",
+      reasons: ["対面と通話の両方を録れる", "無料で文字にできるのは、PLAUDが月300分、Nottaが月600分", "どちらも厚さ約3mmで、財布にも入る"]
     }
   };
 
@@ -417,7 +422,9 @@ export const recorderPageScript = String.raw`
       currentResultId = "smartphone_continue";
     } else if (answers.smartphone === "not_tried" && ["under120", "under300"].includes(answers.minutes)) {
       currentResultId = "smartphone_first";
-    } else if (["under1200", "over1200"].includes(answers.minutes) && answers.subscription === "no") {
+    } else if (answers.minutes === "under600" && answers.subscription === "no" && answers.mode !== "wearable" && answers.dataPolicy === "standard") {
+      currentResultId = "notta_memo"; // 月600分までは追加料金がかからない
+    } else if (["under600", "under1200", "over1200"].includes(answers.minutes) && answers.subscription === "no") {
       currentResultId = "cost_first";
     } else if (answers.dataPolicy === "no_training") {
       currentResultId = answers.mode === "wearable" ? "plaud_notepin" : "plaud_note";
@@ -477,9 +484,10 @@ export const recorderPageScript = String.raw`
   const costError = document.querySelector("#cost-error");
   const yen = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY", maximumFractionDigits: 0 });
   const presets = {
-    plaud_note_starter: [27500, 0, 0],
-    plaud_note_pro: [27500, 16800, 0],
-    plaud_notepin_starter: [27500, 0, 0],
+    plaud_note_starter: [22000, 0, 0],
+    plaud_note_pro: [22000, 16800, 0],
+    plaud_note_unlimited: [22000, 40000, 0],
+    plaud_notepin_starter: [28600, 0, 0],
     notta_memo_starter: [23500, 0, 0],
     notta_memo_premium: [23500, 14220, 0]
   };
@@ -585,21 +593,22 @@ export function createAiRecorderPage({
             <span class="tag">会議も電話も録りたいなら</span>
             <h3>PLAUD Note</h3>
             <p>カード型で、対面の会話とスマホの通話の両方に対応します。電話で決まった内容を、あとから文字で見返せます。音声をAIの学習に使わないと公式に案内しているので、仕事の会話を録る人にも選びやすい機種です。</p>
+            <p>公式ストアの価格は22,000円でした（通常27,500円。2026年12月25日確認）。</p>
             <p><strong>気をつけること：</strong>月300分を超えて文字にするなら、有料プランの料金もかかります。</p>
             ${ctas.plaudNote}
           </article>
           <article class="type-card">
             <span class="tag">手ぶらで録りたいなら</span>
-            <h3>PLAUD NotePin</h3>
-            <p>身につけて使うタイプです。現場の打ち合わせや立ち話など、机にスマホを置けない場面でも録れます。両手が空くので、作業しながらの記録にも向きます。</p>
-            <p><strong>気をつけること：</strong>スマホの通話は録音できません。</p>
+            <h3>PLAUD NotePin S</h3>
+            <p>重さ約17gで、首や手首、えりもとに付けて使います。現場の打ち合わせや立ち話など、机にスマホを置けない場面でも録れます。両手が空くので、作業しながらの記録にも向きます。</p>
+            <p><strong>気をつけること：</strong>スマホの通話は録音できません。前のモデルのNotePinは、公式ストアでは売り切れでした（2026年12月25日確認）。</p>
             ${ctas.plaudNotePin}
           </article>
           <article class="type-card">
-            <span class="tag">最初の出費を抑えたいなら</span>
+            <span class="tag">毎月の料金を増やしたくないなら</span>
             <h3>Notta Memo</h3>
-            <p>対面と通話の両方に対応しながら、公式の本体価格はこの3つの中でいちばん低めでした（2026年8月8日時点）。文字起こしサービスのNottaと一緒に使えます。</p>
-            <p><strong>気をつけること：</strong>プランによっては、音声が認識の学習に使われることがあります。仕事の録音なら、下の「録音データの扱い」を読んでから選んでください。</p>
+            <p>対面と通話の両方を録れて、月600分までの文字起こしと要約が追加料金なしで付いてきます。1時間の会議なら月10回分です。本体は23,500円（2026年12月25日確認）。毎月の料金を増やしたくない人に向いています。</p>
+            <p><strong>気をつけること：</strong>プランによっては、音声が認識の学習に使われることがあります。2026年12月には外部からの攻撃でサービスが止まりました。仕事の録音なら、下の「録音データの扱い」を読んでから選んでください。</p>
             ${ctas.nottaMemo}
           </article>
         </div>
@@ -625,7 +634,8 @@ export function createAiRecorderPage({
               <div class="answer-grid answer-grid-4">
                 <label class="answer-option"><input type="radio" name="minutes" value="under120"><span>120分以下</span></label>
                 <label class="answer-option"><input type="radio" name="minutes" value="under300"><span>121〜300分</span></label>
-                <label class="answer-option"><input type="radio" name="minutes" value="under1200"><span>301〜1,200分</span></label>
+                <label class="answer-option"><input type="radio" name="minutes" value="under600"><span>301〜600分</span></label>
+                <label class="answer-option"><input type="radio" name="minutes" value="under1200"><span>601〜1,200分</span></label>
                 <label class="answer-option"><input type="radio" name="minutes" value="over1200"><span>1,200分超</span></label>
               </div>
             </fieldset>
@@ -708,9 +718,14 @@ export function createAiRecorderPage({
               ${ctas.plaudNote}
             </div>
             <div class="result-panel" data-result-panel="plaud_notepin" hidden>
-              <h4>PLAUD NotePinを見てみる</h4>
+              <h4>PLAUD NotePin Sを見てみる</h4>
               <p>価格はセールで変わります。今の値段は商品ページで見られます。</p>
               ${ctas.plaudNotePin}
+            </div>
+            <div class="result-panel" data-result-panel="notta_memo" hidden>
+              <h4>Notta Memoを見てみる</h4>
+              <p>価格はセールで変わります。今の値段は商品ページで見られます。</p>
+              ${ctas.nottaMemo}
             </div>
             <div class="result-panel" data-result-panel="card_compare" hidden>
               <h4>2つの機種を見比べる</h4>
@@ -729,7 +744,7 @@ export function createAiRecorderPage({
       <div class="container">
         <p class="eyebrow">かかるお金</p>
         <h2 id="cost-title">3年間でいくらかかる？</h2>
-        <p class="section-intro">本体が安くても、毎年の料金で逆転することがあります。機種を選ぶと、3年間の合計が出ます。金額は2026年8月8日の公式表示なので、今の値段に直して使ってください。</p>
+        <p class="section-intro">本体が安くても、毎年の料金で逆転することがあります。機種を選ぶと、3年間の合計が出ます。金額は2026年12月25日の公式表示なので、今の値段に直して使ってください。</p>
 
         <div class="cost-calculator">
           <div class="calculator-fields">
@@ -737,16 +752,17 @@ export function createAiRecorderPage({
               <label for="cost-preset">機種とプラン</label>
               <select id="cost-preset">
                 <option value="plaud_note_starter">PLAUD Note＋Starter（月300分）</option>
-                <option value="plaud_note_pro">PLAUD Note＋Pro年額</option>
-                <option value="plaud_notepin_starter">PLAUD NotePin＋Starter（月300分）</option>
-                <option value="notta_memo_starter">Notta Memo＋Starter（月300分）</option>
-                <option value="notta_memo_premium">Notta Memo＋Premium年額</option>
+                <option value="plaud_note_pro">PLAUD Note＋Pro年額（月1,200分）</option>
+                <option value="plaud_note_unlimited">PLAUD Note＋Unlimited年額（無制限）</option>
+                <option value="plaud_notepin_starter">PLAUD NotePin S＋Starter（月300分）</option>
+                <option value="notta_memo_starter">Notta Memo＋付属プラン（月600分）</option>
+                <option value="notta_memo_premium">Notta Memo＋Premium年額（月1,800分）</option>
                 <option value="custom">自分で入力</option>
               </select>
             </div>
             <div class="calculator-field">
               <label for="device-price">本体価格（税込・円）</label>
-              <input id="device-price" type="number" min="0" max="10000000" step="1" value="27500" inputmode="numeric">
+              <input id="device-price" type="number" min="0" max="10000000" step="1" value="22000" inputmode="numeric">
             </div>
             <div class="calculator-field">
               <label for="annual-price">年額プラン（税込・円）</label>
@@ -765,7 +781,7 @@ export function createAiRecorderPage({
           </div>
           <div class="cost-result" aria-live="polite">
             <p class="cost-result-label">3年間の総額</p>
-            <p class="cost-result-total" id="cost-total">¥27,500</p>
+            <p class="cost-result-total" id="cost-total">¥22,000</p>
             <p class="cost-result-monthly" id="cost-monthly"></p>
             <p class="cost-formula" id="cost-formula"></p>
             <p class="cost-budget" id="cost-budget-result"></p>
@@ -796,19 +812,19 @@ export function createAiRecorderPage({
               </tr>
               <tr>
                 <td>PLAUD Note</td>
-                <td>27,500円・月300分まで。増やすなら年16,800円</td>
+                <td>22,000円（通常27,500円）・月300分まで。増やすなら年16,800円で月1,200分</td>
                 <td>対面＋スマホ通話</td>
                 <td>月300分を超えると有料プランが必要</td>
               </tr>
               <tr>
-                <td>PLAUD NotePin</td>
-                <td>27,500円・月300分まで</td>
+                <td>PLAUD NotePin S</td>
+                <td>28,600円・月300分まで</td>
                 <td>身につける対面録音</td>
                 <td>通話は録れない</td>
               </tr>
               <tr>
                 <td>Notta Memo</td>
-                <td>23,500円・月300分まで。増やすなら年14,220円</td>
+                <td>23,500円・月600分まで。増やすなら年14,220円で月1,800分</td>
                 <td>対面＋スマホ通話</td>
                 <td>本体の登録を外すと、無料分も使えなくなる</td>
               </tr>
@@ -819,15 +835,18 @@ export function createAiRecorderPage({
         <h2 id="data-policy">録音データの扱い</h2>
         <div class="source-note"><strong>録音するときは、先に相手へ伝えます。</strong><br>会社や学校の話を録るなら、録音のルールと、音声を保存してよい場所も聞いておきましょう。</div>
         <p>PLAUDは、音声と文字起こしをAIの学習に使わないと公式サポートで案内しています。Nottaは、音声と文字起こしの一部が認識の学習に使われる場合があり、使われないようにできるのはEnterpriseとBusiness Plusのプランだと案内しています（どちらも2026年8月8日確認）。社外に出せない会話を録るなら、この違いは大きなポイントです。</p>
+        <p>Nottaは、外部からの攻撃を受けて2026年12月20日から22日までサービスを止めていました。今は使えるようになっています。録音や文字起こしの流出は確認されていないと12月23日に発表していますが、調査は続いています。どのサービスを使う場合も、大事な会議の録音は、自分のパソコンなどにも残しておくと安心です。</p>
 
         <h2>確認した公式情報</h2>
-        <p>2026年8月8日に確認しました。価格とプランは変わることがあります。商品を実際に使ったレビューではないので、音質や文字起こしの正確さの順位は付けていません。</p>
+        <p>価格とプランは2026年12月25日、音声の扱いは8月8日に確認しました。どちらも変わることがあります。商品を実際に使ったレビューではないので、音質や文字起こしの正確さの順位は付けていません。</p>
         <ul class="source-list">
           <li><a href="https://jp.plaud.ai/products/plaud-note-ai-voice-recorder" target="_blank" rel="noopener">PLAUD Note 公式商品ページ</a></li>
-          <li><a href="https://jp.plaud.ai/products/notepin" target="_blank" rel="noopener">PLAUD NotePin 公式商品ページ</a></li>
+          <li><a href="https://jp.plaud.ai/products/plaud-notepin-s" target="_blank" rel="noopener">PLAUD NotePin S 公式商品ページ</a></li>
+          <li><a href="https://jp.plaud.ai/pages/plaud-device-comparison" target="_blank" rel="noopener">PLAUD 機種の比較表</a></li>
           <li><a href="https://jp.plaud.ai/pages/plaud-ai-plan-pricing" target="_blank" rel="noopener">PLAUD AI メンバーシップ料金</a></li>
           <li><a href="https://support.plaud.ai/hc/ja/articles/57744162858009-AI-%E5%87%A6%E7%90%86%E3%81%A7%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E3%82%8F%E3%82%8C%E6%96%B9" target="_blank" rel="noopener">PLAUD AI処理時のデータ利用</a></li>
-          <li><a href="https://shop.notta.ai/ja-jp/products/notta-memo-jp" target="_blank" rel="noopener">Notta Memo 公式販売ページ</a></li>
+          <li><a href="https://www.notta.ai/hardware/memo" target="_blank" rel="noopener">Notta Memo 公式商品ページ</a></li>
+          <li><a href="https://support.notta.ai/hc/ja/articles/60396438617883" target="_blank" rel="noopener">Notta サービス停止と復旧のお知らせ</a></li>
           <li><a href="https://www.notta.ai/pricing" target="_blank" rel="noopener">Notta 公式料金ページ</a></li>
           <li><a href="https://support.notta.ai/hc/ja/articles/38283709733787-%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%97%E3%83%A9%E3%83%B3%E3%81%A8%E3%81%AF" target="_blank" rel="noopener">Notta Starterの適用条件</a></li>
           <li><a href="https://support.notta.ai/hc/ja/articles/25948519611291-AI%E5%AD%A6%E7%BF%92%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener">Notta 音声認識のAI学習条件</a></li>
@@ -872,7 +891,7 @@ export function createAiRecorderPage({
   return {
     canonical,
     title: "AIレコーダーは必要？3年総額と用途で診断｜Petrichor Shopping",
-    description: "会議も電話も録れるPLAUD Note、手ぶらのNotePin、本体価格が低めのNotta Memo。5つの質問で合う1台が分かり、毎年の料金を含めた3年間の合計も計算できます。",
+    description: "会議も電話も録れるPLAUD Note、手ぶらのNotePin S、月600分まで追加料金なしのNotta Memo。5つの質問で合う1台が分かり、毎年の料金を含めた3年間の合計も計算できます。",
     body,
     jsonLd
   };

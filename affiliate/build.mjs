@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, ADS_TXT, adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
+import { COPY_SCRIPT, formatDateJa, insertToc, partsCss, renderDates, renderFence, renderPoint } from "../article-parts.mjs";
 import { TOOLS } from "./tools.mjs";
 import { ZUKAN, ZUKAN_CATEGORIES, ZUKAN_CHECKED } from "./ai-zukan.mjs";
 
@@ -109,7 +110,9 @@ const CSP_META =
 // 記事がこの本数未満のタグページは中身が薄く、記事カード1枚と大差ない。
 // noindexにしてsitemapからも外し、クローラーを記事本体に集中させる。
 // (リンク自体は残るので読者は今までどおり辿れる)
-const TAG_INDEX_MIN = 3;
+const TAG_INDEX_MIN = 6;
+// 記事の下に並べるタグは、この本数以上の記事があるものだけにする。
+const TAG_LINK_MIN = 4;
 const PUBLISHER_JSONLD = {
   "@type": "Organization",
   name: CONFIG.siteName,
@@ -208,6 +211,44 @@ function parseFrontmatter(raw) {
 // Affiliate CTA rendering
 // ---------------------------------------------------------------------------
 
+// 1本の記事に同じ広告が2回出るときは、2回目からボタンだけにする。記事ごとに空にする。
+let offersShown = new Set();
+
+// 広告ボタン。aタグには links.json のURLをそのまま使い、追跡パラメータには触れない。
+function renderAdButton(link, text) {
+  return `<a class="aff-btn" href="${escapeHtml(link.url)}" rel="sponsored nofollow noopener" target="_blank">${escapeHtml(text)}</a>`;
+}
+
+const PR_BADGE = '<span class="disclosure-badge">PR</span>';
+
+// 押す前に「何が、いくらで、何に気をつけるか」まで分かるカードで出す。
+function renderOffer(id, link) {
+  const o = link.offer;
+  const btn = renderAdButton(link, o.cta);
+  if (offersShown.has(id)) {
+    return `<div class="offer offer-mini"><p class="offer-kind">${PR_BADGE}<b>${escapeHtml(o.name)}</b></p>${btn}</div>`;
+  }
+  offersShown.add(id);
+  return `<aside class="offer" aria-label="${escapeHtml(o.name)}の広告">
+<p class="offer-kind">${PR_BADGE}${escapeHtml(o.kind)}</p>
+<p class="offer-name">${escapeHtml(o.name)}</p>
+<p class="offer-lead">${escapeHtml(o.lead)}</p>
+<ul class="offer-points">${o.points.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+${btn}
+<p class="offer-note">${escapeHtml(o.note)}<span>内容は${escapeHtml(formatDateJa(o.checked))}に公式サイトで確認しました。</span></p>
+</aside>`;
+}
+
+// 診断の結果に出すボタン。カードは大きすぎるので、ボタンだけにする。
+function renderCtaButton(id) {
+  const link = LINKS[id];
+  if (!link || link.paused) return "";
+  if (link.url) return `<div class="aff-cta">${renderAdButton(link, link.offer?.cta || link.label)}<small>広告リンクです</small></div>`;
+  return link.official
+    ? `<div class="aff-cta"><a class="aff-btn" href="${escapeHtml(link.official)}" rel="nofollow noopener" target="_blank">${escapeHtml(link.name || id)}の公式サイトを開く</a></div>`
+    : "";
+}
+
 function renderCta(id, standalone) {
   const link = LINKS[id];
   if (!link) {
@@ -222,14 +263,18 @@ function renderCta(id, standalone) {
     const alt = `<a href="${SHINDAN_URL}">ほかの候補をAIツール診断で探す</a>`;
     return standalone ? `<p class="aff-paused">${text}再開の案内は公式サイトでご確認ください。${alt}</p>` : `${text}${alt}。`;
   }
-  const href = link.url && link.url.trim() ? link.url : link.official;
-  if (!href) {
+  if (link.url && link.url.trim()) {
+    if (standalone && link.offer) return renderOffer(id, link);
+    const btn = renderAdButton(link, link.offer?.cta || link.label || id);
+    return standalone ? `<div class="aff-cta">${btn}</div>` : btn;
+  }
+  if (!link.official) {
     console.warn(`[build] Affiliate id "${id}" has no url or official fallback — skipping.`);
     return "";
   }
-  const label = escapeHtml(link.label || id);
-  const btn = `<a class="aff-btn" href="${escapeHtml(href)}" rel="sponsored nofollow noopener" target="_blank">${label}</a>`;
-  return standalone ? `<div class="aff-cta">${btn}</div>` : btn;
+  // 報酬の出ない公式リンク。広告ではないので、目立つボタンやPR表示は付けない。
+  const plain = `<a href="${escapeHtml(link.official)}" rel="noopener" target="_blank">${escapeHtml(link.name || id)}の公式サイトを開く</a>`;
+  return standalone ? `<p class="official-link">${plain}</p>` : plain;
 }
 
 const AFF_RE = /\{\{aff:([\w-]+)\}\}/g;
@@ -441,6 +486,8 @@ function renderMarkdown(md) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const htmlParts = [];
   let i = 0;
+  let h2Count = 0;
+  offersShown = new Set();
 
   function flushParagraph(buf) {
     if (!buf.length) return;
@@ -485,7 +532,7 @@ function renderMarkdown(md) {
         htmlParts.push(widget());
         continue;
       }
-      htmlParts.push(`<pre><code>${escapeHtml(rawBlock)}</code></pre>`);
+      htmlParts.push(renderFence(lang, rawBlock));
       continue;
     }
 
@@ -542,7 +589,8 @@ function renderMarkdown(md) {
     if (headingMatch) {
       flush();
       const level = Math.max(headingMatch[1].length, 2); // body h1 demoted: page h1 is the frontmatter title
-      htmlParts.push(`<h${level}>${renderInline(escapeHtml(headingMatch[2]))}</h${level}>`);
+      const id = level === 2 ? ` id="sec-${++h2Count}"` : "";
+      htmlParts.push(`<h${level}${id}>${renderInline(escapeHtml(headingMatch[2]))}</h${level}>`);
       i++;
       continue;
     }
@@ -612,7 +660,7 @@ function renderMarkdown(md) {
 // than a markdown-parser change, since the section is just a normal h2 + list.
 
 function wrapSourcesSection(html) {
-  const headingRe = /<h2>[\s\S]*?<\/h2>/g;
+  const headingRe = /<h2[^>]*>[\s\S]*?<\/h2>/g;
   let match;
   let sourcesStart = -1;
   while ((match = headingRe.exec(html))) {
@@ -747,7 +795,7 @@ function generateEyecatch(slug, category) {
     const gx = rightAligned ? W - 34 : 34;
     const anchor = rightAligned ? "end" : "start";
     shapes.push(
-      `<text x="${gx}" y="${H - 26}" text-anchor="${anchor}" font-family="'Space Grotesk','Zen Kaku Gothic New',sans-serif" font-weight="700" font-size="86" fill="${main}" fill-opacity="0.10">AI</text>`
+      `<text x="${gx}" y="${H - 26}" text-anchor="${anchor}" font-family="sans-serif" font-weight="700" font-size="86" fill="${main}" fill-opacity="0.10">AI</text>`
     );
   }
 
@@ -810,7 +858,8 @@ function loadArticles() {
       updated: /^\d{4}-\d{2}-\d{2}$/.test(data.updated || "") ? data.updated : "",
       category,
       tags: data.tags || [],
-      bodyHtml: wrapSourcesSection(renderMarkdown(body)),
+      pointHtml: renderPoint(data.point, renderInline),
+      bodyHtml: insertToc(wrapSourcesSection(renderMarkdown(body))),
       // ASPのリンク(links.json の url)が入った広告を含むか。関連記事の並びに使う。
       monetized: [...body.matchAll(AFF_RE)].some((m) => Boolean(LINKS[m[1]]?.url) && !LINKS[m[1]].paused),
       eyecatchSvg: generateEyecatch(data.slug, category),
@@ -825,6 +874,8 @@ function loadArticles() {
 // ---------------------------------------------------------------------------
 // HTML page shell (shared CSS, OGP, JSON-LD)
 // ---------------------------------------------------------------------------
+
+const PARTS_CSS = partsCss({ ink: "var(--accent)", tint: "var(--accent-soft)" });
 
 const SITE_CSS = `
 :root {
@@ -864,8 +915,8 @@ const SITE_CSS = `
   --eye-d-soft: #e6edff;
   --eye-e: #5b8fff;
   --eye-e-soft: #f1f5ff;
-  --font-display: "Space Grotesk", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-  --font-body: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -1125,6 +1176,40 @@ img { max-width: 100%; height: auto; display: block; }
 .network-link-learning:hover,
 .network-link-learning:focus-visible { color: var(--edu) !important; }
 
+.purpose { max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem 3.2rem; scroll-margin-top: 5rem; }
+.purpose > h2 { margin: 0 0 1.2rem; padding: 0; border: 0; font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem); }
+.purpose-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.6rem), 1fr)); }
+.purpose-card {
+  display: grid; align-content: start; margin: 0; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+.purpose-pic { aspect-ratio: 16 / 9; overflow: hidden; }
+.purpose-pic > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.purpose-card h3 { margin: 0; padding: 0.9rem 1rem 0.3rem; font-size: 1.05rem; line-height: 1.5; }
+.purpose-card ul { list-style: none; margin: 0; padding: 0 1rem 0.7rem; grid-column: 1 / -1; }
+.purpose-card li { margin: 0; border-top: 1px solid var(--border); }
+.purpose-card li:first-child { border-top: 0; }
+.purpose-card a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0; font-size: 0.92rem; line-height: 1.55; text-decoration: none; }
+.purpose-card a::after { content: "›"; color: var(--muted); }
+.purpose-card a:hover, .purpose-card a:focus-visible { text-decoration: underline; }
+@media (max-width: 560px) {
+  .purpose-card { grid-template-columns: 7.4rem minmax(0, 1fr); }
+  .purpose-pic { aspect-ratio: auto; height: 4.2rem; }
+  .purpose-card h3 { display: flex; align-items: center; padding: 0 0.9rem; font-size: 1.02rem; }
+  .purpose-card ul { padding: 0 0.9rem 0.3rem; border-top: 1px solid var(--border); }
+}
+
+.picks { margin: 0 0 2.6rem; }
+.picks h2 { margin: 0 0 0.9rem; font-size: 1.2rem; }
+.picks ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.picks li { margin: 0; }
+.picks a {
+  display: flex; align-items: center; gap: 0.85rem; height: 100%; padding: 0.7rem;
+  color: var(--fg); font-weight: 700; font-size: 0.95rem; line-height: 1.55; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+}
+.picks a:hover, .picks a:focus-visible { border-color: var(--accent); }
+
 .journey-band {
   padding: 0 1.25rem 3.4rem;
   background: var(--bg);
@@ -1282,7 +1367,7 @@ img { max-width: 100%; height: auto; display: block; }
 .disclosure-badge {
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 0.18rem 0.5rem;
@@ -1696,43 +1781,9 @@ pre {
   overflow-x: auto;
 }
 pre code { background: none; padding: 0; }
+.article-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 2.5rem 0 0; }
+.article-tags > span { width: 100%; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
 hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
-
-.related {
-  margin: 3.5rem auto 0;
-  max-width: var(--measure);
-  border-top: 1px solid var(--border);
-  padding-top: 1.5rem;
-}
-.related h2 {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  margin: 0 0 1rem;
-  padding-left: 0;
-  border-left: none;
-}
-.related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.related a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.85rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.related a:hover { border-color: var(--accent); transform: translateY(-1px); }
-.related .related-title { font-weight: 700; line-height: 1.5; }
-.related .related-cat {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
 
 .chip {
   display: inline-flex;
@@ -1769,14 +1820,13 @@ a.chip:hover { filter: brightness(0.94); transform: translateY(-1px); }
 .article-meta {
   color: var(--muted);
   font-size: 0.85rem;
-  margin-bottom: 2rem;
+  margin: 0 0 1.4rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
-.article-meta time { font-family: var(--font-display); font-weight: 600; }
-.article-meta .meta-updated { color: var(--accent); }
+.article-meta time { font-weight: 600; }
 
 .eyecatch-hero {
   width: 100%;
@@ -1853,6 +1903,32 @@ a.chip:hover { filter: brightness(0.94); transform: translateY(-1px); }
 }
 .aff-btn:hover::after { transform: translateX(3px); }
 .aff-btn:active { transform: translateY(-1px); }
+.aff-cta small { display: block; margin-top: 0.4rem; font-size: 0.76rem; color: var(--muted); }
+
+.offer {
+  margin: 2rem 0;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.offer p { margin: 0; }
+.offer .offer-kind { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.offer .offer-kind .disclosure-badge { margin: 0; }
+.offer .offer-name { margin-top: 0.35rem; font-size: 1.35rem; font-weight: 700; line-height: 1.5; }
+.offer .offer-lead { margin-top: 0.5rem; line-height: 1.85; }
+.offer-points { list-style: none; margin: 1rem 0 1.2rem; padding: 0; }
+.offer-points li { position: relative; margin: 0 0 0.55rem; padding-left: 1.7rem; line-height: 1.75; }
+.offer-points li::before {
+  content: ""; position: absolute; left: 0.25rem; top: 0.42em; width: 0.42rem; height: 0.78rem;
+  border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg);
+}
+.offer .aff-btn { text-wrap: balance; display: flex; justify-content: center; width: 100%; padding: 0.95rem 1rem; text-align: center; line-height: 1.5; }
+.offer .offer-note { margin-top: 0.9rem; font-size: 0.8rem; line-height: 1.75; color: var(--muted); }
+.offer .offer-note span { display: block; }
+.offer-mini { padding: 1rem 1.2rem 1.1rem; border-width: 1px; }
+.offer-mini .offer-kind { margin-bottom: 0.7rem; }
+.offer-mini .offer-kind b { font-size: 1.02rem; color: var(--fg); }
 
 .article-grid {
   list-style: none;
@@ -1897,8 +1973,9 @@ a.chip:hover { filter: brightness(0.94); transform: translateY(-1px); }
 }
 .article-card:hover .card-arrow,
 .card-link:focus-visible .card-arrow { opacity: 1; transform: none; }
+/* 指で触る画面では、説明文に重なるので出さない */
 @media (hover: none) {
-  .card-arrow { opacity: 1; transform: none; }
+  .card-arrow { display: none; }
 }
 .article-card .card-link {
   display: flex;
@@ -2182,8 +2259,8 @@ a.pager-num:hover, a.pager-num:focus-visible {
     radial-gradient(90% 90% at 95% 100%, #1d47b8 0%, rgba(29, 71, 184, 0) 55%),
     linear-gradient(160deg, #050f36 0%, #081a4d 55%, #06123c 100%);
   color: var(--tb-ink);
-  padding: 4.5rem 0 5rem;
-  margin: 0 0 3.5rem;
+  padding: 3.2rem 0 4.6rem;
+  margin: 0 0 3rem;
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
 }
@@ -2199,11 +2276,11 @@ a.pager-num:hover, a.pager-num:focus-visible {
 .tools-band-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
 .tools-band h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); letter-spacing: -0.02em; margin: 0; color: #fff; }
 .tools-band-en {
-  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
   font-size: 0.72rem; color: #7fb0ff;
 }
-.tools-band-lead { color: rgba(234, 241, 255, 0.72); line-height: 1.9; max-width: 46rem; margin: 0 0 2.5rem; }
+.tools-band-lead { color: rgba(234, 241, 255, 0.82); line-height: 1.9; max-width: 46rem; margin: 0 0 1.4rem; }
 
 .tools-deck { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .tools-deck > li { display: flex; }
@@ -2237,7 +2314,7 @@ a.pager-num:hover, a.pager-num:focus-visible {
 .tool-card-link:focus-visible { outline: 2px solid #8cc3ff; outline-offset: 3px; }
 
 .tool-card-no {
-  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em;
   color: #6fa8ff; font-variant-numeric: tabular-nums; display: block; margin-bottom: 0.7rem;
 }
@@ -2249,12 +2326,14 @@ a.pager-num:hover, a.pager-num:focus-visible {
 }
 .tools-band-note { margin: 2.25rem 0 0; font-size: 0.82rem; color: rgba(234, 241, 255, 0.55); }
 .tools-band-actions { margin: 1.6rem 0 0; }
-.tools-band-list {
-  list-style: none; margin: 1.4rem 0 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem;
-  color: rgba(234, 241, 255, 0.8); font-size: 0.9rem;
+.tools-band-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tools-band-list li { margin: 0; }
+.tools-band-list a {
+  display: block; padding: 0.6rem 1rem; color: #fff; font-size: 0.95rem; font-weight: 600; line-height: 1.5; text-decoration: none;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(160, 195, 255, 0.38); border-radius: var(--r);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.tools-band-list li::before { content: "・"; opacity: 0.6; }
+.tools-band-list a:hover, .tools-band-list a:focus-visible { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   .tool-card-link, .tool-card-link::before { transition: none; }
@@ -2340,10 +2419,7 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ""}<meta name=
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 ${ogImage ? `<meta name="twitter:image" content="${ogImage}">\n` : ""}${renderJsonLd(jsonLd)}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>${SITE_CSS}${MOTION_CSS}</style>
+<style>${SITE_CSS}${PARTS_CSS}${MOTION_CSS}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -2409,13 +2485,9 @@ ${bodyHtml}
   });
 })();
 </script>
-${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
+${bodyHtml.includes("data-copy") ? COPY_SCRIPT : ""}${MOTION_SCRIPT}${ANALYTICS_TAG}</body>
 </html>
 `;
-}
-
-function formatDateJa(dateStr) {
-  return dateStr;
 }
 
 // 同じカテゴリ(重み3)と共通タグ(1つにつき1)でスコアを付け、関連度の高い記事を返す。
@@ -2456,15 +2528,15 @@ function renderRelatedHtml(article, allArticles) {
     .map(
       (a) => `<li>
         <a href="${articleUrl(a.slug)}">
+          <span class="related-pic">${eyecatchHtml(a, "card")}</span>
           <span class="related-title">${escapeHtml(a.title)}</span>
-          <span class="related-cat">${escapeHtml(a.category)}</span>
         </a>
       </li>`
     )
     .join("\n");
   return `
   <nav class="related" aria-label="関連記事">
-    <h2 class="section-head">関連記事</h2>
+    <h2 class="section-head">あわせて読みたい</h2>
     <ul>
       ${items}
     </ul>
@@ -2498,23 +2570,23 @@ function renderShindanBridge() {
 function renderArticlePage(article, allArticles = []) {
   const url = articleUrl(article.slug);
   const ogImage = articleOgImage(article.slug);
-  const tagsHtml = article.tags.length
-    ? article.tags
+  // 記事が少ないタグは、開いても数本しか並ばない。押せるのは記事がまとまっているタグだけにする。
+  const linkedTags = article.tags.filter((t) => allArticles.filter((a) => a.tags.includes(t)).length >= TAG_LINK_MIN);
+  const tagsHtml = linkedTags.length
+    ? `<p class="article-tags"><span>同じ話題の記事</span>${linkedTags
         .map((t) => `<a class="chip chip-tag" href="${tagUrl(t)}">${escapeHtml(t)}</a>`)
-        .join("")
+        .join("")}</p>`
     : "";
   const body = `
 <main id="main">
   <article>
+    <nav class="crumbs" aria-label="現在の場所"><a href="${AI_GUIDE_PATH}">AI解説</a><span aria-hidden="true">›</span><a href="${categoryUrl(article.category)}">${escapeHtml(article.category)}</a></nav>
     <h1>${escapeHtml(article.title)}</h1>
-    <div class="article-meta">
-      <time datetime="${escapeHtml(article.date)}">${escapeHtml(formatDateJa(article.date))}</time>
-      ${article.updated ? `<time class="meta-updated" datetime="${escapeHtml(article.updated)}">${escapeHtml(formatDateJa(article.updated))}更新</time>` : ""}
-      <a class="chip chip-cat ${categoryChipClass(article.category)}" href="${categoryUrl(article.category)}">${escapeHtml(article.category)}</a>
-      ${tagsHtml}
-    </div>
+    <p class="article-meta">${renderDates(article)}</p>
     <div class="eyecatch-hero">${eyecatchHtml(article, "hero")}</div>
+    ${article.pointHtml}
     ${article.bodyHtml}
+    ${tagsHtml}
   </article>
 ${article.category === "AIをはじめて学ぶ" ? renderLearningBridge() : renderShindanBridge()}
 ${renderRelatedHtml(article, allArticles)}
@@ -2550,7 +2622,8 @@ ${renderRelatedHtml(article, allArticles)}
     ogType: "article",
     bodyHtml: body,
     jsonLd: [articleJsonLd, breadcrumbJsonLd],
-    showDisclosure: article.bodyHtml.includes("aff-btn"),
+    // 報酬の出るリンクが実際に入っている記事だけに、PRの表示を出す。
+    showDisclosure: article.bodyHtml.includes('rel="sponsored'),
     ogImage,
   });
 }
@@ -2565,7 +2638,7 @@ function renderArticleGrid(articles, emptyText) {
           <div class="card-body">
             <div class="card-top">
               <span class="chip chip-cat ${categoryChipClass(a.category)}">${escapeHtml(a.category)}</span>
-              <time class="card-date" datetime="${escapeHtml(a.date)}">${escapeHtml(a.date)}</time>
+              <time class="card-date" datetime="${escapeHtml(a.updated || a.date)}">${escapeHtml(formatDateJa(a.updated || a.date))}${a.updated ? "更新" : ""}</time>
             </div>
             <h2>${escapeHtml(a.title)}</h2>
             <p class="desc">${escapeHtml(a.description)}</p>
@@ -2747,28 +2820,60 @@ function renderPetrichorJourney() {
 </section>`;
 }
 
+// やりたいことから記事を選ぶ入口。1件目が代表の記事で、その記事の絵を使う。
+// 書き方: [やりたいこと, [[記事のslug, 短い見出し], …]]
+const PURPOSES = [
+  ["会議の記録を楽にしたい", [["ai-mojiokoshi-tool-hikaku", "文字起こしツールを比べる"], ["ai-voice-recorder-hikaku", "録音機で選ぶならどれか"], ["ai-gijiroku-action-item", "議事録から宿題を抜き出す"]]],
+  ["資料を早く仕上げたい", [["shiryou-sakusei-tool-erabikata", "資料作成ツールの選び方"], ["irusiru-ai-slide-tsukurikata", "メモからスライドを作る"], ["eigyou-shiryou-ai-jitan", "提案書を短い時間で作る"]]],
+  ["画像やチラシを作りたい", [["ai-gazou-seisei-matome-guide", "画像を作れるAIの選び方"], ["ai-chirashi-meishi-shitagaki", "チラシと名刺の作り方"], ["ai-gazou-moji-ireru", "文字入りバナーの作り方"]]],
+  ["メールや文章を早く書きたい", [["ai-mail-taiou-jitan", "メールの返信を短く済ませる"], ["ai-writing-tools-osusume", "文章づくりに使えるAI"], ["ai-bunshou-teisei", "AIっぽい文章の直し方"]]],
+  ["どのAIにするか決めたい", [["chatgpt-vs-claude-hikaku", "ChatGPTとClaudeの選び方"], ["chatgpt-muryou-yuuryou-chigai", "ChatGPTは無料で足りる？"], ["ai-tsuyosa-ranking-2026-10", "いまの強さランキング"]]],
+  ["勉強に使いたい", [["benkyou-ni-ai-wo-tsukau-houhou", "勉強での使い方と注意点"], ["gakushuu-report-to-ai-no-tsukaikata", "レポートで使うときのルール"], ["eigo-gakushuu-ai-katsuyou", "英語の練習相手にする"]]],
+  ["仕事でAIを使い始めたい", [["ai-gyomu-kouritsuka", "何から始めるか"], ["prompt-no-kakikata-kihon", "うまく頼む書き方"], ["ai-tool-keiyaku-seiri", "増えすぎた契約を減らす"]]],
+  ["安心して使いたい", [["ai-to-privacy-kojinjouhou", "入力してはいけないもの"], ["ai-nyuryoku-gakushuu-riyou", "入力内容は学習に使われる？"], ["ai-to-chosakuken-kihon", "AIの画像や文章の著作権"]]],
+];
+
+function renderPurposeSection(allArticles) {
+  const bySlug = new Map(allArticles.map((a) => [a.slug, a]));
+  const pick = (slug) => {
+    const a = bySlug.get(slug);
+    if (!a) throw new Error(`トップの「やりたいこと」に、公開していない記事があります: ${slug}`);
+    return a;
+  };
+  return `
+<section class="purpose" id="purpose" aria-labelledby="purpose-title">
+  <h2 id="purpose-title">やりたいことから選ぶ</h2>
+  <ul class="purpose-list">
+    ${PURPOSES.map(([name, links]) => `<li class="purpose-card">
+      <div class="purpose-pic" aria-hidden="true">${eyecatchHtml(pick(links[0][0]), "card")}</div>
+      <h3>${escapeHtml(name)}</h3>
+      <ul>${links.map(([slug, text]) => `<li><a href="${articleUrl(pick(slug).slug)}">${escapeHtml(text)}</a></li>`).join("")}</ul>
+    </li>`).join("\n    ")}
+  </ul>
+</section>`;
+}
+
 // トップに置くツール帯。記事より先に、使えるものがあることを見せる。
 // トップは記事一覧が主役なので、ツールは名前だけ並べて専用ページ(/tools/)へ送る。
 // カード全展開は /tools/ 側にあり、トップに置くと重複するため。
 function renderToolsBand() {
-  const names = ["AIツール診断", "AIツール図鑑", ...TOOLS.map((t) => t.title)];
+  const names = [["AIツール診断", SHINDAN_URL], ["AIツール図鑑", ZUKAN_URL], ...TOOLS.map((t) => [t.title, toolUrl(t.slug)])];
   return `
 <section class="tools-band">
   <div class="tools-band-inner">
     <div class="tools-band-head">
       <h2>無料で使えるツール</h2>
-      
     </div>
     <p class="tools-band-lead">登録なしで、すぐ使えます。入力した内容は、こちらには送られません。</p>
     <ul class="tools-band-list">
-      ${names.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+      ${names.map(([n, url]) => `<li><a href="${url}">${escapeHtml(n)}</a></li>`).join("")}
     </ul>
     <p class="tools-band-actions"><a class="hero-btn" href="${TOOLS_URL}">ツール一覧を見る →</a></p>
   </div>
 </section>`;
 }
 
-function renderBlogIndex(pageArticles, { totalCount, page = 1, totalPages = 1 } = {}) {
+function renderBlogIndex(pageArticles, { totalCount, page = 1, totalPages = 1, allArticles = [] } = {}) {
   const canonical = pagedUrl(BLOG_INDEX_URL, page);
   const body = `
 <div class="hero-band">
@@ -2776,10 +2881,10 @@ function renderBlogIndex(pageArticles, { totalCount, page = 1, totalPages = 1 } 
     <h1>${escapeHtml(CONFIG.siteName)}</h1>
     <p class="hero-lead">${escapeHtml(CONFIG.description)}</p>
     <p class="hero-count">${totalCount}本の記事を公開中</p>
-    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">自分に合うAIを1分で診断 →</a><a class="hero-btn" href="${X_URL}" target="_blank" rel="noopener">X（${X_HANDLE}）</a></p>
+    <p class="hero-actions"><a class="hero-btn" href="${SHINDAN_URL}">自分に合うAIを1分で診断 →</a>${page === 1 ? '<a class="hero-btn" href="#purpose">やりたいことから選ぶ ↓</a>' : ""}</p>
   </section>
 </div>
-${page === 1 ? `${renderPetrichorJourney()}${renderToolsBand()}` : ""}
+${page === 1 ? `${renderPurposeSection(allArticles)}${renderToolsBand()}` : ""}
 <main id="main" class="wide">
   <h2 class="section-head">新着記事</h2>
   ${renderSearchBoxHtml()}
@@ -2789,6 +2894,7 @@ ${page === 1 ? `${renderPetrichorJourney()}${renderToolsBand()}` : ""}
   <ul class="article-grid" id="article-grid-search" hidden></ul>
   <div id="pager-wrap">${renderPager(BLOG_INDEX_URL, page, totalPages)}</div>
 </main>
+${page === 1 ? renderPetrichorJourney() : ""}
 ${ARTICLE_SEARCH_SCRIPT}`;
 
   const jsonLd = {
@@ -2816,6 +2922,15 @@ const CATEGORY_DESC = {
   "ツール比較": "ChatGPT、Claude、Geminiをはじめ、AIツールの違いと選び方を、用途ごとに比べた記事をまとめています。",
   "デザイン": "画像生成やバナー、図解作りにAIを使う方法と、仕事で使う前に確かめることをまとめています。",
   "AI企業を知る": "OpenAI、Anthropic、Googleなど、AIを作っている会社の成り立ちと特徴をまとめています。",
+};
+
+// カテゴリの1ページ目で先に見せる記事。記事一覧の並びは新着順なので、入口になる記事を別に置く。
+const CATEGORY_PICKS = {
+  "AIをはじめて学ぶ": ["chatgpt-tsukaikata-nyumon", "ai-to-privacy-kojinjouhou", "ai-hallucination-naze"],
+  "業務効率化": ["ai-gyomu-kouritsuka", "ai-gijiroku-memo-jutsu", "ai-mail-taiou-jitan"],
+  "ツール比較": ["ai-mojiokoshi-tool-hikaku", "shiryou-sakusei-tool-erabikata", "chatgpt-muryou-yuuryou-chigai"],
+  "デザイン": ["ai-gazou-seisei-matome-guide", "ai-chirashi-meishi-shitagaki", "ai-gazou-moji-ireru"],
+  "AI企業を知る": ["openai-toha-donna-kaisha", "anthropic-toha-donna-kaisha", "google-toha-donna-kaisha"],
 };
 
 const CATEGORY_EN = {
@@ -2857,8 +2972,6 @@ function renderPrivacyPage() {
     <p>Cookieとは、ウェブサイトが利用者のブラウザに送信し、端末に保存される情報です。当サイトでは、上記アフィリエイトプログラムの成果計測のためにCookieが利用される場合があります。${ADS_ANY_ENABLED ? "また、第三者配信の広告サービス(Google AdSense)の配信のために、Google等の第三者配信事業者によってCookieが利用されます。詳しくは「広告の配信について」をご覧ください。" : "また、第三者配信の広告サービスやアクセス解析ツールを利用する場合、これらのサービス提供者によってもCookieが利用されることがあります。"}</p>
     <p>Cookieの利用を望まない場合は、ブラウザの設定で無効化することができます。無効化した場合、当サイトの一部機能が正しく動作しない可能性があります。</p>
 
-    <h2>外部サービスの利用について</h2>
-    <p>当サイトは、フォント表示のためにGoogle Fonts(Google社が提供するサービス)を利用しています。このサービスの利用にともない、利用者の端末からGoogle社のサーバーへ通信が行われます。</p>
 ${ANALYTICS_ENABLED ? `
     <h2>アクセス解析について</h2>
     <p>当サイトは、アクセス状況を把握するためにCloudflare Web Analytics(Cloudflare社が提供するサービス)を利用しています。このサービスは、Cookieなど利用者の端末に情報を保存する仕組みを使わずに、ページの閲覧数などを集計します。集計のため、利用者の端末からCloudflare社のサーバーへ通信が行われます。取り扱いの詳細は、同社が公開している情報をご確認ください。</p>
@@ -2893,7 +3006,7 @@ ${ADS_ANY_ENABLED ? `
 
   return pageShell({
     title: "プライバシーポリシー",
-    description: `${CONFIG.siteName}のプライバシーポリシーです。Cookieの利用、アフィリエイトプログラム、外部サービスの利用について説明しています。`,
+    description: `${CONFIG.siteName}のプライバシーポリシーです。Cookieの利用、アフィリエイトプログラム、広告について説明しています。`,
     canonical: PRIVACY_URL,
     ogType: "website",
     bodyHtml: body,
@@ -2909,44 +3022,42 @@ function renderAboutPage() {
   <article class="policy-page">
     <h1>運営者情報</h1>
 
-    <h2>サイトについて</h2>
-    <p>${escapeHtml(CONFIG.siteName)}は、ChatGPTやClaudeをはじめとするAIツールの比較・使い方・活用術を扱う情報サイトです。はじめてAIツールに触れる方向けの基礎的な内容から、仕事での使い分けを検討している方向けの実践的な内容まで、幅広く取り上げています。</p>
+    <h2>このサイトについて</h2>
+    <p>${escapeHtml(CONFIG.siteName)}は、ChatGPTやClaudeなどのAIを「どれを選べばいいか」「どう頼めばうまくいくか」で迷っている人のためのサイトです。はじめて使う人向けの基本から、議事録、資料、画像を作る手順まで載せています。</p>
 
-    <h2>運営体制</h2>
-    <p>当サイトは個人運営です。専属のライターや大規模な編集部を持つメディアではなく、運営者自身が調査・執筆・確認を行っています。</p>
+    <h2>だれが作っているか</h2>
+    <p>個人で運営しています。記事の下調べ、下書き、点検にはAIを使っています。公開している内容の責任は、運営者が負います。</p>
 
-    <h2>編集方針</h2>
-    <p>読んだあとに何かが判断できるようになることを、記事の目標にしています。ツールを褒めることや、検索で上位に出ることを目的にはしていません。そのため、次の3つを方針として定めています。</p>
+    <h2>記事を書くときの決まり</h2>
     <ul>
-      <li><strong>できないことも書く。</strong>ツールの得意なことだけを並べると、読んだ人が実際に使ったときに困ります。向かない場面、任せてはいけない作業、期待しないほうがよいことを併記します。</li>
-      <li><strong>優劣ではなく適不適で書く。</strong>「AとBのどちらが優れているか」ではなく「どういう人にどちらが向くか」を書きます。読む人の状況によって答えは変わるためです。</li>
-      <li><strong>断定を避ける。</strong>料金・プラン名・機能の有無は各社の判断で変わります。記事では言い切らず、公式サイトでの確認をお願いしています。</li>
+      <li><strong>できないことも書く。</strong>向かない使い方や、AIに任せないほうがいい作業もいっしょに載せます。</li>
+      <li><strong>「だれに合うか」で書く。</strong>一番を決めることより、目的ごとに合うものが分かることを大事にしています。</li>
+      <li><strong>値段や条件には、確かめた日を書く。</strong>AIの料金や機能はよく変わります。数字を載せるときは公式サイトで確かめて、日付を付けます。</li>
+      <li><strong>使っていないものを、使ったように書かない。</strong>公式サイトの説明をもとに書いた部分は、感想のように見せません。</li>
     </ul>
 
-    <h2>公開前に機械で検査していること</h2>
-    <p>個人運営のため、目視だけに頼ると見落としが出ます。そこで、記事を公開する前に自作の検査プログラムを通し、次の項目を機械的に確認しています。検査に引っかかった記事は公開されません。</p>
+    <h2>公開前に確かめていること</h2>
+    <p>見落としを減らすため、記事を公開する前に自作のプログラムで次の点を調べています。引っかかった記事は公開しません。</p>
     <ul>
-      <li><strong>参考リンクの実在性。</strong>あらかじめ登録した公式サイトのURL以外は使えないようにしています。存在しないURLを書いてしまう事故を防ぐためです。</li>
-      <li><strong>サイト内リンクの整合性。</strong>存在しない記事へのリンクがあれば検査で止まります。</li>
-      <li><strong>禁止表現。</strong>「必ず」「確実に」といった効果を保証する言い回し、「最強」「圧倒的」などの誇大表現を検出します。</li>
-      <li><strong>要確認の数値。</strong>金額・パーセント・倍率などが本文に出てきた場合に警告を出し、出どころを確認できない数値を残さないようにしています。</li>
-      <li><strong>記事の厚み。</strong>見出しだけ多くて中身が薄い記事にならないよう、分量と1見出しあたりの記述量を検査しています。</li>
+      <li>参考リンクが、実際にある公式サイトのページか</li>
+      <li>サイト内のリンクが切れていないか</li>
+      <li>「必ず」「確実に」のような、効果を約束する言葉を使っていないか</li>
+      <li>出どころの分からない数字が残っていないか</li>
     </ul>
-    <p>それでも、AIツールの仕様・料金・機能は各社の判断で随時変更されます。記事の情報が常に最新であるとは限らないため、重要な判断をする際は必ず公式サイトで最新の情報をご確認ください。</p>
 
     <h2>できていないこと</h2>
-    <p>信頼していただくために、限界も書いておきます。</p>
     <ul>
-      <li>紹介しているすべてのツールを、運営者が有料プランまで含めて実際に使い込んでいるわけではありません。公開情報の調査にもとづく記述が含まれます。</li>
-      <li>個人運営のため、各社の仕様変更にすべて即座に追随できるわけではありません。</li>
-      <li>比較記事の対象は、日本語で使える主要なツールに限られます。すべての選択肢を網羅したものではありません。</li>
+      <li>紹介しているツールのすべてを、有料プランまで使い込んでいるわけではありません。</li>
+      <li>料金や機能が変わっても、すぐに直せないことがあります。申し込む前に、公式サイトで確かめてください。</li>
+      <li>比べているのは、日本語で使える主なツールです。世の中のすべてのAIを調べたものではありません。</li>
     </ul>
 
-    <h2>誤りを見つけたときは</h2>
-    <p>記事の内容に誤りや、情報が古くなっている箇所を見つけた場合は、お問い合わせページからご指摘ください。確認のうえ修正し、修正した記事には更新日を反映します。指摘を受けて直した箇所を、こっそり書き換えて何もなかったことにはしません。</p>
+    <h2>広告について</h2>
+    <p>このサイトは、A8.netなどを通じた広告の収入で運営しています。「PR」と付いたカードから申し込みや購入があると、当サイトに報酬が入ることがあります。</p>
+    <p>どの商品を紹介するかは、提携しているかどうかも関係しています。そのうえで、合わない人や気をつけることも書くようにしています。Cookieの扱いなどは<a href="${PRIVACY_URL}">プライバシーポリシー</a>をご覧ください。</p>
 
-    <h2>収益について</h2>
-    <p>当サイトは、A8.net等のアフィリエイトサービスプロバイダを通じた成果報酬型広告により運営されています。紹介している商品・サービスは、実際に情報を調査したうえで掲載していますが、アフィリエイト提携の有無が記事の評価内容を左右することはありません。詳細は<a href="${PRIVACY_URL}">プライバシーポリシー</a>をご覧ください。</p>
+    <h2>まちがいを見つけたら</h2>
+    <p>お問い合わせページから教えてください。確かめたうえで直し、記事に更新日を載せます。</p>
 
     <h2>お問い合わせ</h2>
     <p>サイトの内容に関するご意見・ご指摘は<a href="${CONTACT_URL}">お問い合わせページ</a>からお願いします。</p>
@@ -3057,7 +3168,7 @@ function renderShindanPage() {
         blurb: z.desc,
         url: `${ZUKAN_URL}#${z.id}`,
         more: "AIツール図鑑で見る",
-        cta: `<div class="aff-cta"><a class="aff-btn" href="${escapeHtml(z.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(z.name)} 公式サイト</a></div>`,
+        cta: `<div class="aff-cta"><a class="aff-btn" href="${escapeHtml(z.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(z.name)}の公式サイトを開く</a></div>`,
       };
       continue;
     }
@@ -3065,7 +3176,7 @@ function renderShindanPage() {
       name: t.name,
       blurb: t.blurb,
       url: articleUrl(t.slug),
-      cta: t.aff ? renderCta(t.aff, true) : "",
+      cta: t.aff ? renderCtaButton(t.aff) : "",
     };
   }
 
@@ -3467,6 +3578,7 @@ function renderTaxonomyPage({
   noindex = false,
   page = 1,
   totalPages = 1,
+  picks = [],
 }) {
   const pagerBase = baseUrl || canonical;
   const body = `
@@ -3476,6 +3588,11 @@ function renderTaxonomyPage({
     <p class="hero-lead">${escapeHtml(description)}</p>
     <p class="hero-count">${totalCount ?? articles.length}本</p>
   </section>
+  ${picks.length ? `<section class="picks" aria-labelledby="picks-title">
+    <h2 id="picks-title">まず読むなら</h2>
+    <ol>${picks.map((a) => `<li><a href="${articleUrl(a.slug)}"><span class="related-pic">${eyecatchHtml(a, "card")}</span><span>${escapeHtml(a.title)}</span></a></li>`).join("")}</ol>
+  </section>
+  <h2 class="section-head">新着順</h2>` : ""}
   <ul class="article-grid">
     ${renderArticleGrid(articles, "該当する記事がまだありません。")}
   </ul>
@@ -3548,23 +3665,27 @@ ${items}
 `;
 }
 
-function renderSitemap(articles, tagNames, categoryNames, pagedUrls = []) {
+// 固定ページ(診断・ツール・運営者情報など)の中身を最後に直した日。直したら書き換える。
+const PAGES_UPDATED = "2026-12-25";
+
+// 記事一覧の2ページ目以降は入れない。検索から来た人の役に立つのは記事そのものなので、
+// クローラーの巡回を記事に回す。ページ送りのリンクはあるので、たどることはできる。
+// Shopping と Learning は、それぞれのsitemapに載せている。
+function renderSitemap(articles, tags, categories) {
+  const newest = (list) => list.map((a) => a.updated || a.date).sort().pop();
   const urls = [
-    { loc: SITE_ROOT_URL },
-    ...(BLOG_INDEX_URL !== SITE_ROOT_URL ? [{ loc: BLOG_INDEX_URL }] : []),
-    { loc: SHINDAN_URL },
-    { loc: TOOLS_URL },
+    { loc: SITE_ROOT_URL, lastmod: newest(articles) },
+    ...(BLOG_INDEX_URL !== SITE_ROOT_URL ? [{ loc: BLOG_INDEX_URL, lastmod: newest(articles) }] : []),
+    { loc: SHINDAN_URL, lastmod: PAGES_UPDATED },
+    { loc: TOOLS_URL, lastmod: PAGES_UPDATED },
     { loc: ZUKAN_URL, lastmod: ZUKAN_CHECKED },
-    { loc: SHOPPING_URL },
-    { loc: LEARNING_URL },
-    ...TOOLS.map((t) => ({ loc: toolUrl(t.slug) })),
-    { loc: PRIVACY_URL },
-    { loc: ABOUT_URL },
-    { loc: CONTACT_URL },
+    ...TOOLS.map((t) => ({ loc: toolUrl(t.slug), lastmod: PAGES_UPDATED })),
+    { loc: PRIVACY_URL, lastmod: PAGES_UPDATED },
+    { loc: ABOUT_URL, lastmod: PAGES_UPDATED },
+    { loc: CONTACT_URL, lastmod: PAGES_UPDATED },
     ...articles.map((a) => ({ loc: articleUrl(a.slug), lastmod: a.updated || a.date })),
-    ...(tagNames || []).map((t) => ({ loc: tagUrl(t) })),
-    ...(categoryNames || []).map((c) => ({ loc: categoryUrl(c) })),
-    ...pagedUrls,
+    ...categories.map(([c, list]) => ({ loc: categoryUrl(c), lastmod: newest(list) })),
+    ...tags.map(([t, list]) => ({ loc: tagUrl(t), lastmod: newest(list) })),
   ];
   const entries = urls
     .map((u) => {
@@ -3605,7 +3726,7 @@ function renderSearchIndex(articles) {
       description: a.description,
       category: a.category,
       tags: a.tags,
-      date: a.date,
+      date: formatDateJa(a.updated || a.date) + (a.updated ? "更新" : ""),
       url: articleUrl(a.slug),
     }))
   );
@@ -3639,10 +3760,6 @@ function build() {
     const outPath = path.join(BLOG_OUT_DIR, article.slug, "index.html");
     writeFile(outPath, renderArticlePage(article, articles));
   }
-  // ページ送りURL(2ページ目以降のみ)をここに集めて、後でsitemapに反映する。
-  // noindexのタグ(TAG_INDEX_MIN未満)のページ送りはsitemapに入れない既存方針を踏襲。
-  const sitemapPagedUrls = [];
-
   for (const [tag, list] of tagMap) {
     const base = tagUrl(tag);
     const outDir = path.join(BLOG_OUT_DIR, "tag", tag);
@@ -3664,7 +3781,6 @@ function build() {
           totalPages: pages.length,
         })
       );
-      if (page > 1 && !isNoindex) sitemapPagedUrls.push({ loc: pagedUrl(base, page) });
     });
   }
   for (const [category, list] of categoryMap) {
@@ -3684,11 +3800,11 @@ function build() {
           totalCount: list.length,
           currentCategory: category,
           enLabel: CATEGORY_EN[category] || null,
+          picks: page === 1 ? (CATEGORY_PICKS[category] || []).map((slug) => articles.find((a) => a.slug === slug)).filter(Boolean) : [],
           page,
           totalPages: pages.length,
         })
       );
-      if (page > 1) sitemapPagedUrls.push({ loc: pagedUrl(base, page) });
     });
   }
 
@@ -3701,9 +3817,9 @@ function build() {
         totalCount: articles.length,
         page,
         totalPages: indexPages.length,
+        allArticles: articles,
       })
     );
-    if (page > 1) sitemapPagedUrls.push({ loc: pagedUrl(BLOG_INDEX_URL, page) });
   });
 
   const shindanHtml = renderShindanPage();
@@ -3722,9 +3838,8 @@ function build() {
     path.join(DIST_DIR, "sitemap.xml"),
     renderSitemap(
       articles,
-      [...tagMap.entries()].filter(([, list]) => list.length >= TAG_INDEX_MIN).map(([t]) => t),
-      [...categoryMap.keys()],
-      sitemapPagedUrls
+      [...tagMap.entries()].filter(([, list]) => list.length >= TAG_INDEX_MIN),
+      [...categoryMap.entries()]
     )
   );
   writeFile(path.join(DIST_DIR, "robots.txt"), renderRobots());
