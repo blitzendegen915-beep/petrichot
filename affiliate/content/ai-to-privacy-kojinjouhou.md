@@ -1,5 +1,5 @@
 ---
-title: AIと個人情報|入力していいこと・ダメなこと
+title: AIと個人情報｜入力していいこと・ダメなこと
 description: ChatGPTやClaudeなどのAIツールに個人情報を入力するリスク、学校や家庭での情報管理について、中高生向けにわかりやすく説明します。
 slug: ai-to-privacy-kojinjouhou
 date: 2026-07-17

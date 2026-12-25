@@ -181,8 +181,8 @@ function lintFile(file, links) {
   if (!/^##\s*参考リンク\s*$/m.test(body)) {
     errors.push([1, "「## 参考リンク」セクションがない"]);
   }
-  // 図(```svg)やコードブロックの中身は読み物としての分量ではないので数えない
-  const prose = body.replace(/^```[\s\S]*?^```/gm, "");
+  // 図(```svg)とプログラム(```code)の中身は、読み物としての分量ではないので数えない
+  const prose = body.replace(/^```(?:svg|widget|code)\b[\s\S]*?^```/gm, "").replace(/^```.*$/gm, "");
   const bodyChars = prose.replace(/\s/g, "").length;
 
   // 分量の基準(2026-08-03改定・affiliate側と揃える)

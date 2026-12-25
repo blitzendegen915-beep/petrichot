@@ -32,7 +32,7 @@ Geminiは、Googleが開発しているAIアシスタントです。文章で質
 
 {{aff:value-ai-writer}}
 
-Gmailやドキュメントでの使い方は、[Google Geminiの活用術|Googleサービスとの連携で仕事効率化](/gemini-katsuyou-jutsu/)で紹介しています。
+Gmailやドキュメントでの使い方は、[Google Geminiの活用術｜Googleサービスとの連携で仕事効率化](/gemini-katsuyou-jutsu/)で紹介しています。
 
 ## 他のAIとの立ち位置の違い
 

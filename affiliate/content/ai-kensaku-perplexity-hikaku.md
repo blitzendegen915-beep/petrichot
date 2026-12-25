@@ -47,7 +47,7 @@ ChatGPTにはWeb検索機能があり、最新の情報を参照しながら回�
 
 **Google Gemini**
 
-GeminiはGoogleが開発したAIアシスタントです。検索との連携の範囲や利用できる機能はプランや時期によって異なるため、詳しくは公式サイトでご確認ください。[Google Geminiの活用術](https://petrichot.com/gemini-katsuyou-jutsu/)では、実務での使い方をさらに詳しく解説しています。
+GeminiはGoogleが開発したAIアシスタントです。検索との連携の範囲や利用できる機能はプランや時期によって異なるため、詳しくは公式サイトでご確認ください。[Google Geminiの活用術｜Googleサービスとの連携で仕事効率化](https://petrichot.com/gemini-katsuyou-jutsu/)では、実務での使い方をさらに詳しく解説しています。
 
 {{aff:gemini}}
 

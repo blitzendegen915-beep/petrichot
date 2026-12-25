@@ -1,5 +1,5 @@
 ---
-title: Perplexityで検索が変わる活用術|次世代AI検索エンジン
+title: Perplexityで検索が変わる活用術｜次世代AI検索エンジン
 description: Perplexityの使い方、Google検索との違いを解説。調査・意思決定などの場面別に、どんな人にPerplexityが向くかの判断基準を紹介します。
 slug: perplexity-kensaku-katsuyo
 date: 2026-08-02

@@ -1,5 +1,5 @@
 ---
-title: AIライティングツールおすすめ6選|2026年最新ランキング
+title: AIライティングツールおすすめ6選｜2026年最新ランキング
 description: ブログ、メール、英文、資料。書きたいもの別に、合うAIライティングツールを紹介します。ChatGPT、Notion AI、Grammarlyなどの違いと、選び方が分かります。
 slug: ai-writing-tools-osusume
 date: 2026-08-02
@@ -110,7 +110,7 @@ Copy.aiは、シンプルなUIで初心者にも使いやすいAIライティン
 
 海外ツールで下書きし、日本語SEOの仕上げだけ国産ツールに任せる、という使い分けも有効です。
 
-Value AI Writerの使いどころと、下書きを受け取ったあとの直し方は、[Value AI WriterでSEO記事を効率化する方法](/value-ai-writer-seo-kiji/)で詳しく説明しています。
+Value AI Writerの使いどころと、下書きを受け取ったあとの直し方は、[Value AI Writerの使い方｜料金・1記事の作り方・公開前に直すところ](/value-ai-writer-seo-kiji/)で詳しく説明しています。
 
 ## どのツールを選ぶか（判断基準表）
 

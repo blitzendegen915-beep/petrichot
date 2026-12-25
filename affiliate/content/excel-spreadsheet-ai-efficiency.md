@@ -1,5 +1,5 @@
 ---
-title: ExcelやスプレッドシートをAIで効率化する|関数作成・データ整理・集計を自動化
+title: ExcelやスプレッドシートをAIで効率化する｜関数作成・データ整理・集計を自動化
 description: Excel/Googleスプレッドシートの業務をAIで時短。関数・数式の作成、データクレンジング、集計・分析準備、グラフ作成の具体的なプロンプト例と注意点を解説。
 slug: excel-spreadsheet-ai-efficiency
 date: 2026-07-30

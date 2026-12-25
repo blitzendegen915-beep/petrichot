@@ -1,5 +1,5 @@
 ---
-title: Midjourneyの始め方・使い方入門|初心者向け完全ガイド
+title: Midjourneyの始め方・使い方入門｜初心者向け完全ガイド
 description: AI画像生成Midjourneyの始め方と基本的な使い方、料金プランの確認の仕方を初心者向けに解説。プロンプト例に加え、思った画像にならないときの直し方や注意しておきたい点もまとめました。
 slug: midjourney-hajimekata
 date: 2026-08-03

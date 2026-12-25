@@ -79,7 +79,7 @@ Copilot以外のツールも含めた試し方は、[AIツールの無料トラ�
 
 **生成されたコードの扱いを理解しているか**
 
-提案されたコードをそのまま使う場合、それがどういう出自のものかを自分では確認できません。ライセンスや権利の考え方については[AIと著作権の基本](https://petrichot.com/ai-to-chosakuken-kihon/)で整理しています。
+提案されたコードをそのまま使う場合、それがどういう出自のものかを自分では確認できません。ライセンスや権利の考え方については[AIと著作権の基本｜生成画像や文章は誰のもの?](https://petrichot.com/ai-to-chosakuken-kihon/)で整理しています。
 
 AIツール全般の情報の扱いについては、[AIに入力した内容は学習に使われる?](https://petrichot.com/ai-nyuryoku-gakushuu-riyou/)も参考になります。
 
@@ -109,7 +109,7 @@ Copilotが速くするのは、**手を動かす部分だけ**です。仕様を
 - **コメントで入力と出力を書く** — 「処理」ではなく「日付文字列を検証し、不正なら例外を投げる」のように
 - **似た実装のファイルを開いておく** — 書き方をそろえた提案が出やすくなります
 
-導入の手順や、日々の使い方は[GitHub Copilotの始め方](https://petrichot.com/github-copilot-hajimekata/)にまとめました。指示の出し方の考え方は[プロンプトの書き方の基本](https://petrichot.com/prompt-no-kakikata-kihon/)がそのまま応用できます。
+導入の手順や、日々の使い方は[GitHub Copilotの始め方｜導入から使いこなしまで](https://petrichot.com/github-copilot-hajimekata/)にまとめました。指示の出し方の考え方は[プロンプトの書き方の基本](https://petrichot.com/prompt-no-kakikata-kihon/)がそのまま応用できます。
 
 ## 続けるか、やめるかの判断
 

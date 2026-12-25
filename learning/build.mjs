@@ -555,7 +555,7 @@ function renderMarkdown(md) {
         htmlParts.push(widget());
         continue;
       }
-      htmlParts.push(renderFence(lang, rawBlock));
+      htmlParts.push(renderFence(lang, rawBlock, info.slice(lang.length).trim()));
       continue;
     }
 

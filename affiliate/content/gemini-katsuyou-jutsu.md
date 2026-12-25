@@ -1,5 +1,5 @@
 ---
-title: Google Geminiの活用術|Googleサービスとの連携で仕事効率化
+title: Google Geminiの活用術｜Googleサービスとの連携で仕事効率化
 description: GeminiをGmail、ドキュメント、スプレッドシートで使うと、何が楽になるのか。便利な使い方と、自分のアカウントで使えるかの確かめ方を紹介します。
 slug: gemini-katsuyou-jutsu
 date: 2026-07-17

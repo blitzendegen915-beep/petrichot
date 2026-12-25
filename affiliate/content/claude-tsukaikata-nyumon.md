@@ -1,5 +1,5 @@
 ---
-title: Claudeの使い方入門|特徴と得意なこと
+title: Claudeの使い方入門｜特徴と得意なこと
 description: Anthropicが開発したAI「Claude」の使い方と特徴を初心者向けに解説。基本の始め方、資料の読み込みや文章作成での使い方、ChatGPTとの違いと確認のコツを紹介します。
 slug: claude-tsukaikata-nyumon
 date: 2026-08-03

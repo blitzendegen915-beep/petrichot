@@ -15,12 +15,13 @@ function esc(str) {
 // ```code    … プログラムや式(コピーできる)
 // ```answer  … AIから返ってきた答えの例(コピーは付けない)
 // ```note    … 書いたメモや記入例(コピーは付けない)
-export function renderFence(lang, text) {
+// 種類のあとに言葉を書くと、枠の見出しがその言葉に変わる(例: ```note 会議の文字起こし)
+export function renderFence(lang, text, label = "") {
   const code = `<pre><code>${esc(text.replace(/\s+$/, ""))}</code></pre>`;
-  if (lang === "answer") return `<div class="sample sample-answer"><p class="sample-head">AIの答えの例</p>${code}</div>`;
-  if (lang === "note") return `<div class="sample"><p class="sample-head">記入例</p>${code}</div>`;
-  const label = lang === "code" ? "コード" : "例文";
-  return `<div class="sample${lang === "code" ? " sample-code" : ""}"><p class="sample-head">${label}<button type="button" class="copy-btn" data-copy>コピー</button></p>${code}</div>`;
+  if (lang === "answer") return `<div class="sample sample-answer"><p class="sample-head">${esc(label || "AIの答えの例")}</p>${code}</div>`;
+  if (lang === "note") return `<div class="sample"><p class="sample-head">${esc(label || "記入例")}</p>${code}</div>`;
+  const head = label || (lang === "code" ? "コード" : "例文");
+  return `<div class="sample${lang === "code" ? " sample-code" : ""}"><p class="sample-head">${esc(head)}<button type="button" class="copy-btn" data-copy>コピー</button></p>${code}</div>`;
 }
 
 // 目次。最初の見出しの直前に入れる。見出しが少ない記事には付けない。

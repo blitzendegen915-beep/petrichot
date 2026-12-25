@@ -49,6 +49,13 @@ const ALLOWED_URL_PREFIXES = [
   "https://www.notta.ai/",
   "https://notta.ai/",
   "https://www.value-domain.com/value-aiwriter/",
+  "https://support.notta.ai/",
+  // 2026-12-25 提携サービスの公式サイト(料金と機種の確認で開いたページ)
+  "https://jp.plaud.ai/",
+  "https://doraverse.com/",
+  // スマホの標準アプリの公式ヘルプ
+  "https://support.apple.com/ja-jp/",
+  "https://support.google.com/",
   // 2026-10-20 比較ランキングの公式ページ(検索とArena公式アカウントで実在を確認)
   "https://arena.ai/leaderboard",
 ];
@@ -179,8 +186,8 @@ function lintFile(file, links) {
   if (!/^##\s*参考リンク\s*$/m.test(body)) {
     errors.push([1, "「## 参考リンク」セクションがない"]);
   }
-  // 図(```svg)やコードブロックの中身は読み物としての分量ではないので数えない
-  const prose = body.replace(/^```[\s\S]*?^```/gm, "");
+  // 図(```svg)とプログラム(```code)の中身は、読み物としての分量ではないので数えない
+  const prose = body.replace(/^```(?:svg|widget|code)\b[\s\S]*?^```/gm, "").replace(/^```.*$/gm, "");
   const bodyChars = prose.replace(/\s/g, "").length;
 
   // 分量の基準(2026-08-02改定)
