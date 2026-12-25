@@ -1,6 +1,7 @@
 ---
 title: 指示の基本の型をつくる
 slug: shiji-no-kihon-kata
+description: AIへの指示文を、4つの部品に分けて組み立てる回です。悪い例と良い例を並べて、答えがどう変わるかを見ながら練習できます。
 minutes: 8
 ---
 

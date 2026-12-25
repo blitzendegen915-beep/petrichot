@@ -1,6 +1,7 @@
 ---
 title: 文章の仕事に使う
 slug: bunshou-no-shigoto
+description: 要約する、整える、下書きする。文章の仕事を3つに分けて、頼み方と、それぞれ最後に確かめる場所を説明します。
 minutes: 8
 ---
 

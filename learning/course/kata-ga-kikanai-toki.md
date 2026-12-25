@@ -1,6 +1,7 @@
 ---
 title: 型が効かないときの直し方
 slug: kata-ga-kikanai-toki
+description: 指示文を工夫しても、答えがずれるときの直し方です。ありきたり、長すぎる、話がずれるなど、症状から原因を探せます。
 minutes: 8
 ---
 

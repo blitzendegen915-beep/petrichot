@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
+import { pageOgImage } from "../affiliate/page-ogp.mjs";
 import { COPY_SCRIPT, formatDateJa, insertToc, partsCss, renderDates, renderFence, renderPoint } from "../article-parts.mjs";
 import { CARD_COUNT, PLAY_CSS, renderCardsBody, renderNextWord, renderPromptGrow, renderSort } from "./play.mjs";
 
@@ -1992,6 +1993,7 @@ function loadCourse(def) {
     lessons.set(data.slug, {
       slug: data.slug,
       title: data.title,
+      description: data.description || "",
       minutes: Number(data.minutes) || 5,
       bodyHtml: renderMarkdown(body),
     });
@@ -2225,8 +2227,8 @@ ${courseProgressJs(course.storageKey)}
 })();`;
 
   return pageShell({
-    title: lesson.title,
-    description: `${lesson.chapter.title}の第${index + 1}回。${lesson.title}について、確認問題つきで解説します。`,
+    title: `${lesson.title}｜${course.meta.title}`,
+    description: lesson.description || `${lesson.chapter.title}の第${index + 1}回。${lesson.title}`,
     canonical: course.lessonUrl(lesson.slug),
     ogType: "article",
     bodyHtml: body + `\n<script>${extraJs}</script>`,
@@ -2349,6 +2351,7 @@ function render404Page() {
 
 function pageShell({ title, description, canonical, ogType = "article", bodyHtml, jsonLd, showDisclosure = true }) {
   const fullTitle = `${title} | ${CONFIG.siteName}`;
+  const ogImage = pageOgImage(canonical) || OGP_IMAGE_URL;
   return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -2366,10 +2369,10 @@ ${HAS_FAVICON ? `<link rel="icon" href="${CONFIG.baseUrl}/static/favicon.svg" ty
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="${escapeHtml(CONFIG.siteName)}">
-${OGP_IMAGE_URL ? `<meta property="og:image" content="${OGP_IMAGE_URL}">\n` : ""}<meta name="twitter:card" content="${OGP_IMAGE_URL ? "summary_large_image" : "summary"}">
+${ogImage ? `<meta property="og:image" content="${ogImage}">\n` : ""}<meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
-${OGP_IMAGE_URL ? `<meta name="twitter:image" content="${OGP_IMAGE_URL}">\n` : ""}<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${ogImage ? `<meta name="twitter:image" content="${ogImage}">\n` : ""}<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>${SITE_CSS}${PARTS_CSS}${PLAY_CSS}${MOTION_CSS}</style>
 </head>
 <body>

@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { ANALYTICS_ENABLED, ANALYTICS_TAG } from "../analytics.mjs";
 import { ADS_ANY_ENABLED, ADS_TXT, adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
+import { pageOgImage } from "./page-ogp.mjs";
 import { COPY_SCRIPT, formatDateJa, insertToc, partsCss, renderDates, renderFence, renderPoint } from "../article-parts.mjs";
 import { TOOLS } from "./tools.mjs";
 import { ZUKAN, ZUKAN_CATEGORIES, ZUKAN_CHECKED } from "./ai-zukan.mjs";
@@ -2393,7 +2394,7 @@ function pageShell({
   disclosureScope = "article",
   currentCategory = null,
   noindex = false,
-  ogImage = OGP_IMAGE_URL,
+  ogImage = pageOgImage(canonical) || OGP_IMAGE_URL,
 }) {
   const fullTitle = `${title} | ${CONFIG.siteName}`;
   const disclosureText = disclosureScope === "site" ? DISCLOSURE_SITE_TEXT : DISCLOSURE_TEXT;
@@ -3404,7 +3405,7 @@ function renderShindanPage() {
 </script>`;
 
   return pageShell({
-    title: data.title,
+    title: "AIツール診断｜やりたいことから、自分に合うAIを探す",
     description:
       "文章、議事録、資料、画像、動画、音楽、アプリ作り。やりたいことを選んで質問に答えると、合うAIツールと、選んだ理由が分かります。",
     canonical: SHINDAN_URL,
@@ -3522,8 +3523,8 @@ function renderToolsIndex() {
   const body = `
 <main id="main" class="wide">
   <section class="hero hero-sub">
-    <h1>ツール</h1>
-    <p class="hero-lead">登録なしで、すぐ使えるツールです。入力した内容は、こちらには送られません。</p>
+    <h1>無料で使えるAIの道具</h1>
+    <p class="hero-lead">費用の計算、指示文の添削、社内ルールの下書き。登録なしで、すぐ使えます。入力した内容は、こちらには送られません。</p>
     <p class="hero-count">${TOOLS.length + 2}件</p>
   </section>
   <ul class="article-grid">
@@ -3537,7 +3538,7 @@ function renderToolsIndex() {
     <li class="article-card">
       <a href="${SHINDAN_URL}">
         <h2>AIツール診断</h2>
-        <p>5つの質問に答えると、用途に合ったAIツールの候補と、そう判断した理由が出ます。</p>
+        <p>いくつかの質問に答えると、用途に合ったAIツールの候補と、そう判断した理由が出ます。</p>
       </a>
     </li>
     <li class="article-card">
@@ -3550,9 +3551,9 @@ function renderToolsIndex() {
 </main>`;
 
   return pageShell({
-    title: "ツール",
+    title: "無料で使えるAIの道具｜費用の計算・指示文の添削・社内ルールの下書き",
     description:
-      "AIサブスクの棚卸し、プロンプトの添削、料金の損益分岐、社内ルールのたたき台。判断に使える道具をまとめています。すべてブラウザ内で完結します。",
+      "AIに毎月いくら払っているか、定額と従量課金のどちらが安いか、指示文に何が足りないか。登録なしで確かめられる無料の道具です。入力した内容は、どこにも送られません。",
     canonical: TOOLS_URL,
     ogType: "website",
     bodyHtml: body,

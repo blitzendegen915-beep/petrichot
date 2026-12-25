@@ -1,6 +1,7 @@
 ---
 title: 生成AIは、実のところ何をしているのか
 slug: seiseiai-wa-nani-wo-shiteiruka
+description: ChatGPTなどの生成AIは、調べて答えているのではなく、続きに来そうな言葉を選んでいます。このしくみが分かると、まちがう理由も、うまい使い方も見えてきます。
 minutes: 6
 ---
 

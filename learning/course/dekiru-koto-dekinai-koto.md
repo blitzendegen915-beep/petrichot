@@ -1,6 +1,7 @@
 ---
 title: 任せてよい仕事、任せてはいけない仕事
 slug: dekiru-koto-dekinai-koto
+description: AIに任せてよい仕事と、任せてはいけない仕事の分け方です。「正解が1つに決まるか」を自分に聞くだけで、ほとんどの仕事は判断できます。
 minutes: 7
 ---
 

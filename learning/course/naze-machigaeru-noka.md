@@ -1,6 +1,7 @@
 ---
 title: なぜ間違えるのか、どこで気づけるのか
 slug: naze-machigaeru-noka
+description: 生成AIが、もっともらしく間違える理由と、間違いが出やすい場所を紹介します。人の名前、数字、出典など、先に疑うところが分かります。
 minutes: 7
 ---
 

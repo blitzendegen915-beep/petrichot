@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { ANALYTICS_TAG } from "../analytics.mjs";
 import { adsHeadTag } from "../ads.mjs";
 import { MOTION_CSS, MOTION_SCRIPT } from "../motion.mjs";
+import { pageOgImage } from "../affiliate/page-ogp.mjs";
 import {
   createAiRecorderPage,
   recorderPageCss,
@@ -844,7 +845,7 @@ function shell({ title, description, canonical, body, jsonLd, pageCss = "", page
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta property="og:image" content="https://petrichot.com/static/shopping/shopping-ogp.jpg">
+  <meta property="og:image" content="${pageOgImage(canonical) || "https://petrichot.com/static/shopping/shopping-ogp.jpg"}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">

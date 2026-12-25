@@ -1,6 +1,7 @@
 ---
 title: 出てきた答えを確かめる手順
 slug: kotae-wo-tashikameru
+description: AIの答えが合っているか、短い時間で確かめる5つの方法です。教科書や元のページにもどる順番と、分からなかったときの書き方が分かります。
 minutes: 7
 ---
 

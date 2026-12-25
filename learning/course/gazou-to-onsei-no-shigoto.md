@@ -1,6 +1,7 @@
 ---
 title: 画像と音声の仕事に使う
 slug: gazou-to-onsei-no-shigoto
+description: 画像を思いどおりに近づける直し方と、録音を文字にして使う手順です。文字入れや、聞き取りが苦手な場面も先に分かります。
 minutes: 8
 ---
 

@@ -3,6 +3,9 @@
 //   node affiliate/ogp.mjs            … 画像がまだ無い記事だけ作る(新しい記事を書いたあとはこれ)
 //   node affiliate/ogp.mjs <slug>...  … 指定した記事を作り直す(タイトルを変えたとき)
 //   node affiliate/ogp.mjs --all      … 全記事を作り直す(デザインを変えたとき)
+//   node affiliate/ogp.mjs --pages    … 図鑑・診断・ツール・ラーニング・Shoppingのページ用を作り直す
+//                                       (先に3サイトをビルドする。題名は dist のHTMLから読む)
+//                                       後ろに shindan や learning--course と書けば、そのページだけ
 //
 // 設計上の判断:
 // - 画像はリポジトリに入れて公開する(affiliate/static/ogp/<slug>.jpg)。
@@ -18,6 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { PAGE_OGP_DIR, pageOgKey } from "./page-ogp.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = path.join(HERE, "content");
@@ -67,7 +71,37 @@ function pictureData(slug) {
   return fs.existsSync(f) ? `data:image/webp;base64,${fs.readFileSync(f).toString("base64")}` : "";
 }
 
-function html({ slug, title, category }) {
+const DIST_DIR = path.join(HERE, "..", "dist");
+const SECTIONS = {
+  learning: { theme: "learning", site: "ペトリコール・ラーニング", host: "petrichot.com/learning", label: "学ぶ" },
+  shopping: { theme: "shopping", site: "Petrichor Shopping", host: "petrichot.com/shopping", label: "買う前に確かめる" },
+  "": { theme: "", site: SITE_NAME, host: SITE_HOST, label: "道具" },
+};
+
+// dist のサイトマップから、専用の画像を作るページを集める(記事・タグ・分類・案内ページは除く)。
+function collectPages() {
+  const out = [];
+  for (const f of ["sitemap.xml", "learning/sitemap.xml", "shopping/sitemap.xml"]) {
+    const file = path.join(DIST_DIR, f);
+    if (!fs.existsSync(file)) throw new Error(`${f} がありません。先に3サイトをビルドしてください。`);
+    for (const [, url] of fs.readFileSync(file, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const parts = new URL(url).pathname.split("/").filter(Boolean);
+      const section = SECTIONS[parts[0]] && parts[0] ? parts[0] : "";
+      if (!parts.length || /^(tag|category|page)$/.test(parts[0]) || /^(about|contact|privacy)$/.test(parts.at(-1))) continue;
+      if (section === "shopping" && parts.length === 1) continue; // 専用の写真がある
+      if (!section && parts.length === 1 && fs.existsSync(path.join(CONTENT_DIR, `${parts[0]}.md`))) continue;
+      const doc = fs.readFileSync(path.join(DIST_DIR, ...parts, "index.html"), "utf8");
+      const raw = (doc.match(/<title>([^<]*)/) || [])[1] || "";
+      const title = raw.replace(/ \| [^|]+$/, "").replace(/｜Petrichor Shopping$/, "").replace(/&amp;/g, "&");
+      const s = SECTIONS[section];
+      const label = parts[1]?.startsWith("course") ? "無料コース" : s.label;
+      out.push({ slug: parts.at(-1), title, category: label, theme: s.theme, site: s.site, host: s.host, out: path.join(PAGE_OGP_DIR, `${pageOgKey(url)}.jpg`) });
+    }
+  }
+  return out;
+}
+
+function html({ slug, title, category, theme = "", site = SITE_NAME, host = SITE_HOST }) {
   const pic = pictureData(slug);
   const { main, sub } = splitTitle(title);
   return `<!DOCTYPE html>
@@ -127,14 +161,31 @@ function html({ slug, title, category }) {
   .has-pic .title .sub { font-size: 28px; }
   .has-pic .foot { right: 620px; }
   .has-pic .host, .has-pic .slab { display: none; }
+  /* ラーニング・Shopping は、それぞれのサイトの明るい色に合わせる */
+  .learning, .shopping { color: #17130d; }
+  .learning { background: radial-gradient(circle at 88% 8%, #ffd9c6 0%, #f7f2e9 46%, #f7f2e9 100%); }
+  .shopping { color: #11182a; background: radial-gradient(circle at 88% 8%, #cfe0ff 0%, #f5f7fb 48%, #ffffff 100%); }
+  .learning h1, .shopping h1 { text-shadow: none; }
+  .learning .title .sub { color: #5a5247; }
+  .shopping .title .sub { color: #4a556b; }
+  .learning .cat { color: #a62c0a; background: #ffe1d2; }
+  .shopping .cat { color: #10287d; background: #dfe9ff; }
+  .learning .bar { background: #ff4d23; box-shadow: none; }
+  .shopping .bar { background: #e96b21; box-shadow: none; }
+  .learning .host { color: #6b6256; }
+  .shopping .host { color: #5c667a; }
+  .learning .slab { border-color: rgba(255, 77, 35, 0.35); }
+  .shopping .slab { border-color: rgba(26, 92, 229, 0.3); }
+  .learning .lines { background-image: repeating-linear-gradient(115deg, rgba(23, 19, 13, 0.035) 0 1px, transparent 1px 26px); }
+  .shopping .lines { background-image: repeating-linear-gradient(115deg, rgba(26, 92, 229, 0.05) 0 1px, transparent 1px 26px); }
 </style></head>
-<body class="${pic ? "has-pic" : ""}">
+<body class="${[pic ? "has-pic" : "", theme].filter(Boolean).join(" ")}">
   ${pic ? `<div class="pic" style="background-image:url(${pic})"></div>` : ""}
   <div class="lines"></div><div class="slab"></div><div class="slab inner"></div>
   <div class="bar"></div>
   ${category ? `<div class="cat">${escapeHtml(category)}</div>` : ""}
   <div class="title"><div><h1 id="t">${escapeHtml(main)}</h1>${sub ? `<p class="sub">${escapeHtml(sub)}</p>` : ""}</div></div>
-  <div class="foot"><span class="site">${SITE_NAME}</span><span class="host">${SITE_HOST}</span></div>
+  <div class="foot"><span class="site">${site}</span><span class="host">${host}</span></div>
 </body></html>`;
 }
 
@@ -159,9 +210,10 @@ async function main() {
   const named = args.filter((a) => !a.startsWith("--"));
 
   const slugs = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)).sort();
-  for (const s of named) if (!slugs.includes(s)) throw new Error(`記事が見つかりません: ${s}`);
+  for (const s of named) if (!args.includes("--pages") && !slugs.includes(s)) throw new Error(`記事が見つかりません: ${s}`);
 
-  const targets = named.length ? named : all ? slugs : slugs.filter((s) => !fs.existsSync(path.join(OUT_DIR, `${s}.jpg`)));
+  const nameOf = (t) => (typeof t === "string" ? t : path.basename(t.out, ".jpg"));
+  const targets = args.includes("--pages") ? collectPages().filter((p) => !named.length || named.includes(nameOf(p))) : named.length ? named : all ? slugs : slugs.filter((s) => !fs.existsSync(path.join(OUT_DIR, `${s}.jpg`)));
   if (!targets.length) {
     console.log("[ogp] 作る画像はありません(全記事に画像があります)。");
     return;
@@ -170,29 +222,33 @@ async function main() {
   const pw = await loadPlaywright();
   if (!pw) {
     console.log("[ogp] Playwrightが見つからないため、画像を作れませんでした。共通のOGP画像のまま公開されます。");
-    console.log(`[ogp] 未作成: ${targets.join(", ")}`);
+    console.log(`[ogp] 未作成: ${targets.map(nameOf).join(", ")}`);
     process.exitCode = 1;
     return;
   }
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(PAGE_OGP_DIR, { recursive: true });
   const browser = await pw.chromium.launch(
     fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {},
   );
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-    for (const slug of targets) {
-      const a = readArticle(slug);
-      if (!a.title) throw new Error(`${slug}: title が読めません`);
-      await page.setContent(html(a), { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
-      const ok = await page.evaluate(() => document.fonts.check('900 60px "Zen Kaku Gothic New"', "あ"));
-      if (!ok) throw new Error("フォント(Zen Kaku Gothic New)を読み込めませんでした。ネットワークを確認してください。");
-      const size = await page.evaluate(FIT_SCRIPT);
-      const out = path.join(OUT_DIR, `${slug}.jpg`);
-      await page.screenshot({ path: out, type: "jpeg", quality: 90 });
-      console.log(`[ogp] ${slug}.jpg (${size}px, ${Math.round(fs.statSync(out).size / 1024)}KB)`);
-    }
+    // 1枚ずつだと文字の読み込み待ちが積み重なるので、3枚ずつ並べて描く。
+    const queue = [...targets];
+    const draw = async () => {
+      const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+      for (let t = queue.shift(); t; t = queue.shift()) {
+        const a = typeof t === "string" ? { ...readArticle(t), out: path.join(OUT_DIR, `${t}.jpg`) } : t;
+        if (!a.title) throw new Error(`${nameOf(t)}: title が読めません`);
+        await page.setContent(html(a), { waitUntil: "networkidle" });
+        await page.evaluate(() => document.fonts.ready);
+        const ok = await page.evaluate(() => document.fonts.check('900 60px "Zen Kaku Gothic New"', "あ"));
+        if (!ok) throw new Error("フォント(Zen Kaku Gothic New)を読み込めませんでした。ネットワークを確認してください。");
+        const size = await page.evaluate(FIT_SCRIPT);
+        await page.screenshot({ path: a.out, type: "jpeg", quality: 90 });
+        console.log(`[ogp] ${path.basename(a.out)} (${size}px, ${Math.round(fs.statSync(a.out).size / 1024)}KB)`);
+      }
+    };
+    await Promise.all([draw(), draw(), draw()]);
   } finally {
     await browser.close();
   }

@@ -465,7 +465,7 @@ export const promptCheckTool = {
 
 export const breakevenTool = {
   slug: "breakeven",
-  title: "定額プランと従量課金の損益分岐",
+  title: "定額と従量課金、どちらが安いか計算する道具",
   description:
     "月額プランとAPIの従量課金、どちらが安く済むかを使用回数から計算します。乗り換えの分かれ目がどこにあるかが分かります。",
   lead: "毎月どれくらい使うかを入れると、どちらがいくら安いかが出ます。",

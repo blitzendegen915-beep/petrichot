@@ -1,6 +1,7 @@
 ---
 title: 文章を書くとき、AIに何を任せるか
 slug: bunshou-wo-kaku-toki
+description: 読書感想文や小論文で、AIに相談するのと、書いてもらうのは、まったくちがいます。どこからが自分の文章でなくなるのかを考えます。
 minutes: 7
 ---
 

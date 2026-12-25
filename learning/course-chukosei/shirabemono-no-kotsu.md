@@ -1,6 +1,7 @@
 ---
 title: 調べものに使うときのコツ
 slug: shirabemono-no-kotsu
+description: 自由研究や探究学習で、AIに全体像やキーワードを出してもらい、そのあと自分で本やサイトを調べる進め方を紹介します。
 minutes: 7
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 学校の課題でどこまで使っていいのか
 slug: kadai-de-doko-made
+description: 宿題やレポートで、AIをどこまで使っていいのか。学校によってちがうルールの確かめ方と、先生への聞き方の例を紹介します。
 minutes: 8
 ---
 

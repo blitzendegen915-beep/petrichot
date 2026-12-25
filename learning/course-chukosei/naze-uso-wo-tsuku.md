@@ -1,6 +1,7 @@
 ---
 title: なぜ平気で間違えるのか
 slug: naze-uso-wo-tsuku
+description: AIが、知らないことでも堂々と答えてしまう理由を説明します。教科ごとの間違え方のクセと、おかしいと気づく手がかりも紹介します。
 minutes: 7
 ---
 

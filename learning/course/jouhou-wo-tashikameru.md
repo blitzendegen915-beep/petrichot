@@ -1,6 +1,7 @@
 ---
 title: 情報を確かめる手順をつくる
 slug: jouhou-wo-tashikameru
+description: AIの答えは、全部は確かめきれません。間違えたら困るものから順に、元の情報に当たって確かめる手順を作ります。
 minutes: 8
 ---
 
