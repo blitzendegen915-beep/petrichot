@@ -143,7 +143,7 @@ AIはものすごくたくさんの文章を読んでいるので、「このな
 
 見た目が自信たっぷりでも、AIの答えは**そのまま信じないで、たしかめる**ことがひつようです。まず「本当かな」と立ち止まって考えるくせをつけましょう。
 
-{{aff:claude}}
+> **おうちの人へ**：ChatGPTは13歳から、Geminiも自分のGoogleアカウントなら13歳から、Claudeは18歳からです（2026年12月25日に公式ページで確認）。小学生が使うときは、おうちの人や先生が操作して、一緒に画面を見てください。
 
 ## AIを使うときの3つのやくそく
 
@@ -176,5 +176,5 @@ AIは、道具です。ハサミやえんぴつと同じように、使い方を
 ## 参考リンク
 
 - [ChatGPT](https://openai.com/chatgpt/)
-- [Claude](https://claude.ai/)
+- [ChatGPTを使える年齢（OpenAIヘルプ、英語）](https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages)
 - [文部科学省](https://www.mext.go.jp/)

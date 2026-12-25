@@ -1422,7 +1422,7 @@ blockquote {
   color: var(--muted);
   background: var(--surface);
   border-radius: 0 var(--r) var(--r) 0;
-  font-style: italic;
+  font-style: normal;
 }
 blockquote p { margin: 0; }
 code {

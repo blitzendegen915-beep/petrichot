@@ -1463,7 +1463,7 @@ blockquote {
   color: var(--muted);
   background: var(--surface);
   border-radius: 0 10px 10px 0;
-  font-style: italic;
+  font-style: normal;
 }
 blockquote p { margin: 0; }
 code {
