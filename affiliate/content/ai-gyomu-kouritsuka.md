@@ -46,7 +46,7 @@ point: 最初の1つは「毎週ある」「文章を扱う」「間違えても
 | 会議のあとの議事録 | 会議ツールの文字起こしと無料のAI | 録音機のNotta Memo |
 | 資料を作りはじめるまでが長い | イルシルの無料プラン（月3枚） | [AI資料作成ツールの選び方｜イルシル・MiriCanvas・ChatGPTの使い分け](/shiryou-sakusei-tool-erabikata/) |
 | チラシやお知らせの見た目 | MiriCanvasの無料プラン | [AIでチラシ・名刺の下書きを作る](/ai-chirashi-meishi-shitagaki/) |
-| ブログが続かない | Value AI Writerの無料プラン（月1記事） | [AIライティングツールおすすめ6選](/ai-writing-tools-osusume/) |
+| ブログが続かない | Value AI Writerの無料プラン（月1記事） | [AIライティングツール7つを比較｜書きたいもの別の選び方と料金](/ai-writing-tools-osusume/) |
 
 一度に2つ以上足さないでください。楽になったのがどちらのおかげか分からず、両方の料金を払い続けることになります。
 

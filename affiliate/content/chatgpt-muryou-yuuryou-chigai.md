@@ -92,7 +92,7 @@ ChatGPTは文章や骨組みを作るのは得意ですが、日本の会社で�
 
 {{aff:irusiru}}
 
-道具ごとの違いは、[AI資料作成ツールの選び方｜イルシル・MiriCanvas・ChatGPTの使い分け](/shiryou-sakusei-tool-erabikata/)や[AIライティングツールおすすめ6選](/ai-writing-tools-osusume/)で比べています。契約が増えて分からなくなってきたら、[AIツールの契約が増えすぎたときの整理のしかた](/ai-tool-keiyaku-seiri/)を見てください。
+道具ごとの違いは、[AI資料作成ツールの選び方｜イルシル・MiriCanvas・ChatGPTの使い分け](/shiryou-sakusei-tool-erabikata/)や[AIライティングツール7つを比較｜書きたいもの別の選び方と料金](/ai-writing-tools-osusume/)で比べています。契約が増えて分からなくなってきたら、[AIツールの契約が増えすぎたときの整理のしかた](/ai-tool-keiyaku-seiri/)を見てください。
 
 ## 参考リンク
 

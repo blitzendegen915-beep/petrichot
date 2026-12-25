@@ -38,7 +38,7 @@ GPT-6側で注目したいのは、ChatGPTやCodexとの統合です。OpenAIは
 
 {{aff:chatgpt}}
 
-GPT-6 Astraそのものの説明は、[GPT-6 Astraとは？できることと使いどころを実務目線で解説](/gpt-6-astra-guide/)にまとめています。
+GPT-6 Astraそのものの説明は、[GPT-6 Astraとは？使えるプラン・GPT-6.3との違い・頼み方の例](/gpt-6-astra-guide/)にまとめています。
 
 ## 共通点
 
