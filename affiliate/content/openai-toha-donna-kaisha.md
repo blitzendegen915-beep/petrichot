@@ -5,6 +5,7 @@ slug: openai-toha-donna-kaisha
 date: 2026-08-03
 category: AI企業を知る
 tags: [OpenAI, ChatGPT, AI, AGI, 企業解説, Sora]
+point: ChatGPTを作っている、アメリカの会社|2015年に非営利の団体として始まり、2025年に形を変えた|Microsoftと長く組んでいる
 ---
 
 「ChatGPTを作っている会社」として名前は知っていても、OpenAIがどのような組織で、どんな経緯をたどってきたのかは意外と知られていません。この記事では、OpenAIの成り立ちから組織構造の変化、主な製品、そして仕事でChatGPTをどう位置づけるかまで、2026年時点の情報を紹介します。

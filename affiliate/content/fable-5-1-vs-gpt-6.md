@@ -6,6 +6,7 @@ date: 2026-09-08
 updated: 2026-12-24
 category: ツール比較
 tags: [Claude, Fable 5.1, ChatGPT, GPT-6, AI比較]
+point: 長い時間かけて進める開発は、Claude Fable 5.1も候補|ブラウザや画面の操作まで任せるなら、GPT-6 Astraを試す|今は新しい版が出ている。料金と使えるプランを確かめる
 ---
 
 ## まず呼び方を整理する

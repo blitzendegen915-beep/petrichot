@@ -6,6 +6,7 @@ date: 2026-08-02
 updated: 2026-12-24
 category: AI企業を知る
 tags: [Claude, Anthropic, AI, 対話型AI, Constitutional AI, 長文処理]
+point: Anthropicという会社が作っている、対話型のAI|速さを選ぶか、難しい仕事を選ぶかで、モデルを使い分ける|長い文章を読んで整理する仕事に向く
 ---
 
 ニュースやSNSで「Claude」という名前を見かけることが増えました。ChatGPTは知っていてもClaudeは何をするものなのか、どこの会社が作っているのかよく分からない、という方も多いと思います。

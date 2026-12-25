@@ -5,6 +5,7 @@ slug: anthropic-toha-donna-kaisha
 date: 2026-08-02
 category: AI企業を知る
 tags: [Anthropic, Claude, AI, AI安全性, Constitutional AI, 企業解説]
+point: Claudeを作っている、アメリカの会社|2021年に、OpenAIにいた人たちが作った|AIの安全を研究の中心に置いている
 ---
 
 対話型AI「Claude」を使ったことがある人は多いと思いますが、それを開発している Anthropic（アンソロピック）がどんな会社なのかは、意外と知られていません。この記事では、設立の経緯、創業者、法人としての形態、研究方針という4つの軸から、この会社を紹介します。

@@ -1,11 +1,12 @@
 ---
-title: Midjourneyの始め方・使い方入門｜初心者向け完全ガイド
+title: Midjourneyの始め方｜登録前に見ることと最初の指示文
 description: AI画像生成Midjourneyの始め方と基本的な使い方、料金プランの確認の仕方を初心者向けに解説。プロンプト例に加え、思った画像にならないときの直し方や注意しておきたい点もまとめました。
 slug: midjourney-hajimekata
 date: 2026-08-03
 updated: 2026-10-31
 category: デザイン
 tags: [Midjourney, AI画像生成, 使い方, 初心者, ガイド]
+point: 言葉で頼むと絵を作る、有料が中心のサービス|始める前に、料金と公開の決まりを見る|最初は短い指示で作り、1つずつ足す
 ---
 
 「AIで画像が生成できるって本当？」「Midjourneyは難しくない？」こんな疑問を持つ人は多いでしょう。

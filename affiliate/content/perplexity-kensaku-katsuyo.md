@@ -1,11 +1,12 @@
 ---
-title: Perplexityで検索が変わる活用術｜次世代AI検索エンジン
+title: Perplexityの使い方｜調べものに向く場面と確かめ方
 description: Perplexityの使い方、Google検索との違いを解説。調査・意思決定などの場面別に、どんな人にPerplexityが向くかの判断基準を紹介します。
 slug: perplexity-kensaku-katsuyo
 date: 2026-08-02
 updated: 2026-10-31
 category: ツール比較
 tags: [Perplexity, AI検索, リアルタイム情報, 効率化, 使い方]
+point: 答えに出典のリンクが付く、調べもの用のAI|比べたいときや、はじめて知る話の入口に向く|リンクを開いて、本当に書いてあるか確かめる
 ---
 
 「Google検索でダメだった情報が、簡単に見つかった」「検索結果の説明が丁寧で理解しやすい」

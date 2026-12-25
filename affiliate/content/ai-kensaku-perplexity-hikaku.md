@@ -1,11 +1,12 @@
 ---
-title: AI検索は従来の検索と何が違う?
+title: AI検索とふつうの検索の違い｜どちらで調べるかの決め方
 description: AI検索エンジンと従来の検索エンジンの違いを解説。Perplexity、ChatGPT、Geminiなど、2026年最新のAI検索ツールを比較します。
 slug: ai-kensaku-perplexity-hikaku
 date: 2026-08-02
 updated: 2026-10-31
 category: ツール比較
 tags: [AI検索, 検索エンジン, Perplexity]
+point: ざっと知りたいときはAI検索、公式ページに行きたいときはふつうの検索|AI検索の答えも間違う。出典のリンクを開いて確かめる|買い物、体、お金のことは、最後に公式の情報を見る
 ---
 
 ## はじめに
