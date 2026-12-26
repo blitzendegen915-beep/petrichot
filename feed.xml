@@ -1,0 +1,1065 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>AIツールの透視図</title>
+  <link>https://petrichot.com/</link>
+  <description>ChatGPT、Claude、GeminiなどのAIを、どう使えばいいか、どれを選べばいいかが分かるサイトです。はじめての人は基本から、仕事で使う人は議事録、メール、資料作りのやり方を読めます。</description>
+  <language>ja</language>
+  <item>
+    <title>家族にAIを教えるときのコツ</title>
+    <link>https://petrichot.com/koreisha-ai-oshieru/</link>
+    <guid isPermaLink="true">https://petrichot.com/koreisha-ai-oshieru/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>祖父母や親にAIの使い方を教えるとき、つまずきやすい点、最初の一回の選び方、教え方の順序、安全面の約束ごとを、家族の立場で順にまとめます。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AI導入の効果を測る簡単な方法</title>
+    <link>https://petrichot.com/ai-koka-sokutei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-koka-sokutei/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AIを入れて、本当に楽になったのか。特別な仕組みがなくても、作業時間と手直しの手間を記録すれば確かめられます。続けるかやめるかの決め方も紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIで英文メールを作る・確認する手順</title>
+    <link>https://petrichot.com/ai-eibun-mail-check/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-eibun-mail-check/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <description>英文メールをAIで書いて、送る前に確かめる手順です。頼み方の例文、日本語に訳し直して見る方法、日付や数字のチェック表まで、そのまま使えます。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIの得意・不得意を自分で調べる小さな実験のやり方</title>
+    <link>https://petrichot.com/ai-jikken-sekkei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-jikken-sekkei/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AIの得意・不得意を人の評判ではなく自分の手で確かめたい人向けに、問いの立て方、条件をそろえる方法、記録のつけ方、結果の読み方を小さな実験として紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>画像生成のプロンプトを管理して再現する方法</title>
+    <link>https://petrichot.com/ai-prompt-kanri-memo/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-prompt-kanri-memo/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <description>気に入った画像ができたのに、同じ雰囲気でもう一度作れない。そうならないための、プロンプトの残し方と、ファイル名の付け方を紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIで問い合わせ返信のテンプレートを整える</title>
+    <link>https://petrichot.com/ai-toiawase-henshin-template/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-toiawase-henshin-template/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <description>問い合わせ返信のテンプレートをAIで整える手順を解説。過去の返信から型を取り出し、部品に分け、差し込み項目と点検表まで整えて、使い回しやすい形にします。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIと数学・理科の勉強｜答え合わせの使い方</title>
+    <link>https://petrichot.com/ai-sansuu-rika-benkyou/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-sansuu-rika-benkyou/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <description>数学や理科の問題をAIに解かせて写すのではなく、自分で解いたあとの答え合わせ役として使う手順を、頼み方の例文、AIの答えを疑う確認点とあわせて紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIで作ったイラストを手直しする3つの視点</title>
+    <link>https://petrichot.com/ai-illust-tenaoshi/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-illust-tenaoshi/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <description>AIのイラストは、手や文字、影に不自然なところが残りやすいです。使う前に見るところを3つに分けて、直し方と一緒に紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIでアンケートの自由記述を整理する</title>
+    <link>https://petrichot.com/ai-questionnaire-jiyuukijutsu/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-questionnaire-jiyuukijutsu/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <description>アンケートの自由記述を、1件ずつ読んで分けるのは大変です。AIに分類してもらう頼み方、結果の確かめ方、報告のまとめ方を順番に紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIの「学習データ」とは何か｜初心者向けの基礎</title>
+    <link>https://petrichot.com/ai-gakushu-data-toha/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gakushu-data-toha/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>ニュースでよく聞く「学習データ」とは何か。AIが何を読んで力をつけたのか、データが古かったり偏ったりすると答えがどうなるのかを、たとえ話で説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIでSNS運用の月間計画を立てる</title>
+    <link>https://petrichot.com/ai-sns-geppou-keikaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-sns-geppou-keikaku/</guid>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    <description>SNSに何を投稿するか、毎回悩んでいませんか。1か月分の予定をAIと一緒に立てる手順です。季節や行事をもとにした頼み方と、月末の見直し方も紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIで会議の事前アジェンダを作る</title>
+    <link>https://petrichot.com/ai-kaigi-agenda/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-kaigi-agenda/</guid>
+    <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    <description>会議が脱線しやすいなら、始まる前の準備で変えられます。目的と決めたいことを書き出し、AIでアジェンダと案内文を作る手順を、依頼文の例つきで紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIの答えを人に伝えるとき「AIが言った」で済ませないために</title>
+    <link>https://petrichot.com/ai-kaitou-hito-ni-tsutaeru/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-kaitou-hito-ni-tsutaeru/</guid>
+    <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+    <description>友だちや先生、同僚に、「AIが言ってた」だけで伝えていませんか。どこまで確かめたのかを一緒に伝える言い方を、例文つきで紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIで配色を決める手順</title>
+    <link>https://petrichot.com/ai-color-haishoku/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-color-haishoku/</guid>
+    <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+    <description>配色に自信がなくても、AIに相談しながら決められます。イメージを言葉にするところから、色の候補出し、読みやすさの確認まで、依頼文の例つきで紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AI文章校正ツールの選び方</title>
+    <link>https://petrichot.com/ai-bunsho-kousei-tool-erabi/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-bunsho-kousei-tool-erabi/</guid>
+    <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+    <description>誤字だけ直したいのか、読みやすくしたいのか。目的によって選ぶAI校正ツールは変わります。直し方の見え方、表記ルール、データの扱いなど、選ぶ前に見るところを紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIとの会話が長くなったときの整理のしかた</title>
+    <link>https://petrichot.com/ai-kaiwa-nagai-seiri/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-kaiwa-nagai-seiri/</guid>
+    <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+    <description>AIとの会話が長くなると、話がずれてきたり、前に頼んだことを忘れたりします。新しい会話に引き継ぐ文章の作り方と、区切るタイミングを紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>複数のAIを併用するときの運用のしかた</title>
+    <link>https://petrichot.com/ai-heiyou-unyou/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-heiyou-unyou/</guid>
+    <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTもClaudeもGeminiも使っていると、どれに何を頼んだか分からなくなりがちです。役割の決め方と、答えを次のAIに引き継ぐ方法を紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AI画像編集ツールの選び方</title>
+    <link>https://petrichot.com/ai-gazou-henshuu-erabi/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gazou-henshuu-erabi/</guid>
+    <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+    <description>背景を消したい、不要なものを消したい、画像を大きくしたい。やりたい編集によって、選ぶAIツールは変わります。使う前に確かめたい利用条件と、試し方も紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIでチラシ・名刺の下書きを作る</title>
+    <link>https://petrichot.com/ai-chirashi-meishi-shitagaki/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-chirashi-meishi-shitagaki/</guid>
+    <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+    <description>チラシや名刺の下書きをAIで作る手順です。載せる内容の決め方、文章の頼み方、レイアウト、印刷前のチェックまで、依頼文の例つきで紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIに「分からない」と言わせる使い方</title>
+    <link>https://petrichot.com/ai-wakaranai-to-iwaseru/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-wakaranai-to-iwaseru/</guid>
+    <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
+    <description>AIは、分からないことにも答えてしまいます。「分からないときは、そう言って」と頼む指示文の例と、言われたあとにどうするかを紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIで議事録からやることを抜き出す手順</title>
+    <link>https://petrichot.com/ai-gijiroku-action-item/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gijiroku-action-item/</guid>
+    <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
+    <description>会議の文字起こしから、誰が・何を・いつまでにやるかをAIに抜き出してもらう手順を、依頼文の例、抜けや誤りの確認方法、共有の流れとあわせて解説します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIメモ・ノートツールの選び方</title>
+    <link>https://petrichot.com/ai-memo-note-erabi/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-memo-note-erabi/</guid>
+    <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+    <description>メモがたまるばかりで見つからない。そんな人のための、AIつきメモアプリの選び方です。検索、共有、書き出し、AIがどこまで読むかを、選ぶ前に確かめましょう。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>ChatGPT・Claude・Gemini、どれを使う？自分の仕事で決める採点表</title>
+    <link>https://petrichot.com/ai-chat-erabikata-kanten/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-chat-erabikata-kanten/</guid>
+    <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
+    <description>機能の一覧を見比べても、どのAIがよいかは決まりません。同じ仕事を同じ文で頼み、直した時間で比べる方法を、そのまま使える指示文と採点表つきで紹介します。30分で終わります。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>サイバー攻撃のニュースを見たら｜自分のアカウントを守る確認手順</title>
+    <link>https://petrichot.com/cyber-kougeki-news-kakunin-tejun/</link>
+    <guid isPermaLink="true">https://petrichot.com/cyber-kougeki-news-kakunin-tejun/</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+    <description>サイバー攻撃のニュースを見て、自分のアカウントは大丈夫かと不安な人へ。公式のお知らせの見方、パスワードと二段階認証、偽メールへの注意を、順番に紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AI検索の出典を確かめる手順｜Perplexityなど引用つき回答の読み方</title>
+    <link>https://petrichot.com/ai-kensaku-shutten-kakunin-tejun/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-kensaku-shutten-kakunin-tejun/</guid>
+    <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+    <description>出典リンクが付くAI検索の回答を、そのまま信じてよいとは限りません。出典を開く・照らす・裏を取る五つの手順と、出典の種類別の見方、依頼文例をまとめました。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIが苦手なこともある｜数え間違い・計算・長い手順での確かめ方</title>
+    <link>https://petrichot.com/ai-nigate-kazoeru-keisan/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-nigate-kazoeru-keisan/</guid>
+    <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+    <description>文章がなめらかなAIでも、文字数や項目数を数える、桁の多い計算、長い手順の実行では間違えることがあります。理由と、自分でできる確かめ方、任せ方の線引きを解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>取材・インタビューの記録をAIで残す手順｜録音の同意から原稿づくりまで</title>
+    <link>https://petrichot.com/shuzai-interview-ai-kiroku/</link>
+    <guid isPermaLink="true">https://petrichot.com/shuzai-interview-ai-kiroku/</guid>
+    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+    <description>取材の録音から記事の下書きまでを、AIで進める手順です。録音のお願いのしかた、文字起こしの確かめ方、要約の依頼文、本人確認までを紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIの性能比較はどう読む？ランキングと点数の見方の基本</title>
+    <link>https://petrichot.com/ai-seinou-hikaku-yomikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-seinou-hikaku-yomikata/</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>AIの強さを比べるランキングやベンチマークの点数は、何が分かり何が分からないのか。人の投票と試験の違い、順位が動く理由、自分の作業で比べる方法まで初心者向けに解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIの強さランキング【2026年12月暫定】｜トップ集団の顔ぶれと見方</title>
+    <link>https://petrichot.com/ai-tsuyosa-ranking-2026-10/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-tsuyosa-ranking-2026-10/</guid>
+    <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
+    <description>2026年12月下旬時点で「強い」とされる生成AIを、公開の比較ランキングと各社の発表をもとに暫定でまとめました。順位の読み方と、自分の用途で選ぶ手順も解説します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>文書ツール内蔵AIと対話型AIの使い分け方</title>
+    <link>https://petrichot.com/kumikomi-ai-tantai-ai-tsukaiwake/</link>
+    <guid isPermaLink="true">https://petrichot.com/kumikomi-ai-tantai-ai-tsukaiwake/</guid>
+    <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+    <description>WordやNotionの中のAIと、ChatGPTのようなAI。どちらに頼めばいいか迷ったら、元の文章がどこにあるかで決めます。依頼文の例つきで紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIのコーディング支援の選び方｜使い方のタイプで決める</title>
+    <link>https://petrichot.com/ai-coding-shien-erabikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-coding-shien-erabikata/</guid>
+    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+    <description>AIのコーディング支援は、ツール名や評判より先に「どこで、どう手伝ってほしいか」で選ぶと迷いません。三つの使い方のタイプを表で比べ、状況別の選び方と取り込む前の確認点をまとめました。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIは最新のことを知っている？「いつ時点か」の確かめ方</title>
+    <link>https://petrichot.com/ai-saishin-joho-shiranai/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-saishin-joho-shiranai/</guid>
+    <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
+    <description>対話型AIの知識には「ここまで」という区切りがあります。新しいことを聞くときの落とし穴と、日付の確かめ方、使う前のチェック項目をやさしく解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIでロゴを作る現実的な進め方｜方向性出しに使う</title>
+    <link>https://petrichot.com/ai-logo-tsukurikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-logo-tsukurikata/</guid>
+    <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
+    <description>画像生成AIでロゴを完成させようとすると行き詰まりがちです。方向性を広く出す段階に使い、文字はフォントで組む進め方と、そのまま使える指示文を紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>会議をAIで録音する前に確認しておきたいこと</title>
+    <link>https://petrichot.com/kaigi-rokuon-mae-kakunin/</link>
+    <guid isPermaLink="true">https://petrichot.com/kaigi-rokuon-mae-kakunin/</guid>
+    <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
+    <description>会議を録音する前に、相手にどう伝えるか。断られたらどうするか。録った音声をいつ消すか。そのまま使える言い方の例つきで紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIの利用規約はどこを読めばいい?</title>
+    <link>https://petrichot.com/ai-riyoukiyaku-yomikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-riyoukiyaku-yomikata/</guid>
+    <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
+    <description>AIの利用規約は長くて、全部は読めません。年齢の条件、入力した内容の扱い、作ったものの権利。使う前に見ておきたいところだけを紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>学生・教育現場のAI活用ガイド｜学年・場面別の入口</title>
+    <link>https://petrichot.com/gakusei-ai-riyou-matome-guide/</link>
+    <guid isPermaLink="true">https://petrichot.com/gakusei-ai-riyou-matome-guide/</guid>
+    <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+    <description>小学生から大学生、保護者まで。学年や場面ごとに、AIを使うときに知っておきたいことをまとめました。今の状況に合う記事がすぐ見つかります。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AI資料作成ツールの選び方｜イルシル・MiriCanvas・ChatGPTの使い分け</title>
+    <link>https://petrichot.com/shiryou-sakusei-tool-erabikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/shiryou-sakusei-tool-erabikata/</guid>
+    <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+    <description>資料づくりで困っているのが内容か見た目かで、選ぶAIツールは変わります。イルシル、MiriCanvas、ChatGPTを無料の範囲と向く場面で比べ、骨組みを作る指示文も載せました。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIで文字入りバナーを作る方法｜文字は後から載せる</title>
+    <link>https://petrichot.com/ai-gazou-moji-ireru/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gazou-moji-ireru/</guid>
+    <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+    <description>バナーやサムネイルをAIに文字入りで作らせると崩れがちです。背景だけを作らせて文字は後から載せる分担と、コピペできる指示文、読みやすくする実務を紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>作文をAIに見てもらうとき「自分の文章」でいる方法</title>
+    <link>https://petrichot.com/sakubun-ai-tensaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/sakubun-ai-tensaku/</guid>
+    <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
+    <description>作文や読書感想文をAIに見てもらうとき、どこまでなら自分の文章と言えるのか。直してもらうのではなく、伝わりにくい所を教えてもらう頼み方を、そのまま使える指示文つきで解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>Googleとはどんな会社？Geminiの提供元を解説</title>
+    <link>https://petrichot.com/google-toha-donna-kaisha/</link>
+    <guid isPermaLink="true">https://petrichot.com/google-toha-donna-kaisha/</guid>
+    <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
+    <description>検索やGmailのGoogleは、AIでは何をしている会社なのか。GeminiとGoogle DeepMindのこと、AI専門の会社との違いを紹介します。</description>
+    <category>AI企業を知る</category>
+  </item>
+  <item>
+    <title>AIエージェントはどこで動かす？手元かクラウドかの選び方</title>
+    <link>https://petrichot.com/ai-agent-doko-de-ugokasu/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-doko-de-ugokasu/</guid>
+    <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
+    <description>手元のパソコンか、クラウドか。AIエージェントを動かす場所は、「止まったら困るか」で決めると選びやすくなります。比較表と、止まったときに気づく方法も紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>調べ学習・自由研究でのAIの使い方</title>
+    <link>https://petrichot.com/shirabe-gakushuu-ai/</link>
+    <guid isPermaLink="true">https://petrichot.com/shirabe-gakushuu-ai/</guid>
+    <pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
+    <description>調べ学習や自由研究で、AIをどう使えばいいか。テーマ決め、調べもの、まとめの順に、AIに頼んでいいところと、自分でやるところを紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIの回答をいつも同じ形にする書き方｜そのまま使える指示文3つ</title>
+    <link>https://petrichot.com/ai-shutsuryoku-format-kotei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-shutsuryoku-format-kotei/</guid>
+    <pubDate>Wed, 23 Sep 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTやClaudeの答えが、表だったり長い文だったりと毎回変わって困る人へ。表、見出し、1行ずつの3つの形で返してもらう指示文と、前置きを消す一文、形がくずれたときの直し方を紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AI画像のテイストをそろえる方法｜複数枚で統一感を出す</title>
+    <link>https://petrichot.com/ai-gazou-tone-soroeru/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gazou-tone-soroeru/</guid>
+    <pubDate>Mon, 21 Sep 2026 00:00:00 GMT</pubDate>
+    <description>AIで作る画像が枚数を重ねるとバラバラになる悩みを、見た目の要素を言葉の型に固定するやり方で解決する方法を、コピペできるプロンプト例と表つきで解説します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIで図解を作る方法｜文章を図に変える指示文と、図の選び方</title>
+    <link>https://petrichot.com/ai-zukai-sakusei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-zukai-sakusei/</guid>
+    <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
+    <description>画像を作るAIに図解を頼むと、文字が読めなかったり、矢印が逆になったりします。AIには図の中身を整理させ、形は見本を使って作る方法を、指示文と作る前後の例つきで紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>面接練習の相手をAIにしてもらう方法</title>
+    <link>https://petrichot.com/mensetsu-renshuu-ai/</link>
+    <guid isPermaLink="true">https://petrichot.com/mensetsu-renshuu-ai/</guid>
+    <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
+    <description>高校・大学入試や就職活動の面接練習で、AIを何度でも付き合ってくれる相手として使う方法を、そのまま使える指示文と表で紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>議事録以外に効く音声メモの使い道</title>
+    <link>https://petrichot.com/onsei-memo-kaigi-igai/</link>
+    <guid isPermaLink="true">https://petrichot.com/onsei-memo-kaigi-igai/</guid>
+    <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
+    <description>音声の文字起こしは、会議だけのものではありません。手がふさがっているとき、考えがまとまらないとき。声のメモが役立つ場面と使い方を紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIの回答は出典にできるのか</title>
+    <link>https://petrichot.com/ai-no-kaitou-shutten/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-no-kaitou-shutten/</guid>
+    <pubDate>Sat, 12 Sep 2026 00:00:00 GMT</pubDate>
+    <description>レポートの参考文献に「ChatGPT」と書いていいのか。迷っている人へ、出典に何が必要なのかと、AIの答えから元の資料を探す方法を紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>グループ学習でAIを使うときの決めごと</title>
+    <link>https://petrichot.com/group-work-ai-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/group-work-ai-tsukaikata/</guid>
+    <pubDate>Thu, 10 Sep 2026 00:00:00 GMT</pubDate>
+    <description>班活動や探究学習でAIを使うと、「だれがどこまで使ったの？」でもめることがあります。始める前に、みんなで決めておきたいことを紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIが書いた文章の直し方</title>
+    <link>https://petrichot.com/ai-bunshou-teisei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-bunshou-teisei/</guid>
+    <pubDate>Tue, 08 Sep 2026 00:00:00 GMT</pubDate>
+    <description>AIに書かせた文章を「なんか違う」と感じたとき、どこをどう直せばいいのか。削る・具体を足す・整えるという順番と、症状別の直し方をまとめました。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>Claude Fable 5.2とGPT-6.3 Astraの違い｜月20ドルで使えるのはどちらか</title>
+    <link>https://petrichot.com/fable-5-1-vs-gpt-6/</link>
+    <guid isPermaLink="true">https://petrichot.com/fable-5-1-vs-gpt-6/</guid>
+    <pubDate>Tue, 08 Sep 2026 00:00:00 GMT</pubDate>
+    <description>ClaudeとChatGPTの、いちばん重い仕事向けのAIを比べました。月20ドルのプランで使えるか、追加のお金がいるか、開発者向けの料金、向く仕事を、公式ページで確かめた内容だけで説明します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>GPT-6 Astraとは？使えるプラン・GPT-6.3との違い・頼み方の例</title>
+    <link>https://petrichot.com/gpt-6-astra-guide/</link>
+    <guid isPermaLink="true">https://petrichot.com/gpt-6-astra-guide/</guid>
+    <pubDate>Tue, 08 Sep 2026 00:00:00 GMT</pubDate>
+    <description>GPT-6 Astraは、長い仕事をまとめて任せるためのOpenAIの上位モデルです。12月に出たGPT-6.3 Astraとの関係、どのプランで使えるか、向く仕事と頼み方の例を公式情報で説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIによって答えが違うときの確かめ方｜多数決で決めない3つの手順</title>
+    <link>https://petrichot.com/ai-kaitou-kuichigai/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-kaitou-kuichigai/</guid>
+    <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTとGeminiで答えが違ったとき、どちらを信じればよいのか。事実、意見、聞き方の3つに分けて調べる手順と、出典のたどり方、分からないまま使わない書き方を例つきで紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>教科別に見るAIの使いどころ</title>
+    <link>https://petrichot.com/kyouka-betsu-ai-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/kyouka-betsu-ai-tsukaikata/</guid>
+    <pubDate>Thu, 03 Sep 2026 00:00:00 GMT</pubDate>
+    <description>数学、英語、国語、理科、社会。教科によって、AIに聞いていいことと、自分でやったほうがいいことは違います。教科別の使い方を表で紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIの画像が思ったのと違うときの直し方｜症状別の書きかえ例</title>
+    <link>https://petrichot.com/ai-gazou-omotta-to-chigau/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gazou-omotta-to-chigau/</guid>
+    <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+    <description>何度作り直しても、思った絵にならない。よくある6つの症状ごとに、指示文の書きかえ例を紹介します。「入れないで」が効かない理由と、作り直しをやめて手で直す目安も説明します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIが書いたコードを取り込む前に確かめること</title>
+    <link>https://petrichot.com/ai-code-kakunin/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-code-kakunin/</guid>
+    <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIが書いたコードは、動いただけでは安心できません。取り込む前にどこを、どんな順番で確かめるか。レビューを頼む相手に伝えることもまとめました。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIに悩みを相談してもいいのか</title>
+    <link>https://petrichot.com/ai-ni-nayami-soudan/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-ni-nayami-soudan/</guid>
+    <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
+    <description>悩みをAIに話すのは、変なことではありません。AIに話して楽になること、AIでは足りないこと、人に相談したほうがいいときの見分け方を紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIに社内の質問を答えさせる前にやること</title>
+    <link>https://petrichot.com/ai-faq-moto-shiryou-seibi/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-faq-moto-shiryou-seibi/</guid>
+    <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
+    <description>社内の質問にAIで答えさせたいなら、先に資料を直しておく必要があります。食い違った情報のそろえ方と、AIに任せる質問、人が答える質問の分け方を紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>うまくいったAIの指示文を、チームで使い回す方法｜そのまま使えるひな形つき</title>
+    <link>https://petrichot.com/prompt-team-kyouyuu/</link>
+    <guid isPermaLink="true">https://petrichot.com/prompt-team-kyouyuu/</guid>
+    <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
+    <description>自分はうまくいくのに、同僚が使うと変な答えになる。指示文だけを渡しても足りないからです。一緒に渡す5つのこと、置き場所の決め方、古くなったときの直し方を、記入例つきで紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>自分の写真や声がAIに使われないために</title>
+    <link>https://petrichot.com/ai-narisumashi-mamorikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-narisumashi-mamorikata/</guid>
+    <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
+    <description>SNSに写真や動画を投稿するのが当たり前の世代へ。AIが人の顔や声を素材にできる仕組みと、投稿前に見直したい公開範囲、友達を巻き込まない工夫、何かあったときの相談の仕方を解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIツールの無料お試しで確かめること｜契約前の採点表つき</title>
+    <link>https://petrichot.com/ai-tool-muryou-trial-kakunin/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-tool-muryou-trial-kakunin/</guid>
+    <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
+    <description>無料で触って「便利そう」と契約し、2か月後には使っていない。そうならないために、試す前に決める2つのこと、7日間の試し方、採点表、自動で有料になるのを防ぐ手順を紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>文字起こしの間違いを減らす方法｜置き場所・話し方・直し方</title>
+    <link>https://petrichot.com/ai-mojiokoshi-seido-kaizen/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-mojiokoshi-seido-kaizen/</guid>
+    <pubDate>Mon, 17 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIの文字起こしが間違いだらけになる原因の多くは、アプリではなく録音です。症状から原因を探す表、会議の前の2分でできる準備、名前や専門用語の直し方、短く直す手順を紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIエージェントの記事まとめ｜目的別に読む順番</title>
+    <link>https://petrichot.com/ai-agent-matome-guide/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-matome-guide/</guid>
+    <pubDate>Sun, 09 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIエージェントの記事を、読む順番つきでまとめました。まだ触ったことがない人、会社で使いたい人、どこまで任せるか迷っている人が、それぞれ何から読めばいいか分かります。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AI画像生成ガイド｜ツール選びから始め方まで全体像を整理</title>
+    <link>https://petrichot.com/ai-gazou-seisei-matome-guide/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gazou-seisei-matome-guide/</guid>
+    <pubDate>Sun, 09 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AI画像生成の記事を、読む順番つきでまとめました。はじめて試す人、うまく作れるようになりたい人、資料に使いたい人が、それぞれ何から読めばいいか分かります。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIを使うと考える力は落ちる？｜宿題で差がつく順番の話</title>
+    <link>https://petrichot.com/ai-to-kangaeru-chikara/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-to-kangaeru-chikara/</guid>
+    <pubDate>Sat, 08 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIに頼ると頭を使わなくなるのでは、と心配な人へ。同じAIでも、使う順番で身につくものは変わります。先に自分で5分考えるやり方と、頼んでよいこと、使ったあとの確かめ方を紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIで作った画像を仕事で使ってよいか｜使う前の5分チェック</title>
+    <link>https://petrichot.com/ai-gazou-shigoto-riyou-kakunin/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gazou-shigoto-riyou-kakunin/</guid>
+    <pubDate>Fri, 07 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIで作った画像を、社内資料、お客さんへの提案書、商品に使ってもよいのか。使う場所ごとに確かめること、似た作品の調べ方、取引先への聞き方、残しておく記録を例つきで紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AIツールの契約が増えすぎたときの整理のしかた</title>
+    <link>https://petrichot.com/ai-tool-keiyaku-seiri/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-tool-keiyaku-seiri/</guid>
+    <pubDate>Thu, 06 Aug 2026 00:00:00 GMT</pubDate>
+    <description>気づいたらAIの月額サービスが何本も。同じことができるものに二重で払っていないか、どれを残してどれをやめるかを、順番に決めていきます。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIで書いたと疑われたら｜検出ツールの限界と、見せられる証拠</title>
+    <link>https://petrichot.com/ai-de-kaitaka-mikiwame/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-de-kaitaka-mikiwame/</guid>
+    <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+    <description>自分で書いたレポートなのに「AIでは？」と言われた。検出ツールの結果が証拠にならない理由と、そのとき見せるもの、先生への話し方、疑われにくい書き方の習慣を説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIの答えはなぜ偏るのか｜気づくための見方</title>
+    <link>https://petrichot.com/ai-no-katayori-bias/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-no-katayori-bias/</guid>
+    <pubDate>Tue, 04 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIの答えは中立に見えて、実は世の中に多い意見をそのまま映していることがあります。どうして偏るのか、自分でどう確かめるのかを紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIエージェントとチャットAI・自動化ツールの違い</title>
+    <link>https://petrichot.com/ai-agent-chatai-jidoka-chigai/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-chatai-jidoka-chigai/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIエージェント、チャットAI、RPAやマクロは何が違うのか。得意なことと苦手なことを比べて、自分の仕事にはどれが合うかを決められるようにします。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIエージェントに今できること・できないこと</title>
+    <link>https://petrichot.com/ai-agent-dekiru-koto-dekinai-koto/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-dekiru-koto-dekinai-koto/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIエージェントに任せられる仕事と、まだ難しい仕事を、2026年時点の具体例で紹介します。期待しすぎてがっかりする前に読んでおきたい記事です。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIエージェントを仕事に入れる順番｜見るだけ、確認つき、自動の3段階</title>
+    <link>https://petrichot.com/ai-agent-gyomu-donyu-tejun/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-gyomu-donyu-tejun/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIエージェントにいきなり任せると、間違ったメールが送られてから気づくことになります。見るだけ、人が確認、自動の3段階で進める方法を、月次の売上報告を例に、指示文つきで説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIエージェントに任せてはいけない仕事とは</title>
+    <link>https://petrichot.com/ai-agent-makasete-ikenai-shigoto/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-makasete-ikenai-shigoto/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>お金、契約、個人情報、人の評価。AIエージェントが自動で動くからこそ、人が確かめないと危ない仕事があります。具体例で紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIエージェントとは？チャットAIとの違いと始め方を図で解説</title>
+    <link>https://petrichot.com/ai-agent-toha-hajimekata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-agent-toha-hajimekata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>最近よく聞く「AIエージェント」とは何なのかを図で解説します。ChatGPTのようなチャットAIとの違い、任せられる仕事の範囲、始めるときにつまずきやすい環境の準備、そして任せる前に決めておくことをまとめました。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIで業務効率化を始める手順｜最初に任せる仕事の選び方と1か月の進め方</title>
+    <link>https://petrichot.com/ai-gyomu-kouritsuka/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gyomu-kouritsuka/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIで仕事を楽にしたいけれど、何から始めればいいか分からない人へ。最初の1つを選ぶ3つの条件、困りごと別の道具、1か月の進め方、続けるかどうかの決め方を例つきで説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AI文字起こしツール比較｜Notta Memo・Brain・Plaud</title>
+    <link>https://petrichot.com/ai-mojiokoshi-tool-hikaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-mojiokoshi-tool-hikaku/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>月に何分録るか、電話も録るか、録音を学習に使われてもいいか。この3つでNotta Memo、Plaud、スマホ録音のどれが合うかが決まります。料金と無料の分数も表にしました。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIと著作権の基本｜AIで作った絵や文章はだれのもの？</title>
+    <link>https://petrichot.com/ai-to-chosakuken-kihon/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-to-chosakuken-kihon/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIで作った絵は自分のものになる？ 好きなキャラクターに似た絵は投稿していい？ 文化庁が公開している考え方をもとに、学校、SNS、販売の場面ごとに、確かめることを説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIってなに？小学生にもわかる図で説明します</title>
+    <link>https://petrichot.com/ai-toha-nani-shougakusei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-toha-nani-shougakusei/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIとはどんなものなのか、小学生にもわかるように図を使って説明します。AIがどうやっておぼえるのか、なぜまちがえることがあるのか、使うときに気をつけることまで、やさしい言葉でまとめました。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>勉強にAIをどう使う？答えを写さずに、分かるようになる頼み方</title>
+    <link>https://petrichot.com/benkyou-ni-ai-wo-tsukau-houhou/</link>
+    <guid isPermaLink="true">https://petrichot.com/benkyou-ni-ai-wo-tsukau-houhou/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>宿題の答えを写すと、テストで困ります。分からないところを見つける、説明してもらう、問題を作ってもらう。中高生が無料のAIで勉強するときの頼み方を、数学の例で紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>文化祭のポスターをAIで作る手順｜2時間で仕上げる分担つき</title>
+    <link>https://petrichot.com/bunkasai-ai-poster-tsukurikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/bunkasai-ai-poster-tsukurikata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>絵が得意な人がいなくても、文化祭や部活のポスターは作れます。先生に聞くこと、背景をAIで作る指示文、文字ののせ方、印刷前の確かめ方を、4人で2時間の分担つきで紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>Canva AI（Magic Studio）の使い方｜初心者が失敗しにくい指示文と手順</title>
+    <link>https://petrichot.com/canva-ai-design-nyumon/</link>
+    <guid isPermaLink="true">https://petrichot.com/canva-ai-design-nyumon/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Canva AIの「Magic Studio」機能の使い方を、実際の指示文の書き方や向き不向きまで踏み込んで解説。テンプレート任せで終わらせないための判断基準も紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>ChatGPTの無料版と有料版の違い｜無料で足りる人、Plusにする人</title>
+    <link>https://petrichot.com/chatgpt-muryou-yuuryou-chigai/</link>
+    <guid isPermaLink="true">https://petrichot.com/chatgpt-muryou-yuuryou-chigai/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTは無料でも、文章のやりとりに回数の上限がありません。Go（月8ドル）、Plus（月20ドル）で何が増えるか、払う前に1週間でできる確かめ方を、公式の料金ページをもとに説明します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>Claude Opus 5とは？特徴と使いどころを解説</title>
+    <link>https://petrichot.com/claude-opus-5-toha/</link>
+    <guid isPermaLink="true">https://petrichot.com/claude-opus-5-toha/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AnthropicのAI「Claude Opus 5」は何が得意なのか。2026年12月時点でOpus 5.6が出たあとの立ち位置と、長い資料の読み込みなど向いている仕事を紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>Claudeの使い方入門｜無料でできることと、得意な頼み方5つ</title>
+    <link>https://petrichot.com/claude-tsukaikata-nyumon/</link>
+    <guid isPermaLink="true">https://petrichot.com/claude-tsukaikata-nyumon/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Claudeは長い文章を読んで整理するのが得意な対話型AIです。無料でできることと上限、始め方、そのまま使える例文5つ、ChatGPTと使い分ける目安を、公式の料金ページをもとに紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>ConoHa AI Canvasでブラウザから画像生成</title>
+    <link>https://petrichot.com/conoha-ai-canvas-gazou-seisei/</link>
+    <guid isPermaLink="true">https://petrichot.com/conoha-ai-canvas-gazou-seisei/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ConoHa AI Canvasは、GMOインターネットグループの画像生成サービスです。ブラウザで何ができるのか、申し込む前に見ておくこと、指示の書き方を紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>大学生が知っておくべき生成AIの使い方</title>
+    <link>https://petrichot.com/daigakusei-seiseiai-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/daigakusei-seiseiai-tsukaikata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>講義ノート、ゼミの発表、ES、レポートの下調べ。大学生活で生成AIが役立つ場面と、使い方の例を紹介します。先に確かめたい大学のルールも。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>英語の勉強にAIを使う方法｜英作文・発音・会話の頼み方</title>
+    <link>https://petrichot.com/eigo-gakushuu-ai-katsuyou/</link>
+    <guid isPermaLink="true">https://petrichot.com/eigo-gakushuu-ai-katsuyou/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>英作文を直してもらう、発音が伝わるか試す、店員役と会話する。英語の勉強で無料のAIを使う方法を、中高生向けに、そのまま送れる文つきで紹介します。1日15分の進め方も載せました。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>レポート・課題でAIを使うときのルールとマナー</title>
+    <link>https://petrichot.com/gakushuu-report-to-ai-no-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/gakushuu-report-to-ai-no-tsukaikata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>学校によってAIのルールは違います。先生への確認の仕方から、下書きの相談相手としての使い方、AIを使ったことの報告例まで、中高生向けにレポート・課題での健全なAI活用マナーを解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>GitHub Copilotの始め方｜導入から使いこなしまで</title>
+    <link>https://petrichot.com/github-copilot-hajimekata/</link>
+    <guid isPermaLink="true">https://petrichot.com/github-copilot-hajimekata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>GitHub Copilotの基本的な使い方から設定・実際の活用シーン・学習効果まで、プログラミング初心者向けに丁寧に解説します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>GitHub Copilotは買うべきか｜導入前に確かめる判断基準</title>
+    <link>https://petrichot.com/github-copilot-review/</link>
+    <guid isPermaLink="true">https://petrichot.com/github-copilot-review/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>GitHub Copilotにお金を払う価値はあるのか。他人の感想ではなく、自分の作業で試して決める方法です。試用中に見ておくこと、やめどきの決め方も紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>子どもがAIを使い始めたら｜家で決める5つの約束と、話しかけ方</title>
+    <link>https://petrichot.com/kodomo-ai-riyou-hogosha/</link>
+    <guid isPermaLink="true">https://petrichot.com/kodomo-ai-riyou-hogosha/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>子どもがChatGPTで宿題をしていた。禁止する前に確かめたい年齢の決まり、家で決める5つの約束、「使ったの？」より答えやすい聞き方を、そのまま貼れる約束の紙つきで紹介します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>Midjourneyの始め方｜登録前に見ることと最初の指示文</title>
+    <link>https://petrichot.com/midjourney-hajimekata/</link>
+    <guid isPermaLink="true">https://petrichot.com/midjourney-hajimekata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AI画像生成Midjourneyの始め方と基本的な使い方、料金プランの確認の仕方を初心者向けに解説。プロンプト例に加え、思った画像にならないときの直し方や注意しておきたい点もまとめました。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>Midjourneyプロンプトのコツ10選</title>
+    <link>https://petrichot.com/midjourney-prompt-no-kotsu/</link>
+    <guid isPermaLink="true">https://petrichot.com/midjourney-prompt-no-kotsu/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Midjourneyで思いどおりの絵に近づける、プロンプトのコツを10個紹介します。はじめての人にも分かるように、書く順番とパラメータの調べ方から説明します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>MiriCanvasの使い方｜無料でできることと、資料が早く仕上がる手順</title>
+    <link>https://petrichot.com/miricanvas-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/miricanvas-tsukaikata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>MiriCanvasは無料でも5万点以上のテンプレートを使えます。無料とProの違い、テンプレートの探し方、文字を入れる順番、崩れたときの直し方を、報告資料の例で説明します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>AI画像生成ツールの始め方｜無料の範囲と月額の違い</title>
+    <link>https://petrichot.com/muryou-ai-gazou-seisei/</link>
+    <guid isPermaLink="true">https://petrichot.com/muryou-ai-gazou-seisei/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIで画像を作ってみたいけれど、まずはお金をかけたくない。無料で使える範囲の確かめ方と、月額サービスとの違い、最初の指示の書き方を紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>OpenAIとはどんな会社？ChatGPTの開発元を解説</title>
+    <link>https://petrichot.com/openai-toha-donna-kaisha/</link>
+    <guid isPermaLink="true">https://petrichot.com/openai-toha-donna-kaisha/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTを作っているOpenAIは、どんな会社なのか。非営利団体として始まってから、2025年に組織を変えるまでの流れと、主な製品を紹介します。</description>
+    <category>AI企業を知る</category>
+  </item>
+  <item>
+    <title>プログラミング学習にAIを活用しよう</title>
+    <link>https://petrichot.com/programming-gakushuu-to-ai/</link>
+    <guid isPermaLink="true">https://petrichot.com/programming-gakushuu-to-ai/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>エラー解説やコードレビューなど、プログラミング学習でAIに「説明」を頼む方法を、そのまま使える依頼文と確かめ方つきで中高生〜大人向けに解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>生成AIにはどんな種類がある？文章・画像・音声で見る違い</title>
+    <link>https://petrichot.com/seiseiai-no-shurui/</link>
+    <guid isPermaLink="true">https://petrichot.com/seiseiai-no-shurui/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>文章を書くAI、絵を作るAI、声を文字にするAI。「生成AI」にはいくつか種類があります。何が違うのかを、身近な例で説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>志望理由書・自己PRでAIをどこまで使っていいかの線引き</title>
+    <link>https://petrichot.com/shibou-riyuusho-ai-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/shibou-riyuusho-ai-tsukaikata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>志望理由書や自己PRに、AIをどこまで使っていいのか。使ってよい場面と、自分で書くべき場面を表で紹介します。面接で困らないための使い方も。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AI議事録の作り方｜録音から共有まで、そのまま使える指示文つき</title>
+    <link>https://petrichot.com/ai-gijiroku-memo-jutsu/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-gijiroku-memo-jutsu/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>会議の文字起こしを貼るだけで議事録の下書きができる指示文と、その答えの例です。決まったことと話に出ただけのことを分けさせ、人は名前・数字・期限・決定の4つを見直します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AI検索とふつうの検索の違い｜どちらで調べるかの決め方</title>
+    <link>https://petrichot.com/ai-kensaku-perplexity-hikaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-kensaku-perplexity-hikaku/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AI検索は、いくつかのページを読んで答えをまとめてくれます。ふつうの検索は、ページを探す道具です。同じ調べものを両方で試した例と、どちらを使うかの表、だまされない確かめ方を紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIボイスレコーダー比較｜Notta MemoとPlaud、どちらを買う？</title>
+    <link>https://petrichot.com/ai-voice-recorder-hikaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-voice-recorder-hikaku/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Notta Memoは23,500円で月600分まで、Plaud Noteは22,000円で月300分まで追加料金なし。重さ、録音時間、電話の録音、3年間の合計、録音データの扱いを表で比べました。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIライティングツール7つを比較｜書きたいもの別の選び方と料金</title>
+    <link>https://petrichot.com/ai-writing-tools-osusume/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-writing-tools-osusume/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ブログ、メール、英文、広告、小説。書きたいものが決まれば、使う道具はほぼ1つに絞れます。ChatGPTやValue AI Writerなど7つの料金と、合う人・合わない人を2026年12月時点の公式情報で比べました。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>Anthropicとはどんな会社？Claudeの開発元を解説</title>
+    <link>https://petrichot.com/anthropic-toha-donna-kaisha/</link>
+    <guid isPermaLink="true">https://petrichot.com/anthropic-toha-donna-kaisha/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Claudeを作っているAnthropicは、どんな会社なのか。OpenAI出身の人たちが作った経緯、会社の形、安全性への取り組みを、2026年時点の情報で紹介します。</description>
+    <category>AI企業を知る</category>
+  </item>
+  <item>
+    <title>ChatGPTとClaudeの選び方｜同じ仕事を頼んで決める</title>
+    <link>https://petrichot.com/chatgpt-vs-claude-hikaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/chatgpt-vs-claude-hikaku/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTは無料で文章のやりとりが無制限、画像も作れます。Claudeは長い文章を読んで直すのが得意です。料金と無料の範囲の比較表、30分でできる比べ方、両方を無料で使い分ける方法を紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>長文やPDFをAIで要約させるコツ｜頼み方と確かめ方</title>
+    <link>https://petrichot.com/chobun-pdf-youyaku-ai/</link>
+    <guid isPermaLink="true">https://petrichot.com/chobun-pdf-youyaku-ai/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>報告書、契約書、議事録など長い資料をAIに効率よく要約させる方法を紹介。目的の伝え方から出力形式の指定まで、要約の質を高めるコツを解説します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>Claudeとは？開発元・モデルの種類・得意分野を解説</title>
+    <link>https://petrichot.com/claude-toha-nani/</link>
+    <guid isPermaLink="true">https://petrichot.com/claude-toha-nani/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Anthropicが開発する対話型AI「Claude」の正体を解説。開発元はどんな会社か、Opus・Sonnet・Haikuの違い、長文に強い理由、Constitutional AIという仕組みまで、2026年時点の情報でまとめます。</description>
+    <category>AI企業を知る</category>
+  </item>
+  <item>
+    <title>Notion AIの使い方入門｜メモ・議事録・タスク整理を効率化</title>
+    <link>https://petrichot.com/notion-ai-tsukaikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/notion-ai-tsukaikata/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>会議のメモを議事録に、箇条書きをタスク一覧に。Notion AIでできることを、そのまま使える指示文の例で紹介します。苦手なことも分かります。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>Notta Brainとは？できること・料金・いま使えない機能</title>
+    <link>https://petrichot.com/notta-brain-shoukai/</link>
+    <guid isPermaLink="true">https://petrichot.com/notta-brain-shoukai/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Notta Brainは、会議の記録に質問できるAIです。無料でも毎月1,000クレジット、質問なら10回分。頼めること、料金の数え方、2026年12月の障害で止まっている機能を説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>Perplexityの使い方｜調べものに向く場面と確かめ方</title>
+    <link>https://petrichot.com/perplexity-kensaku-katsuyo/</link>
+    <guid isPermaLink="true">https://petrichot.com/perplexity-kensaku-katsuyo/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Perplexityは、答えに出典のリンクを付けて返す調べもの用のAIです。無料での始め方、そのまま使える質問の例、うまくいかないときの直し方、有料にする人の目安を紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>AIへの指示文（プロンプト）の書き方｜4つの欄を埋める基本の型</title>
+    <link>https://petrichot.com/prompt-no-kakikata-kihon/</link>
+    <guid isPermaLink="true">https://petrichot.com/prompt-no-kakikata-kihon/</guid>
+    <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIの答えがぼんやりするのは、伝えていないことが多いからです。目的、相手、条件、形式の4つを埋める型と、同じ用件で答えがどう変わるか、外れたときに足す1行を例つきで紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AI時代のフェイク情報の見分け方</title>
+    <link>https://petrichot.com/ai-fake-joho-mimawake/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-fake-joho-mimawake/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ディープフェイクや生成画像、もっともらしい嘘テキストなど、AI時代だからこそ気をつけたいフェイク情報。見分け方と確認する習慣、SNSでの対応について、中高生向けにわかりやすく解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AI時代の進路と仕事はどうなる？</title>
+    <link>https://petrichot.com/ai-jidai-no-shinro/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-jidai-no-shinro/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIが身近になった社会で、進路や仕事はどう変わるのか。不安をあおらずに、AIと働く場面で人に残る役割と、進路を自分で確かめる方法を中高生向けに解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>メール対応をAIで短くする方法と、任せてはいけない部分</title>
+    <link>https://petrichot.com/ai-mail-taiou-jitan/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-mail-taiou-jitan/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>メールの返信に毎日追われている人へ。AIに任せて早くなるところと、自分で書かないと信頼をなくすところを、具体例で紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIを使う前に知っておきたい4つのこと｜間違い・個人情報・著作権・年齢</title>
+    <link>https://petrichot.com/ai-riteracy-nyuumon/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-riteracy-nyuumon/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIをはじめて使う中高生と保護者の方へ。AIがまちがえやすいところ、入れてはいけない情報、作品やレポートに使うときの決まり、使える年齢を、身近な例で説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>SNS投稿の文章と画像をAIで用意する手順</title>
+    <link>https://petrichot.com/ai-sns-toukou-sakusei/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-sns-toukou-sakusei/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>店舗や個人のSNS運用で投稿作成に時間がかかる課題を解決。AI文章生成と画像生成を活用した投稿1本の制作フローを、実務的なコツとともに紹介します。</description>
+    <category>デザイン</category>
+  </item>
+  <item>
+    <title>SNSのおすすめもAI?アルゴリズムとの付き合い方</title>
+    <link>https://petrichot.com/ai-to-sns-algorithm/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-to-sns-algorithm/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>SNSのおすすめ欄が人によって違って見える理由と、見直し方や疲れたときの離れ方を、中高生とその保護者に向けて具体的な行動で解説します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>AIってそもそも何？中高生向け入門</title>
+    <link>https://petrichot.com/ai-toha-nani/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-toha-nani/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>スマートフォンの予測変換からChatGPTまで、身近な例を使ってAIと生成AIの違いを解説します。何をしている道具なのかが分かると、ニュースの読み方や使うときの注意点も分かります。中高生向けの入門記事です。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>Doraverseとは？無料でできること・料金・向いているチーム</title>
+    <link>https://petrichot.com/doraverse-office-koritsuka/</link>
+    <guid isPermaLink="true">https://petrichot.com/doraverse-office-koritsuka/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Doraverseは、AIチャット、会議の議事録、資料づくりを1つの画面で使えるサービスです。5人までのチームは無料。料金プラン、2週間の試し方、入れる前に確かめることを説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>Geminiとは？無料でできること・料金・向いている人</title>
+    <link>https://petrichot.com/gemini-toha-nani/</link>
+    <guid isPermaLink="true">https://petrichot.com/gemini-toha-nani/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>GeminiはGoogleが作っている対話型のAIで、Googleのアカウントがあれば無料で使えます。無料版と月725円・2,900円のプランの違い、最初に試す例文、ChatGPTやClaudeとの選び分けを説明します。</description>
+    <category>ツール比較</category>
+  </item>
+  <item>
+    <title>イルシルの使い方｜AIでスライドを作る手順と無料でできる範囲</title>
+    <link>https://petrichot.com/irusiru-ai-slide-tsukurikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/irusiru-ai-slide-tsukurikata/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>イルシルは無料で月3枚まで作れますが、PowerPointやPDFには書き出せません。料金プランの違い、仕上がりが変わるメモの書き方、出てきた文の直し方を例つきで説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>一人社長・フリーランスのAIツール3選｜打ち合わせ・資料・ブログから1つ選ぶ</title>
+    <link>https://petrichot.com/sohos-freelance-ai-tool-3sen/</link>
+    <guid isPermaLink="true">https://petrichot.com/sohos-freelance-ai-tool-3sen/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>1人で仕事をする人がお金を払う価値のあるAIツールを、打ち合わせの記録、提案資料、ブログの3つに絞って紹介します。料金の元が取れる時間の計算と、まだ買わなくていい人の条件も書きました。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>Value AI Writerの使い方｜料金・1記事の作り方・公開前に直すところ</title>
+    <link>https://petrichot.com/value-ai-writer-seo-kiji/</link>
+    <guid isPermaLink="true">https://petrichot.com/value-ai-writer-seo-kiji/</guid>
+    <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Value AI Writerは、キーワードからブログ記事の下書きを作るツールです。無料は月1記事、有料は月840円から。1記事あたりの値段、見出しの直し方、公開前に自分で足すことを説明します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>ExcelやスプレッドシートをAIで効率化する｜関数作成・データ整理・集計を自動化</title>
+    <link>https://petrichot.com/excel-spreadsheet-ai-efficiency/</link>
+    <guid isPermaLink="true">https://petrichot.com/excel-spreadsheet-ai-efficiency/</guid>
+    <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+    <description>Excel/Googleスプレッドシートの業務をAIで時短。関数・数式の作成、データクレンジング、集計・分析準備、グラフ作成の具体的なプロンプト例と注意点を解説。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AI翻訳の使い方と、そのまま出すと危ない場面</title>
+    <link>https://petrichot.com/ai-honyaku-katsuyou/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-honyaku-katsuyou/</guid>
+    <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+    <description>AI翻訳は大意把握と下訳作成に便利ですが、固有名詞や敬意・責任が伴う文書では注意が必要。効果的な使い方と落とし穴、確認手順を紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIでプレゼン資料を作る方法｜テンプレート活用と進め方</title>
+    <link>https://petrichot.com/ai-presentation-shiryou-tsukurikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-presentation-shiryou-tsukurikata/</guid>
+    <pubDate>Sun, 26 Jul 2026 00:00:00 GMT</pubDate>
+    <description>プレゼン資料の作成をAIツールで短くする方法を解説します。テンプレート型ツールの使いどころ、手作業との違い、アカウントの二次認証設定、そしてAIに任せないほうがいい部分まで、実務の順番に沿ってまとめました。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIはなぜもっともらしい嘘をつくのか</title>
+    <link>https://petrichot.com/ai-hallucination-naze/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-hallucination-naze/</guid>
+    <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+    <description>AIが自信を持って誤った情報を答える理由と、その仕組み。ハルシネーション現象を中高生向けにやさしく解説し、信頼できる活用法を提案します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>ChatGPT・Claude・Geminiに入力した内容は学習に使われる？止める設定の場所</title>
+    <link>https://petrichot.com/ai-nyuryoku-gakushuu-riyou/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-nyuryoku-gakushuu-riyou/</guid>
+    <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+    <description>個人向けのChatGPTは、最初の設定では会話が学習に使われます。ChatGPT、Claude、Geminiで止める手順、オフにしても残ること、仕事で使うときの考え方を、公式ヘルプをもとに説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>ChatGPTの使い方入門｜無料でできることと、最初の10分で試す5つ</title>
+    <link>https://petrichot.com/chatgpt-tsukaikata-nyumon/</link>
+    <guid isPermaLink="true">https://petrichot.com/chatgpt-tsukaikata-nyumon/</guid>
+    <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTは無料でも、文章のやりとりに回数の上限がありません。始め方、そのまま送れる5つの例文、答えがずれたときの直し方、最初に変えておく設定を、初めての人向けに説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>営業資料・提案書をAIで時短する方法</title>
+    <link>https://petrichot.com/eigyou-shiryou-ai-jitan/</link>
+    <guid isPermaLink="true">https://petrichot.com/eigyou-shiryou-ai-jitan/</guid>
+    <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
+    <description>提案書づくりで時間がかかるのは、中身より順番と形です。AIに骨組みを作らせる指示文、イルシルでスライドにする手順、出す前に確かめる6つのことを紹介します。</description>
+    <category>業務効率化</category>
+  </item>
+  <item>
+    <title>AIと個人情報｜入力していいこと・ダメなこと</title>
+    <link>https://petrichot.com/ai-to-privacy-kojinjouhou/</link>
+    <guid isPermaLink="true">https://petrichot.com/ai-to-privacy-kojinjouhou/</guid>
+    <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
+    <description>AIに入れてはいけない情報の一覧と、名前を伏せて相談するための書きかえ例です。写真の写り込み、送る前の確かめ方、うっかり入れてしまったときの順番まで、中高生にも分かるように説明します。</description>
+    <category>AIをはじめて学ぶ</category>
+  </item>
+  <item>
+    <title>Google Geminiの活用術｜Gmail・ドキュメントで使う手順と例文</title>
+    <link>https://petrichot.com/gemini-katsuyou-jutsu/</link>
+    <guid isPermaLink="true">https://petrichot.com/gemini-katsuyou-jutsu/</guid>
+    <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
+    <description>GmailやGoogleドキュメントの中でGeminiを使うと、メールの下書きや文章の直しが、画面を移らずにできます。使えるプラン、そのまま送れる例文、無料版で同じことをする方法を紹介します。</description>
+    <category>ツール比較</category>
+  </item>
+</channel>
+</rss>

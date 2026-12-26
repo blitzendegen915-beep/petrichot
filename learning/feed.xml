@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>ペトリコール・ラーニング</title>
+  <link>https://petrichot.com/learning/</link>
+  <description>生成AIの使い方を、登録なし・無料の講座で練習できます。プログラミングの独学の始め方、スクールや資格の選び方の記事もあります。</description>
+  <language>ja</language>
+  <item>
+    <title>エラーメッセージの読み方｜初心者がつまずく最初の壁</title>
+    <link>https://petrichot.com/learning/error-message-yomikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/error-message-yomikata/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>赤い文字の英語が出てきて、手が止まる。そんな人のための、エラーメッセージの読み方です。最初に見る場所、よくある原因、AIや人に聞くときの質問文の書き方を紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>Gitは何のために使う？最初に覚えることだけ</title>
+    <link>https://petrichot.com/learning/git-hitsuyousei/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/git-hitsuyousei/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>「main_最終_本当に最終.py」から卒業しませんか。前の状態に戻せる道具、Gitの考え方と、最初に覚える5つのコマンドを、図と練習の手順つきで紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>勉強したことが身につくアウトプットのやり方</title>
+    <link>https://petrichot.com/learning/output-no-houhou/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/output-no-houhou/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>動画を見て「分かった」と思ったのに、自分でやると手が動かない。そんな人へ、3行メモから始めるアウトプットのやり方を、負担の小さい順に紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>ポートフォリオに何を載せるか</title>
+    <link>https://petrichot.com/learning/portfolio-nani-wo-nosero/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/portfolio-nani-wo-nosero/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>作品は何個いる？教材で作ったものを載せてもいい？ポートフォリオに載せるものと載せないものの決め方を、そのまま使える説明文の型とチェックリストつきで紹介します。</description>
+    <category>キャリア</category>
+  </item>
+  <item>
+    <title>生成AIにプログラミングの質問をするコツ</title>
+    <link>https://petrichot.com/learning/ai-de-manabu-shitsumon/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/ai-de-manabu-shitsumon/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>プログラミングで詰まったとき、AIにどう聞けば役に立つ答えが返ってくるのか。質問文の型と、答えの確かめ方、頼りすぎない使い方を紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>データ分析を学ぶ道筋｜表計算・SQL・Python</title>
+    <link>https://petrichot.com/learning/data-bunseki-roadmap/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/data-bunseki-roadmap/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>データ分析は、Excelなどの表計算、SQL、Pythonの順に学ぶと進めやすくなります。それぞれで何ができるか、いつ次に進むかを紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>プログラミング独学の最初の2週間でやること</title>
+    <link>https://petrichot.com/learning/dokugaku-mazu-nishuukan/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/dokugaku-mazu-nishuukan/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>プログラミングを独学で始めた人の、最初の2週間のための記事です。道具の準備、教材の決め方、つまずいたときにどうするかを順番に紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>英語のドキュメントを読むコツ｜IT学習者向け</title>
+    <link>https://petrichot.com/learning/eigo-document-yomu/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/eigo-document-yomu/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>IT学習で避けて通れない英語のドキュメントを、読む前の準備、構成の見方、頻出表現の拾い方、翻訳ツールやAIの使い分け、習慣づけまで、手順とともに解説します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>教材を選ぶ観点｜書籍・動画・ブラウザ型の違い</title>
+    <link>https://petrichot.com/learning/kyouzai-erabi-kanten/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/kyouzai-erabi-kanten/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>本、動画、ブラウザで手を動かすサービス。プログラミングの教材はどれが合うのか。それぞれの向き不向きと、お金を払う前の試し方を紹介します。</description>
+    <category>スクール比較</category>
+  </item>
+  <item>
+    <title>スクールの無料体験・相談で聞くこと</title>
+    <link>https://petrichot.com/learning/school-taiken-soudan-kiku-koto/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/school-taiken-soudan-kiku-koto/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>プログラミングスクールの無料体験や相談で、何を聞けばいいのか。持っていく質問リスト、当日に見るところ、断り方の例を紹介します。</description>
+    <category>スクール比較</category>
+  </item>
+  <item>
+    <title>Webのしくみを学ぶ順番｜HTML・CSS・JavaScript</title>
+    <link>https://petrichot.com/learning/web-no-shikumi-manabu-jun/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/web-no-shikumi-manabu-jun/</guid>
+    <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    <description>Webサイトが表示される仕組みを土台に、HTML、CSS、JavaScriptをどの順で学ぶかを解説。各言語の役割の違い、学習中のつまずき、小さな制作での確認方法をまとめます。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>AI・IT系の資格は取る意味があるか｜判断基準を整理する</title>
+    <link>https://petrichot.com/learning/ai-it-shikaku-hitsuyousei/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/ai-it-shikaku-hitsuyousei/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>G検定や基本情報技術者試験は、取る意味があるのか。資格が仕事探しや勉強の役に立つ場合と、先に作品づくりなど別のことをしたほうがいい場合を紹介します。</description>
+    <category>キャリア</category>
+  </item>
+  <item>
+    <title>未経験からAIスキルを身につけるロードマップ</title>
+    <link>https://petrichot.com/learning/ai-skill-roadmap-2026/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/ai-skill-roadmap-2026/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>AIをこれから学ぶ人へ、触ってみる、Pythonの基本、小さなモデル、作品づくりの4段階で進む順番を紹介します。途中で止まったときの戻り方も書きました。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>独学とスクールどっちが向いてる?正直な比較</title>
+    <link>https://petrichot.com/learning/dokugaku-vs-school-hikaku/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/dokugaku-vs-school-hikaku/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>独学とスクール、自分にはどちらが合うのか。費用のかかり方と、続かなくなる理由の違いから、後悔しにくい決め方を紹介します。</description>
+    <category>スクール比較</category>
+  </item>
+  <item>
+    <title>勉強が続かない人のための、1日10分から始める続け方</title>
+    <link>https://petrichot.com/learning/gakushuu-tsuzuku-shikumi/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/gakushuu-tsuzuku-shikumi/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>平日2時間の計画は、3日で止まります。残業の日でもできる10分の決め方、始める時間の選び方、休んだあとの戻り方を、記録の例つきで紹介します。やる気に頼らず続けるための記事です。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>生成AIを仕事で実際に活用できるスキルにする方法</title>
+    <link>https://petrichot.com/learning/generative-ai-shigoto-skill/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/generative-ai-shigoto-skill/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>ChatGPTやClaudeを少し触ったけれど、仕事ではあまり使えていない。そんな人へ、ふだんの作業に組み込むまでの練習の順番を紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>未経験からのIT転職｜仕事を辞める前に確かめることと進む順番</title>
+    <link>https://petrichot.com/learning/mikeiken-it-tenshoku-genjitsu/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/mikeiken-it-tenshoku-genjitsu/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>「短期間で転職」「すぐ高年収」の広告をどう読むか。未経験からITの仕事を目指す人へ、辞める前に試すこと、学ぶ順番、応募で見られるもの、うまくいかないときの直し方を説明します。</description>
+    <category>キャリア</category>
+  </item>
+  <item>
+    <title>プログラミングスクールの選び方｜失敗しない5つの基準</title>
+    <link>https://petrichot.com/learning/programming-school-erabikata/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/programming-school-erabikata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>プログラミングスクール選びで後悔しないために必須の5つの判断基準を解説。目的設定から卒業後サポートまで、失敗しない選び方のコツを紹介します。</description>
+    <category>スクール比較</category>
+  </item>
+  <item>
+    <title>Python学習の始め方｜最初の3ヶ月でやること</title>
+    <link>https://petrichot.com/learning/python-gakushuu-hajimekata/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/python-gakushuu-hajimekata/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Python初心者向けの実践的な学習ガイド。環境構築からライブラリまで、最初の3ヶ月で取り組むべき内容を段階的に、つまずきやすい点とあわせて解説します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+  <item>
+    <title>生成AIの時代に、何を勉強すればいい？｜自分の仕事から見つける方法</title>
+    <link>https://petrichot.com/learning/seisei-ai-nobiru-sukiru/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/seisei-ai-nobiru-sukiru/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>「AIに仕事を取られる」と聞いて不安な人へ。自分の1週間の仕事を書き出し、AIに渡すものと自分が伸ばすものに分けます。今日からできる4つの練習を、例つきで紹介します。</description>
+    <category>キャリア</category>
+  </item>
+  <item>
+    <title>忙しい社会人向けAI学び直し｜無理なく続ける学習法</title>
+    <link>https://petrichot.com/learning/shakaijin-ai-manabinaoshi/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/shakaijin-ai-manabinaoshi/</guid>
+    <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+    <description>仕事と育児で忙しい社会人が、スキマ時間を活用してAIを学ぶ現実的な方法。動画学習や完璧主義を手放すコツ、続けやすいペース配分を解説します。</description>
+    <category>キャリア</category>
+  </item>
+  <item>
+    <title>無料で始めるプログラミング教材｜どこまで学べるか、いつ有料にするか</title>
+    <link>https://petrichot.com/learning/muryou-programming-kyouzai/</link>
+    <guid isPermaLink="true">https://petrichot.com/learning/muryou-programming-kyouzai/</guid>
+    <pubDate>Sun, 19 Jul 2026 00:00:00 GMT</pubDate>
+    <description>ブラウザ型、動画、公式の説明書。無料で使える教材の違いと、最初の4週間の進め方、無料だけでは止まりやすい場面、お金を払う前に試すことを紹介します。</description>
+    <category>学習ロードマップ</category>
+  </item>
+</channel>
+</rss>
