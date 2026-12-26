@@ -149,7 +149,7 @@ AI画像生成は、専用ソフトや高性能なパソコンを用意しなく
 ## あわせて読みたい
 
 - [AIへの指示文（プロンプト）の書き方｜4つの欄を埋める基本の型](https://petrichot.com/prompt-no-kakikata-kihon/)
-- [AIと著作権の基本｜生成画像や文章は誰のもの?](https://petrichot.com/ai-to-chosakuken-kihon/)
+- [AIと著作権の基本｜AIで作った絵や文章はだれのもの？](https://petrichot.com/ai-to-chosakuken-kihon/)
 
 ## 参考リンク
 

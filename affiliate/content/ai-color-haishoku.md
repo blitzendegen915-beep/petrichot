@@ -144,7 +144,7 @@ AIを使った配色の決め方は、次の手順です。
 - 文字の読みやすさを、白黒表示や印刷で確認する
 - 色コードと理由を記録して、次回に使う
 
-AIは候補を出す相手であり、決めるのは自分です。具体的な応用は、[文化祭・部活のポスターをAIで作ってみよう](/bunkasai-ai-poster-tsukurikata/)や、[AIでプレゼン資料を作る方法｜テンプレート活用と進め方](/ai-presentation-shiryou-tsukurikata/)でも使えます。ツールの使い方は[Canva AI（Magic Studio）の使い方｜初心者が失敗しにくい指示文と手順](/canva-ai-design-nyumon/)にまとめられています。
+AIは候補を出す相手であり、決めるのは自分です。具体的な応用は、[文化祭のポスターをAIで作る手順｜2時間で仕上げる分担つき](/bunkasai-ai-poster-tsukurikata/)や、[AIでプレゼン資料を作る方法｜テンプレート活用と進め方](/ai-presentation-shiryou-tsukurikata/)でも使えます。ツールの使い方は[Canva AI（Magic Studio）の使い方｜初心者が失敗しにくい指示文と手順](/canva-ai-design-nyumon/)にまとめられています。
 
 ## 参考リンク
 

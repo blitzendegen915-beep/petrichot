@@ -25,6 +25,7 @@ const SITE_HOST = "petrichot.com";
 // 記事の出典として書いてよい外部URL。ここに無いURLはエラー。
 // 追加するときは、実在を確認してから足すこと。
 const ALLOWED_URL_PREFIXES = [
+  'https://www.bunka.go.jp/',
   "https://openai.com/",
   "https://help.openai.com/",
   "https://developers.openai.com/",
