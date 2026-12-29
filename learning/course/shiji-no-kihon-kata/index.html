@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4736019223346143" crossorigin="anonymous"></script>
+<title>指示の基本の型をつくる｜生成AI 実践コース | ペトリコール・ラーニング</title>
+<meta name="description" content="AIへの指示文を、4つの部品に分けて組み立てる回です。悪い例と良い例を並べて、答えがどう変わるかを見ながら練習できます。">
+<link rel="icon" href="https://petrichot.com/learning/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://petrichot.com/learning/static/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="https://petrichot.com/learning/static/apple-touch-icon.png">
+<link rel="canonical" href="https://petrichot.com/learning/course/shiji-no-kihon-kata/">
+<meta property="og:title" content="指示の基本の型をつくる｜生成AI 実践コース">
+<meta property="og:description" content="AIへの指示文を、4つの部品に分けて組み立てる回です。悪い例と良い例を並べて、答えがどう変わるかを見ながら練習できます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://petrichot.com/learning/course/shiji-no-kihon-kata/">
+<meta property="og:site_name" content="ペトリコール・ラーニング">
+<meta property="og:image" content="https://petrichot.com/static/ogp/page/learning--course--shiji-no-kihon-kata.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="指示の基本の型をつくる｜生成AI 実践コース">
+<meta name="twitter:description" content="AIへの指示文を、4つの部品に分けて組み立てる回です。悪い例と良い例を並べて、答えがどう変わるかを見ながら練習できます。">
+<meta name="twitter:image" content="https://petrichot.com/static/ogp/page/learning--course--shiji-no-kihon-kata.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"指示の基本の型をつくる","url":"https://petrichot.com/learning/course/shiji-no-kihon-kata/","isPartOf":{"@type":"Course","name":"生成AI 実践コース","url":"https://petrichot.com/learning/course/"}}</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f7f3ea;
+  --surface: #ffffff;
+  --surface-2: #efe8d8;
+  --fg: #18140f;
+  --muted: #6b6357;
+  --accent: #ff4d23;
+  --accent-text: #c2360f;
+  --accent-fg: #17130d;
+  --accent-soft: #ffe1d2;
+  --edu: #0a7259;
+  --edu-fg: #ffffff;
+  --edu-soft: #d7f2e9;
+  --border: #e6dfcf;
+  --code-bg: #efe7d6;
+  --banner-bg: #fff1cf;
+  --banner-fg: #6b4a00;
+  --banner-border: #ecd79a;
+  --header-bg: rgba(247, 243, 234, 0.86);
+  --shadow: 0 10px 30px -12px rgba(24, 20, 15, 0.28);
+  --measure: 68ch;
+  --wide: 960px;
+  --eye-edu: var(--edu);
+  --eye-edu-soft: var(--edu-soft);
+  --eye-a: #0b5e8c;
+  --eye-a-soft: #dff0ff;
+  --eye-b: #7a5400;
+  --eye-b-soft: #fff0cf;
+  --eye-c: #a3213f;
+  --eye-c-soft: #ffe1e6;
+  --eye-d: #4c6a1f;
+  --eye-d-soft: #e6efd2;
+  --eye-e: #7a4420;
+  --eye-e-soft: #f0ded0;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0d0b;
+    --surface: #17191a;
+    --surface-2: #1f2221;
+    --fg: #f2ede2;
+    --muted: #a29a8b;
+    --accent: #ff7a4a;
+    --accent-text: #ff8a5e;
+    --accent-fg: #0c0d0b;
+    --accent-soft: #3a2015;
+    --edu: #2fe3ac;
+    --edu-fg: #06231a;
+    --edu-soft: #123328;
+    --border: #2a2c2a;
+    --code-bg: #1c1e1d;
+    --banner-bg: #2c2308;
+    --banner-fg: #f2d886;
+    --banner-border: #4c3d10;
+    --header-bg: rgba(12, 13, 11, 0.82);
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    --eye-a: #7ecbff;
+    --eye-a-soft: #10314a;
+    --eye-b: #ffd873;
+    --eye-b-soft: #3a2c05;
+    --eye-c: #ff9db3;
+    --eye-c-soft: #3a1420;
+    --eye-d: #b7d67f;
+    --eye-d-soft: #26310f;
+    --eye-e: #e3b98a;
+    --eye-e-soft: #3a2818;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.9;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--accent); color: var(--accent-fg); }
+a { color: var(--accent-text); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+img { max-width: 100%; height: auto; display: block; }
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.ecosystem-row {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.ecosystem-row .ecosystem-inner {
+  max-width: var(--wide);
+  min-height: 2.15rem;
+  margin: 0 auto;
+  padding: 0.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ecosystem-label {
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.ecosystem-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.ecosystem-nav a {
+  color: var(--muted);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ecosystem-nav a:hover,
+.ecosystem-nav a:focus-visible {
+  color: var(--accent-text);
+  background: var(--surface);
+}
+.ecosystem-nav a[aria-current="page"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.site-header .inner {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--fg);
+  min-width: 0;
+}
+.brand-mark {
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 7px;
+}
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.site-header .section-nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--muted);
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.site-header .section-nav a:hover,
+.site-header .section-nav a:focus-visible {
+  color: var(--accent-text);
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .ecosystem-row .ecosystem-inner {
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+  .ecosystem-label { display: none; }
+  .ecosystem-nav {
+    width: 100%;
+    justify-content: center;
+  }
+  .ecosystem-nav a {
+    flex: 1 1 0;
+    text-align: center;
+    padding-inline: 0.4rem;
+  }
+  .site-header .inner {
+    padding: 0.72rem 1rem 0.8rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+  .brand { width: 100%; }
+  .brand-text { font-size: 1rem; }
+  .site-header .section-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .site-header .section-nav a {
+    margin-left: 0;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.76rem;
+    text-align: center;
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+  }
+}
+
+.disclosure-banner {
+  max-width: var(--wide);
+  margin: 1rem auto 0;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+  border: 1px solid var(--banner-border);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.disclosure-badge {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: var(--banner-fg);
+  color: var(--banner-bg);
+  margin-top: 0.1rem;
+}
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+main.wide { max-width: var(--wide); }
+.learning-home { padding-top: 2.25rem; }
+@media (min-width: 761px) { .learning-hero > div { grid-row: span 2; } }
+#learning-title { word-break: keep-all; overflow-wrap: anywhere; }
+.learning-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: clamp(1.5rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.learning-kicker {
+  margin: 0 0 0.55rem;
+  color: var(--edu);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.learning-hero h1 {
+  max-width: 14em;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.35;
+}
+.learning-hero-lead {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.learning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.35rem;
+}
+.learning-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--fg);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.learning-button-primary {
+  border-color: var(--edu);
+  color: var(--edu-fg);
+  background: var(--edu);
+}
+.learning-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.learning-facts li {
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.learning-course-card {
+  padding: 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--edu) 35%, var(--border));
+  border-left: 5px solid var(--edu);
+  border-radius: 10px;
+  background: var(--edu-soft);
+}
+.learning-course-card span {
+  display: block;
+  color: var(--edu);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.learning-course-card strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+.learning-course-card p { margin: 0.65rem 0; color: var(--muted); font-size: 0.87rem; }
+.learning-course-card a { color: var(--edu); font-weight: 700; }
+.learning-articles { margin-top: clamp(3.5rem, 7vw, 5.5rem); scroll-margin-top: 8rem; }
+.learning-articles-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.learning-articles-head h2 {
+  margin: 0;
+  padding-left: 0;
+  border-left: 0;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+}
+.learning-articles-head p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.course-bridge {
+  margin: 3rem 0 0;
+  padding: 1.35rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--edu);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.course-bridge .learning-kicker { margin-bottom: 0.4rem; }
+.course-bridge h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.35rem;
+}
+.course-bridge h2::before { content: none; }
+.course-bridge p { margin: 0.6rem 0 1rem; color: var(--muted); }
+
+/* Petrichor共通ヘッダー: セクションをまたいでも同じメニュー操作にする。 */
+.site-header .inner { position: relative; min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.menu-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem 0.45rem 0.85rem;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.menu-toggle:hover, .menu-toggle:focus-visible,
+.menu-toggle[aria-expanded="true"] {
+  color: var(--accent-text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.menu-toggle-icon { display: grid; gap: 4px; width: 1.1rem; }
+.menu-toggle-icon span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.site-menu {
+  position: absolute;
+  top: calc(100% - 0.1rem);
+  right: 0;
+  z-index: 30;
+  display: block !important;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.35rem);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+.site-menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.site-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0.55rem 0.6rem;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.site-menu-nav { display: grid !important; gap: 0.25rem !important; }
+.site-menu-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 !important;
+  padding: 0.7rem 0.75rem !important;
+  color: var(--fg) !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  text-decoration: none;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+}
+.site-menu-link small { color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+.site-menu-link:hover, .site-menu-link:focus-visible,
+.site-menu-link.is-current { color: var(--accent-text) !important; border-color: var(--border) !important; background: var(--accent-soft) !important; }
+.site-menu-link.is-current small { color: inherit; opacity: 0.8; }
+.site-menu-divider { height: 1px; margin: 0.55rem 0; background: var(--border); }
+@media (max-width: 640px) {
+  .site-header .inner { min-height: 4rem; }
+  .site-menu { right: 0; width: min(22rem, calc(100vw - 1.25rem)); }
+  .menu-toggle-label { display: none; }
+  .menu-toggle { width: 2.75rem; justify-content: center; padding-inline: 0.7rem; }
+}
+@media (max-width: 700px) {
+  .learning-hero { grid-template-columns: 1fr; }
+  .learning-actions .learning-button { width: 100%; }
+  .learning-articles-head { align-items: flex-start; flex-direction: column; }
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  margin: 0.6rem 0 1.1rem;
+}
+article { counter-reset: h2count; }
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 2.75rem 0 1.15rem;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--accent);
+}
+article h2::before {
+  counter-increment: h2count;
+  content: counter(h2count, decimal-leading-zero) " / ";
+  color: var(--accent-text);
+  opacity: 0.6;
+  font-size: 0.75em;
+  letter-spacing: 0.03em;
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-top: 1.8rem;
+}
+p { margin: 0 0 1.15rem; }
+ul, ol { margin: 0 0 1.2rem; padding-left: 1.5rem; }
+li { margin-bottom: 0.5rem; }
+ul > li::marker { color: var(--accent-text); }
+ol > li::marker { color: var(--accent-text); font-family: var(--font-display); font-weight: 700; }
+blockquote {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 0.9rem 1.2rem 0.9rem 1.4rem;
+  border-left: 4px solid var(--edu);
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 0 10px 10px 0;
+  font-style: normal;
+}
+blockquote p { margin: 0; }
+code {
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.4rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.table-wrap th, .table-wrap td {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.table-wrap td { white-space: normal; min-width: 8em; }
+.table-wrap thead th {
+  background: var(--card-bg);
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent);
+}
+.table-wrap tbody tr:last-child td { border-bottom: none; }
+
+pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.chip-tag { background: var(--surface-2); color: var(--muted); }
+.chip-cat { font-weight: 700; }
+.chip-edu { background: var(--edu-soft); color: var(--edu); }
+.chip-a { background: #dff0ff; color: #0b5e8c; }
+.chip-b { background: #fff0cf; color: #7a5400; }
+.chip-c { background: #ffe1e6; color: #a3213f; }
+.chip-d { background: #e6efd2; color: #4c6a1f; }
+.chip-e { background: #f0ded0; color: #7a4420; }
+@media (prefers-color-scheme: dark) {
+  .chip-a { background: #10314a; color: #7ecbff; }
+  .chip-b { background: #3a2c05; color: #ffd873; }
+  .chip-c { background: #3a1420; color: #ff9db3; }
+  .chip-d { background: #26310f; color: #b7d67f; }
+  .chip-e { background: #3a2818; color: #e3b98a; }
+}
+
+.article-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.article-meta time { font-family: var(--font-display); font-weight: 600; }
+
+.eyecatch-hero {
+  width: 100%;
+  height: clamp(120px, 26vw, 220px);
+  max-height: 220px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin: 0 0 2.2rem;
+}
+
+.sources {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.sources h2 {
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+}
+.sources ul { padding-left: 1.3rem; }
+.sources li { margin-bottom: 0.5rem; }
+.sources a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.15em;
+}
+.sources a:hover, .sources a:focus-visible { color: var(--accent-text); }
+.sources a[target="_blank"]::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.3em;
+  font-size: 0.85em;
+  opacity: 0.65;
+}
+
+.aff-cta {
+  margin: 2rem 0;
+  text-align: center;
+}
+.aff-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--accent);
+  color: var(--accent-fg) !important;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  padding: 1rem 2.25rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.aff-btn::after { content: "\2192"; transition: transform 0.18s ease; }
+.aff-btn:hover, .aff-btn:focus-visible {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 34px -14px var(--accent);
+}
+.aff-btn:hover::after { transform: translateX(3px); }
+.aff-btn:active { transform: translateY(-1px); }
+
+.article-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 700px) {
+  .article-grid { grid-template-columns: 1fr 1fr; }
+}
+.article-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.article-card .card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--fg);
+  height: 100%;
+}
+.card-eyecatch {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.card-eyecatch .eyecatch-svg,
+.eyecatch-hero .eyecatch-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.eyecatch-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.eyecatch-hero:has(.eyecatch-img) { height: auto; max-height: none; aspect-ratio: 16 / 9; }
+.article-card:hover .card-eyecatch .eyecatch-svg { transform: scale(1.03); }
+.card-eyecatch .eyecatch-svg { transition: transform 0.3s ease; }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem 1.4rem 1.5rem;
+  flex: 1;
+}
+.article-card .card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.article-card .card-date {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.article-card h2 {
+  font-size: 1.15rem;
+  border: none;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  line-height: 1.55;
+}
+.article-card h2::before { content: none; }
+.article-card .desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin: 0;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  padding: 2rem 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 4rem;
+  padding: 2rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.site-footer .inner { max-width: var(--wide); margin: 0 auto; }
+.site-footer p { margin: 0.35rem 0; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--accent-text); }
+.footer-ecosystem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.footer-ecosystem strong {
+  color: var(--fg);
+  font-family: var(--font-display);
+}
+.footer-ecosystem a[aria-current="page"] {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pb {
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  padding: 1.25rem;
+  margin: 2rem 0;
+}
+.pb-head { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 1rem; }
+.pb-head strong { font-family: var(--font-display); font-size: 1.02rem; }
+.pb-note { font-size: 0.76rem; color: var(--muted); }
+.pb-presets {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.pb-presets-label { font-size: 0.8rem; color: var(--muted); }
+.pb-preset {
+  font: inherit; font-size: 0.8rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.pb-preset:hover { background: var(--accent-soft); }
+.pb-grid { display: grid; gap: 0.85rem; }
+@media (min-width: 640px) { .pb-grid { grid-template-columns: 1fr 1fr; } }
+.pb-field { display: flex; flex-direction: column; gap: 0.3rem; }
+.pb-label { font-size: 0.82rem; font-weight: 700; }
+.pb-field textarea {
+  font: inherit; font-size: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--fg);
+  resize: vertical;
+}
+.pb-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pb-out-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 1.15rem 0 0.4rem;
+  font-size: 0.82rem; font-weight: 700;
+}
+.pb-copy {
+  font: inherit; font-size: 0.78rem; font-weight: 700;
+  padding: 0.3rem 0.9rem;
+  border: none; border-radius: var(--r);
+  background: var(--accent); color: var(--accent-fg);
+  cursor: pointer;
+}
+.pb-out {
+  white-space: pre-wrap; word-break: break-word;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  margin: 0;
+}
+.pb-out.is-empty { color: var(--muted); }
+
+/* --- コース --- */
+.cs-progress {
+  max-width: 760px; margin: 0 auto 2.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface);
+}
+.cs-rank { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+.cs-rank-badge {
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+  padding: 0.28rem 0.95rem; border-radius: 999px;
+  background: var(--accent); color: var(--accent-fg);
+}
+.cs-rank-note { font-size: 0.82rem; color: var(--muted); }
+.cs-next-rank { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--accent-text); font-weight: 700; }
+.cs-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.cs-bar-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+.cs-progress-text { margin: 0.6rem 0 0; font-size: 0.85rem; font-weight: 700; }
+.cs-start {
+  display: inline-flex;
+  margin-top: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  background: var(--edu);
+  color: var(--edu-fg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cs-reset {
+  margin-top: 0.4rem; font: inherit; font-size: 0.76rem;
+  background: none; border: none; padding: 0;
+  color: var(--muted); text-decoration: underline; cursor: pointer;
+}
+.cs-chapter { max-width: 760px; margin: 0 auto 3rem; }
+.cs-summary { color: var(--muted); margin-bottom: 1.2rem; }
+.cs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.cs-item a {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface);
+  text-decoration: none; color: inherit;
+}
+.cs-item a:hover { border-color: var(--accent); }
+.cs-n {
+  flex-shrink: 0; width: 1.9rem; height: 1.9rem;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--surface-2); color: var(--muted);
+  font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+}
+.cs-body { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
+.cs-title { font-weight: 700; }
+.cs-meta { font-size: 0.76rem; color: var(--muted); }
+.cs-check { flex-shrink: 0; width: 1.2rem; color: var(--accent-text); font-weight: 700; }
+.cs-item.is-done .cs-n { background: var(--accent); color: var(--accent-fg); }
+.cs-item.is-done .cs-check::after { content: "✓"; }
+.cs-note {
+  max-width: 760px; margin: 0 auto; padding-bottom: 3rem;
+  font-size: 0.8rem; color: var(--muted);
+}
+
+/* --- 各回 --- */
+.lesson { max-width: 720px; margin: 0 auto; padding-top: 1.5rem; }
+.ls-crumb { font-size: 0.82rem; margin-bottom: 0.5rem; }
+.ls-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
+.ls-done { margin: 3rem 0 1rem; text-align: center; }
+.ls-done-btn {
+  font: inherit; font-weight: 700;
+  padding: 0.8rem 2rem;
+  border: 2px solid var(--accent); border-radius: 999px;
+  background: transparent; color: var(--accent-text); cursor: pointer;
+}
+.ls-done-btn.is-done { background: var(--accent); color: var(--accent-fg); }
+.ls-done-btn:disabled { border-color: var(--border); color: var(--muted); cursor: not-allowed; }
+.ls-done-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+.ls-nav {
+  max-width: 720px; margin: 0 auto 4rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: 0.85rem;
+}
+.ls-nav a { max-width: 48%; }
+
+/* --- 確認問題 --- */
+.qz {
+  border: 2px solid var(--border); border-radius: 10px;
+  background: var(--surface); padding: 1.25rem; margin: 2rem 0;
+}
+.qz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem; }
+.qz-text { font-weight: 700; margin: 0 0 0.7rem; }
+.qz-num {
+  display: inline-block; margin-right: 0.5rem;
+  font-family: var(--font-display); color: var(--accent-text);
+}
+.qz-opts { display: grid; gap: 0.45rem; }
+.qz-opt {
+  font: inherit; text-align: left;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--fg); cursor: pointer;
+}
+.qz-opt:hover:not(:disabled) { border-color: var(--accent); }
+.qz-opt:disabled { cursor: default; }
+.qz-opt.is-correct { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.qz-opt.is-wrong { opacity: 0.55; text-decoration: line-through; }
+.qz-explain {
+  margin: 0.6rem 0 0; padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 0.88rem; line-height: 1.8;
+}
+.qz-score {
+  margin: 1.5rem 0 0; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center; font-family: var(--font-display); font-weight: 700;
+}
+.qz-actions { margin: 0.7rem 0 0; text-align: center; }
+.qz-retry {
+  font: inherit; font-size: 0.8rem;
+  background: none; border: none; padding: 0;
+  color: var(--muted); text-decoration: underline; cursor: pointer;
+}
+.qz-retry:hover { color: var(--accent-text); }
+
+figure.diagram { margin: 2rem 0; }
+figure.diagram svg { width: 100%; height: auto; display: block; }
+figure.diagram figcaption {
+  margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); text-align: center;
+}
+
+.policy-page { max-width: 720px; margin: 0 auto; padding: 2rem 0 4rem; }
+.policy-page h1 { margin-bottom: 1.5rem; }
+.policy-page h2 { margin-top: 2.2rem; font-size: 1.15rem; }
+.policy-page p, .policy-page li { color: var(--muted); line-height: 1.9; }
+
+.site-footer .footer-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg);
+}
+
+.sample {
+  margin: 1.4rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.sample-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 0.4rem 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.sample pre {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0;
+  font-size: 0.94rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sample pre code { padding: 0; font-family: inherit; font-size: inherit; }
+.sample-code pre code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9rem; }
+.sample-answer { border-left: 4px solid var(--edu); }
+.sample-answer .sample-head { color: var(--edu); background: var(--edu-soft); }
+.sample-answer pre { background: var(--surface); }
+.copy-btn {
+  appearance: none;
+  min-width: 6.4rem;
+  min-height: 2.2rem;
+  padding: 0 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--edu);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--edu); }
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; margin: 0; font-size: 0.82rem; color: var(--muted); }
+.crumbs a { padding: 0.4rem 0; color: var(--muted); text-decoration: none; }
+.crumbs a:hover, .crumbs a:focus-visible { color: var(--edu); text-decoration: underline; }
+
+.point {
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.25rem 1rem;
+  background: var(--edu-soft);
+  border-radius: var(--r);
+}
+.point-head { margin: 0 0 0.5rem; font-size: 0.92rem; font-weight: 700; color: var(--edu); }
+.point ul { margin: 0; padding-left: 1.2rem; }
+.point li { margin: 0 0 0.4rem; line-height: 1.8; }
+.point li:last-child { margin-bottom: 0; }
+
+.toc { margin: 2rem 0 0; padding: 0.35rem 1.25rem; border: 1px solid var(--border); border-radius: var(--r); }
+.toc summary { padding: 0.6rem 0; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+.toc ol { margin: 0 0 0.6rem; padding-left: 1.5rem; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: 0.4rem 0; line-height: 1.6; font-size: 0.95rem; color: var(--fg); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--edu); text-decoration: underline; }
+article h2 { scroll-margin-top: 5.5rem; }
+
+/* 横にはみ出す表は、続きがある側にだけ影を出す */
+.table-wrap {
+  background:
+    linear-gradient(90deg, var(--bg) 40%, transparent) 0 0 / 32px 100% no-repeat local,
+    linear-gradient(270deg, var(--bg) 40%, transparent) 100% 0 / 32px 100% no-repeat local,
+    linear-gradient(90deg, rgba(90, 100, 120, 0.32), transparent) 0 0 / 12px 100% no-repeat scroll,
+    linear-gradient(270deg, rgba(90, 100, 120, 0.32), transparent) 100% 0 / 12px 100% no-repeat scroll;
+}
+@media (max-width: 560px) {
+  .table-wrap table { font-size: 0.86rem; }
+  .table-wrap th, .table-wrap td { padding: 0.55rem 0.65rem; }
+  .table-wrap th { white-space: normal; }
+  .table-wrap td { min-width: 6.4em; }
+}
+
+.official-link { margin: 1.4rem 0; }
+.official-link a { font-weight: 700; }
+.official-link a::after { content: "\2197"; margin-left: 0.25em; font-size: 0.85em; }
+
+.related {
+  margin: 3.5rem auto 0;
+  max-width: var(--measure);
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+.related h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.1rem; color: var(--fg); }
+.related h2::before { content: none; }
+.related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.related li { margin: 0; }
+.related-pic { flex: 0 0 7.2rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; }
+.related-pic > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.related a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  text-decoration: none;
+  color: inherit;
+}
+.related a:hover { border-color: var(--edu); }
+.related .related-title { font-weight: 700; line-height: 1.55; }
+
+.play, .grow, .cd { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: clamp(1.1rem, 4vw, 1.8rem); }
+.play { margin: 2rem 0; overflow: hidden; }
+.play-title { margin: 0; font-weight: 800; font-size: 1.05rem; }
+.play-lead { margin: 0.2rem 0 1rem; color: var(--muted); font-size: 0.9rem; }
+.play-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.play-tab { font: inherit; font-size: 0.84rem; min-height: 40px; padding: 0.4rem 0.85rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.play-tab[aria-pressed="true"] { background: var(--edu); border-color: var(--edu); color: var(--edu-fg); font-weight: 700; }
+.play-foot { margin: 1rem 0 0; color: var(--muted); font-size: 0.8rem; }
+.play-again { font: inherit; font-size: 0.84rem; min-height: 40px; padding: 0.3rem 0.2rem; border: 0; background: none; color: var(--edu); text-decoration: underline; cursor: pointer; }
+.nw-line { min-height: 3.6rem; margin: 1.2rem 0; padding: 0.9rem 1rem; border-radius: 10px; background: var(--surface-2); font-size: 1.12rem; font-weight: 700; line-height: 1.8; }
+.nw-word { display: inline-block; color: var(--edu); }
+.nw-word.is-given { color: var(--fg); }
+.nw-opts { display: grid; gap: 0.5rem; }
+.nw-opt { position: relative; display: flex; justify-content: space-between; gap: 1rem; overflow: hidden; isolation: isolate; font: inherit; text-align: left; min-height: 46px; padding: 0.55rem 0.95rem; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.nw-opt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--edu-soft); transform: scaleX(var(--w)); transform-origin: 0 50%; }
+.nw-opt:hover { border-color: var(--edu); }
+.nw-label { font-weight: 700; }
+.nw-pct { color: var(--muted); font-variant-numeric: tabular-nums; }
+.nw-note, .st-reason { margin: 0 0 0.8rem; padding: 0.75rem 1rem; border-left: 4px solid var(--edu); background: var(--edu-soft); font-size: 0.92rem; }
+.st-stage { display: grid; place-items: center; padding: 0.4rem 0 1rem; }
+.st-card { display: grid; align-content: center; gap: 0.5rem; width: min(100%, 24rem); min-height: 9.5rem; padding: 1.2rem; border: 2px solid var(--border); border-radius: 14px; background: var(--bg); box-shadow: var(--shadow); text-align: center; font-weight: 700; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.st-card.is-end { cursor: default; border-color: var(--edu); }
+.st-card.to-ok { border-color: var(--edu); }
+.st-card.to-no { border-color: var(--accent); }
+.st-count { color: var(--muted); font-size: 0.8rem; }
+.st-btns { display: flex; justify-content: center; gap: 0.7rem; }
+.st-btn { flex: 1; max-width: 12rem; min-height: 48px; font: inherit; font-weight: 700; font-size: 0.92rem; border: 2px solid var(--edu); border-radius: 999px; background: var(--surface); color: var(--edu); cursor: pointer; }
+.st-ok, .cd-know { background: var(--edu); color: var(--edu-fg); }
+.st-reason { margin: 1rem 0 0; }
+.st-reason.is-wrong { border-color: var(--accent); background: var(--accent-soft); }
+.grow { margin-top: clamp(2rem, 5vw, 3.2rem); }
+.grow h2 { margin: 0; font-size: clamp(1.25rem, 3.2vw, 1.7rem); border: 0; padding: 0; }
+.grow-lead { margin: 0.4rem 0 1.1rem; color: var(--muted); }
+.grow-btns { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.grow-btn { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 46px; padding: 0.45rem 1.05rem; font: inherit; font-weight: 700; border: 2px solid var(--edu); border-radius: 999px; background: var(--surface); color: var(--edu); cursor: pointer; }
+.grow-btn[aria-pressed="true"] { background: var(--edu); color: var(--edu-fg); }
+.grow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.1rem; }
+.grow-box { min-height: 12.5rem; padding: 1rem 1.15rem; border-radius: 12px; background: var(--surface-2); }
+.grow-ans { background: var(--edu-soft); }
+.grow-box p { margin: 0 0 0.45rem; }
+.grow-head { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+.grow-base { font-weight: 700; }
+.grow-add { padding-left: 0.7rem; border-left: 3px solid var(--edu); }
+.grow-out.is-form span { display: block; margin-bottom: 0.45rem; }
+.grow-out .is-new { font-weight: 700; }
+.grow-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin: 1.1rem 0 0; color: var(--muted); font-size: 0.82rem; }
+.cards-page { max-width: 760px; }
+.cd-bar { height: 8px; margin-top: 1.1rem; overflow: hidden; border-radius: 99px; background: var(--surface-2); }
+.cd-bar span { display: block; height: 100%; background: var(--edu); transform: scaleX(0); transform-origin: 0 50%; }
+.cd-count { margin: 0.4rem 0 1rem; color: var(--muted); font-size: 0.84rem; }
+.cd-card { display: block; width: 100%; height: 15rem; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; perspective: 1200px; cursor: pointer; }
+.cd-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.cd-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 0.6rem; padding: 1.2rem; border: 2px solid var(--edu); border-radius: 16px; background: var(--surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center; }
+.cd-back { background: var(--edu-soft); transform: rotateY(180deg); }
+.cd-card.is-open .cd-in { transform: rotateY(180deg); }
+.cd-term { font-size: clamp(1.3rem, 5vw, 1.9rem); font-weight: 900; line-height: 1.4; }
+.cd-face small { color: var(--muted); }
+.cd-desc { line-height: 1.8; }
+.cd .st-btns { margin-top: 1rem; }
+.cd-all { margin-top: 3rem; }
+.cd-all dl { margin: 0 0 1.5rem; }
+.cd-all dl > div { padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+.cd-all dt { font-weight: 800; }
+.cd-all dd { margin: 0.15rem 0 0; color: var(--muted); }
+.cards-promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1.1rem 1.4rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.cards-promo p { margin: 0; }
+.cards-promo strong { display: block; font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .grow-grid { grid-template-columns: 1fr; }
+  .grow-box { min-height: 0; }
+  .grow-ans { min-height: 11rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nw-opt { transition: border-color 0.2s ease, scale 0.25s ease; }
+  .nw-opt::before { animation: pl-grow 0.7s calc(var(--i) * 0.08s) cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  @keyframes pl-grow { from { transform: scaleX(0); } }
+  .nw-note, .st-reason, .qz-explain:not([hidden]) { animation: pl-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes pl-in { from { opacity: 0; transform: translateY(8px); } }
+  .st-card { transition: border-color 0.2s ease; }
+  .play-tab, .st-btn, .grow-btn { transition: background-color 0.25s ease, color 0.25s ease, scale 0.25s ease; }
+  :is(.play-tab, .st-btn, .grow-btn, .nw-opt, .cs-item a, .ls-done-btn):active { scale: 0.97; }
+  .cd-in { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .cd-card.is-jump .cd-in { transition: none; }
+  .cd-bar span { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  /* 確認問題: 正解は軽く弾み、不正解は小さく首を振る */
+  .qz-opt.is-correct { animation: pl-right 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .qz-opt.is-wrong { animation: pl-wrong 0.38s ease; }
+  @keyframes pl-right { 35% { scale: 1.025; } }
+  @keyframes pl-wrong { 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+  .qz-score:not([hidden]) { animation: pl-in 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  /* 講座の目次: 進み具合が伸び、終えた回に印がつく */
+  .cs-bar-fill { transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+  .cs-item a { transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, scale 0.25s ease; }
+  .cs-item a:hover { translate: 6px 0; }
+  .cs-item.is-done .cs-n { animation: pl-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  @keyframes pl-pop { from { scale: 0.4; } 60% { scale: 1.12; } }
+  .ls-done-btn { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, scale 0.25s ease; }
+  .ls-done-btn.is-done { animation: pl-right 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ez: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* ページの切り替わり。ヘッダーは残し、中身だけを静かに入れ替える */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: mo-out 0.16s ease both; }
+  ::view-transition-new(root) { animation: mo-in 0.36s var(--ez) both; }
+  @keyframes mo-out { to { opacity: 0; } }
+  @keyframes mo-in { from { opacity: 0; translate: 0 10px; } }
+
+  /* カード: 指した場所へわずかに傾き、光がついてくる */
+  :is(.article-card, .learning-course-card, .path-card, .principle) {
+    position: relative;
+    transform: perspective(1000px) rotateX(calc(var(--py, 0) * -2.6deg)) rotateY(calc(var(--px, 0) * 3.2deg)) translateY(var(--lift, 0));
+    transition: transform 0.5s var(--ez), scale 0.3s var(--ez), box-shadow 0.4s var(--ez), border-color 0.25s ease;
+  }
+  .is-live:is(:is(.article-card, .learning-course-card, .path-card, .principle)) { --lift: -4px; transition-duration: 0.18s, 0.3s, 0.4s, 0.25s; }
+  :is(.article-card, .learning-course-card, .path-card, .principle)::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    border-radius: inherit; opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, var(--accent, #1a5ce5)) 13%, transparent), transparent 72%);
+  }
+  .is-live:is(:is(.article-card, .learning-course-card, .path-card, .principle))::after { opacity: 1; }
+
+  .learning-course-card { --glow: var(--edu); }
+
+  /* 記事の絵: 枠の中で、絵だけが少し奥で動く */
+  .eyecatch-img { scale: 1.06; transition: translate 0.7s var(--ez), scale 0.7s var(--ez); translate: calc(var(--px, 0) * -1.6%) calc(var(--py, 0) * -1.6%); }
+  .is-live .eyecatch-img { scale: 1.09; }
+
+  /* 記事の絵柄: 図形ごとに動く量を変え、奥行きを出す */
+  .eyecatch-svg > * { transition: translate 0.6s var(--ez); }
+  .eyecatch-svg > :nth-child(3n+2) { translate: calc(var(--px, 0) * -7px) calc(var(--py, 0) * -4px); }
+  .eyecatch-svg > :nth-child(3n+3) { translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 7px); }
+  .eyecatch-svg > :nth-child(3n+4) { translate: calc(var(--px, 0) * 20px) calc(var(--py, 0) * 11px); }
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .eyecatch-svg > :nth-child(n+2) { animation: mo-depth linear both; animation-timeline: view(); }
+      .eyecatch-svg > :nth-child(3n+2) { --d: 7px; }
+      .eyecatch-svg > :nth-child(3n+3) { --d: -14px; }
+      .eyecatch-svg > :nth-child(3n+4) { --d: 22px; }
+    }
+  }
+  @keyframes mo-depth { from { translate: var(--d) 0; } to { translate: calc(var(--d) * -1) 0; } }
+
+  /* ボタン: 押した瞬間に沈み、離すと戻る */
+  :is(.aff-btn, .hero-btn, .learning-button, .button, .pager-btn, .pager-num, .menu-toggle, .sd-opt, .qz-opt, .path-cta > a, .chip-tag, .nav-cat) {
+    translate: var(--tx, 0) var(--ty, 0);
+    transition: transform 0.4s var(--ez), translate 0.35s var(--ez), scale 0.35s var(--ez), box-shadow 0.4s var(--ez), background-size 0.45s var(--ez), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, filter 0.25s ease;
+  }
+  :is(:is(.aff-btn, .hero-btn, .learning-button, .button, .pager-btn, .pager-num, .menu-toggle, .sd-opt, .qz-opt, .path-cta > a, .chip-tag, .nav-cat), .related a, .tool-card-link, .route-card, .journey-steps a, .site-menu-link, .answer-option):active { scale: 0.975; transition-duration: 0.09s; }
+  :is(:is(.article-card, .learning-course-card, .path-card, .principle)):has(> a:active) { scale: 0.985; }
+  .aff-btn::after { transition: transform 0.4s var(--ez); }
+  .aff-btn:hover::after { transform: translateX(6px); }
+
+  /* 枠だけのボタン: 色が左から満ちる */
+  :is(.hero-btn, .path-cta > a) {
+    background-image: linear-gradient(var(--fill, var(--accent)), var(--fill, var(--accent)));
+    background-repeat: no-repeat; background-size: 0% 100%;
+  }
+  .hero-band .hero-btn { --fill: #fff; }
+  .path-cta > a { --fill: var(--edu); }
+  :is(.hero-btn, .path-cta > a):is(:hover, :focus-visible) { background-color: transparent; background-size: 100% 100%; }
+
+  /* 一覧・導線 */
+  .related a, .route-card, .journey-steps a, .tool-card-link, .answer-option, .site-menu-link {
+    transition: transform 0.45s var(--ez), translate 0.45s var(--ez), scale 0.35s var(--ez), box-shadow 0.45s var(--ez), background 0.3s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .route-card:is(:hover, :focus-visible) { translate: 0 -4px; }
+  .related a:is(:hover, :focus-visible) { transform: translateX(6px); }
+  .journey-steps a > * { transition: translate 0.45s var(--ez); }
+  .journey-steps a:is(:hover, :focus-visible) > :not(.journey-no) { translate: 0 -5px; }
+  .tool-card-go { transition: translate 0.45s var(--ez); }
+  .tool-card-link:is(:hover, :focus-visible) .tool-card-go { translate: 6px 0; }
+  .site-menu-link:is(:hover, :focus-visible) { transform: translateX(3px); }
+  .brand-mark { transition: rotate 0.7s var(--ez), scale 0.7s var(--ez); }
+  .brand:is(:hover, :focus-visible) .brand-mark { rotate: 90deg; scale: 1.08; }
+  tbody tr { transition: background-color 0.25s ease; }
+  tbody tr:hover { background-color: color-mix(in srgb, var(--accent, #1a5ce5) 6%, transparent); }
+
+  /* メニュー: 開くと項目が順に出る */
+  .site-menu { transition: opacity 0.2s ease, transform 0.35s var(--ez), visibility 0.2s ease; transform-origin: 100% 0; }
+  .site-menu:not(.is-open) { transform: translateY(-0.4rem) scale(0.98); }
+  .site-menu.is-open .site-menu-link { animation: mo-item 0.42s var(--ez) backwards; }
+  .site-menu.is-open .site-menu-link:nth-child(2) { animation-delay: 0.04s; }
+  .site-menu.is-open .site-menu-link:nth-child(3) { animation-delay: 0.08s; }
+  .site-menu.is-open .site-menu-link:nth-child(n+4) { animation-delay: 0.12s; }
+  @keyframes mo-item { from { opacity: 0; translate: 0 8px; } }
+
+  /* 診断: 質問と結果が切り替わるとき */
+  .sd-step, .sd-card { animation: mo-item 0.5s var(--ez) backwards; }
+  .sd-card:nth-of-type(n+2) { animation-delay: 0.08s; }
+
+  .result-panel, #article-grid-search .article-card { animation: mo-item 0.5s var(--ez) backwards; }
+  #article-grid-search .article-card:nth-child(2) { animation-delay: 0.05s; }
+  #article-grid-search .article-card:nth-child(n+3) { animation-delay: 0.1s; }
+  .answer-option input:checked + span { animation: mo-pick 0.4s var(--ez); }
+  @keyframes mo-pick { 0% { scale: 0.96; } }
+
+  /* 最初の表示: 見出しから順に立ち上がる */
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > * { animation: mo-rise 0.8s var(--ez) backwards; }
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > :nth-child(2) { animation-delay: 0.06s; }
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > :nth-child(3) { animation-delay: 0.12s; }
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > :nth-child(n+4) { animation-delay: 0.18s; }
+  .learning-hero > .learning-course-card { animation: mo-rise 0.9s 0.2s var(--ez) backwards; }
+  @keyframes mo-rise { from { opacity: 0; translate: 0 26px; } }
+  .eyecatch-hero > * { animation: mo-settle 1.3s var(--ez) backwards; }
+  @keyframes mo-settle { from { scale: 1.2; } }
+
+  /* 記事カードの絵が、開いた記事の絵へそのまま広がる */
+  .eyecatch-hero { view-transition-name: thumb; }
+  ::view-transition-group(thumb) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  ::view-transition-old(thumb), ::view-transition-new(thumb) { height: 100%; object-fit: cover; }
+
+  /* 下へ読むときはヘッダーをしまい、戻るとすぐ出す */
+  .site-header { transition: translate 0.45s var(--ez); }
+  .site-header.mo-up { translate: 0 -101%; }
+
+  /* トップの色面は、スクロールすると奥へ沈む */
+  @supports (animation-timeline: view()) {
+    .hero-band > .hero { animation: mo-sink linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes mo-sink { to { opacity: 0.25; translate: 0 90px; } }
+  }
+
+  /* 本文: 太字に薄いマーカー、リンクは触ると色が流れる */
+  article :is(p, li) strong {
+    background: linear-gradient(transparent 66%, color-mix(in srgb, var(--accent, #1a5ce5) 17%, transparent) 66%) no-repeat 0 0 / 100% 100%;
+  }
+  :is(article p, article li, .sources) a:not([class]) {
+    background: linear-gradient(color-mix(in srgb, var(--accent, #1a5ce5) 13%, transparent) 0 0) no-repeat 0 0 / 0% 100%;
+    transition: background-size 0.45s var(--ez), color 0.25s ease;
+  }
+  :is(article p, article li, .sources) a:not([class]):is(:hover, :focus-visible) { background-size: 100% 100%; }
+
+  .nav-cat { position: relative; }
+  .nav-cat::after {
+    content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0; height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: 100% 50%; transition: transform 0.45s var(--ez);
+  }
+  .nav-cat:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+  /* スクロールで現れる要素(画面より下にあるものだけ、JSが付ける) */
+  .mo-wait { opacity: 0; }
+
+  /* 記事の読み進み */
+  .mo-progress {
+    position: fixed; inset: 0 0 auto; height: 3px; z-index: 40; pointer-events: none;
+    background: var(--accent, #1a5ce5); transform: scaleX(var(--p, 0)); transform-origin: 0 50%;
+  }
+
+  /* トップの立体図 */
+  .hero-band { position: relative; overflow: hidden; }
+  .hero-band > .hero { position: relative; z-index: 1; }
+  .mo-space {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 54%, #000 76%);
+    mask-image: linear-gradient(90deg, transparent 54%, #000 76%);
+  }
+  .learning-hero { position: relative; overflow: hidden; }
+  .learning-hero > :not(.mo-space) { position: relative; z-index: 1; }
+  .learning-hero > .mo-space { -webkit-mask-image: linear-gradient(135deg, transparent 58%, #000 74%); mask-image: linear-gradient(135deg, transparent 58%, #000 74%); }
+  @media (max-width: 760px) {
+    .learning-hero > .mo-space { display: none; }
+    .hero-band > .mo-space { opacity: 0.42; -webkit-mask-image: linear-gradient(200deg, #000, transparent 72%); mask-image: linear-gradient(200deg, #000, transparent 72%); }
+  }
+
+  /* Shoppingの方眼も、同じように奥で動く */
+  .hero::before { transition: background-position 0.7s var(--ez); background-position: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 10px); }
+}
+@media print { .mo-wait { opacity: 1 !important; } .mo-progress, .mo-space { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/learning/">
+      <img class="brand-mark" src="/learning/static/favicon.svg" alt="" width="25" height="25">
+      <span class="brand-text">ペトリコール・ラーニング</span>
+    </a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-label="メニュー" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-toggle-label">メニュー</span>
+      <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" aria-label="サイトメニュー">
+      <div class="site-menu-header"><span>サイトメニュー</span><span>Petrichor</span></div>
+      <div class="site-menu-nav">
+        <a class="site-menu-link" href="/shopping/"><span>Shopping</span><small>買い物ガイド</small></a>
+        <a class="site-menu-link" href="/"><span>AI解説</span><small>AIの使い方</small></a>
+        <a class="site-menu-link is-current" href="/learning/" aria-current="page"><span>Learning</span><small>無料講座</small></a>
+      </div>
+      <div class="site-menu-divider"></div>
+      <div class="site-menu-nav">
+        <a class="site-menu-link" href="/learning/#articles"><span>記事一覧</span><small>独学・スクール・資格</small></a>
+        <a class="site-menu-link" href="/learning/course/"><span>無料講座</span><small>1回7分くらい</small></a>
+        <a class="site-menu-link" href="/learning/cards/"><span>AI用語カード</span><small>32語</small></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+  <article class="lesson">
+    <p class="ls-crumb"><a href="/learning/course/">第2章　指示の型を身につける</a></p>
+    <h1>指示の基本の型をつくる</h1>
+    <p class="ls-meta">第5回 / 全10回　約8分</p>
+    <p>第1章で「AIは次に来そうな言葉を選んでいる」と確認しました。ここから、<strong>指示の書き方が効く理由</strong>が導けます。</p>
+<h2 id="sec-1">なぜ指示を変えると答えが変わるのか</h2>
+<p>よくある誤解から外しておきます。</p>
+<blockquote><p>❌ 具体的に書くと、AIが本気を出す<br>⭕ 具体的に書くと、<strong>次の語を選ぶ手がかりが増える</strong></p></blockquote>
+<p>AIの能力は変わりません。変わるのは<strong>選択肢の絞られ方</strong>です。「メールを書いて」だけでは、世の中のあらゆるメールが候補になります。だから最大公約数的な、当たり障りのない文章が出てきます。</p>
+<p><strong>曖昧な指示に無難な答えが返るのは、AIの手抜きではなく、当然の帰結です。</strong></p>
+<figure class="diagram"><svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>指示の具体性と出力の幅</title>
+  <text x="120" y="26" text-anchor="middle" font-size="13" fill="var(--muted)">「メールを書いて」</text>
+  <polygon points="120,40 40,140 200,140" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+  <text x="120" y="162" text-anchor="middle" font-size="12" fill="var(--muted)">候補が広すぎる</text>
+  <text x="120" y="180" text-anchor="middle" font-size="12" fill="var(--muted)">→ 無難な答え</text>
+
+  <text x="320" y="26" text-anchor="middle" font-size="13" fill="var(--muted)">＋ 目的・相手</text>
+  <polygon points="320,40 270,140 370,140" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="320" y="162" text-anchor="middle" font-size="12" fill="var(--muted)">絞られてきた</text>
+
+  <text x="520" y="26" text-anchor="middle" font-size="13" fill="var(--accent)">＋ 条件・形式</text>
+  <polygon points="520,40 495,140 545,140" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="520" y="162" text-anchor="middle" font-size="12" fill="var(--muted)">狙いに近づく</text>
+</svg><figcaption>手がかりが増えるほど、出力の幅が絞られる</figcaption></figure>
+<h2 id="sec-2">4つの型</h2>
+<p>埋める要素は4つです。これだけ覚えれば十分で、細かいテクニックはすべてこの応用です。</p>
+<div class="table-wrap"><table><thead><tr><th>要素</th><th>何を書くか</th><th>抜けたときに起きること</th></tr></thead><tbody><tr><td><strong>目的</strong></td><td>何のために使うのか</td><td>見当違いの方向に書かれる</td></tr><tr><td><strong>相手</strong></td><td>誰が読むのか</td><td>難易度と丁寧さがずれる</td></tr><tr><td><strong>条件</strong></td><td>守ってほしいこと</td><td>触れてほしくない話が混ざる</td></tr><tr><td><strong>形式</strong></td><td>どんな形で出すか</td><td>長さや構成が毎回変わる</td></tr></tbody></table></div>
+<p><strong>「相手」が効く理由</strong>を補足しておきます。読む人が変わると、使ってよい専門用語も、説明の丁寧さも変わります。「中学生に説明するつもりで」と一言足すだけで文章が変わるのは、この項目が強く効いているからです。</p>
+<h2 id="sec-3">悪い指示と良い指示</h2>
+<div class="table-wrap"><table><thead><tr><th>場面</th><th>悪い指示</th><th>良い指示</th></tr></thead><tbody><tr><td>要約</td><td>これ要約して</td><td>会議に出ていない上司が判断できるよう、決定事項と保留事項を分けて要約して</td></tr><tr><td>メール</td><td>メール書いて</td><td>取引先へ納期変更のお詫び。代替案を必ず添え、件名と本文に分けて250字程度で</td></tr><tr><td>言い換え</td><td>わかりやすくして</td><td>専門知識のない人向けに。専門用語を使うときは短い説明を添えて</td></tr><tr><td>相談</td><td>どうすればいい？</td><td>現状はこう。制約はこう。取れる選択肢を3つ、それぞれの欠点つきで</td></tr></tbody></table></div>
+<p><strong>共通しているのは、良い指示のほうが「AIが推測しなければならない部分」を減らしている</strong>という点です。</p>
+<h2 id="sec-4">実際に組み立ててみる</h2>
+<p>読むだけでは身につかないので、この場で作れるようにしました。4つの欄を埋めると、そのまま貼り付けられる指示文になります。</p>
+<p><strong>まず「例を入れる」を押して、どう変わるかを見てください。</strong></p>
+
+<div class="pb" id="pb">
+  <div class="pb-head">
+    <strong>プロンプト組み立てツール</strong>
+    <span class="pb-note">入力はこのページの中だけで処理され、どこにも送信されません</span>
+  </div>
+
+  <div class="pb-presets">
+    <span class="pb-presets-label">例を入れる：</span>
+    <button type="button" class="pb-preset" data-i="0">メールの返信</button>
+    <button type="button" class="pb-preset" data-i="1">長文の要約</button>
+    <button type="button" class="pb-preset" data-i="2">企画のたたき台</button>
+  </div>
+
+  <div class="pb-grid">
+    
+      <label class="pb-field">
+        <span class="pb-label">目的 — 何のために使うか</span>
+        <textarea id="pb-purpose" rows="2" placeholder="例: 取引先へ納期変更のお詫びを送る"></textarea>
+      </label>
+    
+      <label class="pb-field">
+        <span class="pb-label">相手 — 誰が読むか</span>
+        <textarea id="pb-reader" rows="2" placeholder="例: 取引先の担当者(面識あり)"></textarea>
+      </label>
+    
+      <label class="pb-field">
+        <span class="pb-label">条件 — 守ってほしいこと</span>
+        <textarea id="pb-cond" rows="2" placeholder="例: 丁寧すぎない敬語。代替案を添える"></textarea>
+      </label>
+    
+      <label class="pb-field">
+        <span class="pb-label">形式 — どんな形で出すか</span>
+        <textarea id="pb-form" rows="2" placeholder="例: 件名と本文に分ける。250字程度"></textarea>
+      </label>
+  </div>
+
+  <div class="pb-out-head">
+    <span>できあがったプロンプト</span>
+    <button type="button" class="pb-copy" id="pb-copy">コピー</button>
+  </div>
+  <pre class="pb-out" id="pb-out"></pre>
+</div>
+<script>
+(function () {
+  var presets = [{"label":"メールの返信","purpose":"取引先へ納期変更のお詫びと新しい日程の連絡をする","reader":"取引先の担当者(面識あり)","cond":"丁寧すぎない敬語。言い訳を並べない。代替案を必ず添える","form":"件名と本文に分ける。本文は250字程度"},{"label":"長文の要約","purpose":"会議の議事録から、参加していない人が判断できる形に要約する","reader":"会議に出ていない上司","cond":"決まったことと保留のことを分ける。発言者名は残す","form":"箇条書き。先に結論、次に保留事項"},{"label":"企画のたたき台","purpose":"新サービスの告知に使うSNS投稿の案を出す","reader":"既存顧客","cond":"誇大な表現を使わない。値引きを前面に出さない","form":"3案。それぞれ120字以内"}];
+  var ids = ["purpose", "reader", "cond", "form"];
+  var el = {};
+  ids.forEach(function (k) { el[k] = document.getElementById("pb-" + k); });
+  var out = document.getElementById("pb-out");
+  var copy = document.getElementById("pb-copy");
+
+  function line(prefix, v) { return v.trim() ? prefix + v.trim() + "\n" : ""; }
+
+  function build() {
+    var s = "";
+    s += line("【目的】", el.purpose.value);
+    s += line("【読む人】", el.reader.value);
+    s += line("【条件】", el.cond.value);
+    s += line("【出力の形式】", el.form.value);
+    if (!s) {
+      out.textContent = "上の4つを埋めると、ここにプロンプトが組み上がります。すべて埋める必要はありません。";
+      out.classList.add("is-empty");
+      return;
+    }
+    out.classList.remove("is-empty");
+    out.textContent =
+      "以下の条件で作成してください。\n\n" + s +
+      "\n分からない点があれば、書き始める前に質問してください。";
+  }
+
+  ids.forEach(function (k) { el[k].addEventListener("input", build); });
+
+  document.querySelectorAll(".pb-preset").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = presets[Number(b.dataset.i)];
+      el.purpose.value = p.purpose;
+      el.reader.value = p.reader;
+      el.cond.value = p.cond;
+      el.form.value = p.form;
+      build();
+    });
+  });
+
+  copy.addEventListener("click", function () {
+    if (out.classList.contains("is-empty")) return;
+    navigator.clipboard.writeText(out.textContent).then(function () {
+      copy.textContent = "コピーしました";
+      setTimeout(function () { copy.textContent = "コピー"; }, 1600);
+    }).catch(function () {
+      copy.textContent = "コピーできませんでした";
+      setTimeout(function () { copy.textContent = "コピー"; }, 1600);
+    });
+  });
+
+  build();
+})();
+</script>
+<p>全部埋める必要はありません。埋めた項目だけが反映されます。</p>
+<h2 id="sec-5">覚えておくと楽になること</h2>
+<p><strong>一度で完成させようとしない</strong></p>
+<p>良い指示を書いても、一発で理想の答えが出ることは稀です。<strong>返ってきたものに対して「もっと短く」「その部分を詳しく」と足していくほうが速い。</strong> 最初から完璧な指示を考える時間のほうがもったいないです。</p>
+<p><strong>うまくいった指示は保存する</strong></p>
+<p>同じ種類の仕事は繰り返し発生します。うまくいった指示文をメモしておき、次回は中身だけ差し替える。これだけで毎回考える手間がなくなります。</p>
+<p>次回は、この型が効かない場面と、そこでの対処を扱います。</p>
+<h2 id="sec-6">確認問題</h2>
+
+<div class="qz" data-total="3">
+  <ol class="qz-list">
+    <li class="qz-q">
+      <p class="qz-text"><span class="qz-num">Q1</span>具体的な指示を書くと回答の質が上がる理由として、正しいものはどれですか。</p>
+      <div class="qz-opts">
+        <button type="button" class="qz-opt" data-q="0" data-o="0" data-correct="0">AIが本気で処理するようになるから</button>
+        <button type="button" class="qz-opt" data-q="0" data-o="1" data-correct="1">次の語を選ぶ手がかりが増え、候補が絞られるから</button>
+        <button type="button" class="qz-opt" data-q="0" data-o="2" data-correct="0">具体的な指示は優先的に処理されるから</button>
+        <button type="button" class="qz-opt" data-q="0" data-o="3" data-correct="0">曖昧な指示はエラーになるから</button>
+      </div>
+      <p class="qz-explain" data-q="0" hidden></p>
+    </li>
+    <li class="qz-q">
+      <p class="qz-text"><span class="qz-num">Q2</span>指示に「相手（誰が読むか）」を書くと、特に何が変わりますか。</p>
+      <div class="qz-opts">
+        <button type="button" class="qz-opt" data-q="1" data-o="0" data-correct="0">回答が返ってくる速度</button>
+        <button type="button" class="qz-opt" data-q="1" data-o="1" data-correct="1">使われる専門用語の量と、説明の丁寧さ</button>
+        <button type="button" class="qz-opt" data-q="1" data-o="2" data-correct="0">回答の文字数の上限</button>
+        <button type="button" class="qz-opt" data-q="1" data-o="3" data-correct="0">AIが参照する情報源</button>
+      </div>
+      <p class="qz-explain" data-q="1" hidden></p>
+    </li>
+    <li class="qz-q">
+      <p class="qz-text"><span class="qz-num">Q3</span>良い指示を書いたのに、返ってきた答えが理想と少し違いました。最も効率的な対応はどれですか。</p>
+      <div class="qz-opts">
+        <button type="button" class="qz-opt" data-q="2" data-o="0" data-correct="0">指示を一から作り直す</button>
+        <button type="button" class="qz-opt" data-q="2" data-o="1" data-correct="1">返ってきた答えに対して「もっと短く」などと追加で指示する</button>
+        <button type="button" class="qz-opt" data-q="2" data-o="2" data-correct="0">諦めて自分で書く</button>
+        <button type="button" class="qz-opt" data-q="2" data-o="3" data-correct="0">同じ指示をもう一度送る</button>
+      </div>
+      <p class="qz-explain" data-q="2" hidden></p>
+    </li></ol>
+  <p class="qz-score" hidden></p>
+  <p class="qz-actions"><button type="button" class="qz-retry">もう一度解く</button></p>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var explains = ["AIの能力が変わるのではなく、選択の幅が狭まることで狙いに近い答えが出ます。","読む人が変わると適切な難易度と丁寧さが変わるため、この項目は強く効きます。","一度で完成させようとするより、返答を見ながら足していくほうが速く着地します。"];
+  var total = Number(root.dataset.total);
+  var answered = {};
+
+  root.querySelectorAll(".qz-opt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var qi = btn.dataset.q;
+      if (answered[qi]) return;
+      answered[qi] = true;
+
+      var correct = btn.dataset.correct === "1";
+      root.querySelectorAll('.qz-opt[data-q="' + qi + '"]').forEach(function (b) {
+        b.disabled = true;
+        if (b.dataset.correct === "1") b.classList.add("is-correct");
+      });
+      if (!correct) btn.classList.add("is-wrong");
+
+      var ex = root.querySelector('.qz-explain[data-q="' + qi + '"]');
+      ex.textContent =
+        (correct ? "正解です。" : "惜しい。正解は色の付いた選択肢です。") + explains[qi];
+      ex.hidden = false;
+
+      if (Object.keys(answered).length === total) {
+        var wrong = root.querySelectorAll(".qz-opt.is-wrong").length;
+        var hit = total - wrong;
+        var score = root.querySelector(".qz-score");
+        score.textContent = hit + " / " + total + " 問正解";
+        score.hidden = false;
+        // 全問正解のときだけ、この回を完了にできるようにする。
+        document.dispatchEvent(
+          new CustomEvent("quiz:done", { detail: { perfect: wrong === 0, hit: hit, total: total } })
+        );
+      }
+    });
+  });
+
+  var retry = root.querySelector(".qz-retry");
+  if (retry) {
+    retry.addEventListener("click", function () {
+      answered = {};
+      root.querySelectorAll(".qz-opt").forEach(function (b) {
+        b.disabled = false;
+        b.classList.remove("is-correct", "is-wrong");
+      });
+      root.querySelectorAll(".qz-explain").forEach(function (e) { e.hidden = true; });
+      root.querySelector(".qz-score").hidden = true;
+      document.dispatchEvent(new CustomEvent("quiz:reset"));
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+})();
+</script>
+
+    <div class="ls-done">
+      <button type="button" class="ls-done-btn" id="ls-done" disabled>この回を完了にする</button>
+      <p class="ls-done-note" id="ls-done-note">確認問題に全問正解すると、完了にできます</p>
+    </div>
+  </article>
+  
+  <nav class="ls-nav">
+    <a class="ls-prev" href="/learning/course/irete-yoi-jouhou/">← 入れてよい情報、入れてはいけない情報</a>
+    <a class="ls-next" href="/learning/course/kata-ga-kikanai-toki/">型が効かないときの直し方 →</a>
+  </nav>
+</main>
+<script>
+
+(function () {
+  var KEY = "pl-course-done";
+  window.plCourse = {
+    read: function () {
+      try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+    },
+    write: function (v) {
+      try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+    },
+  };
+})();
+
+(function () {
+  var SLUG = "shiji-no-kihon-kata";
+  var btn = document.getElementById("ls-done");
+  var note = document.getElementById("ls-done-note");
+
+  function paint() {
+    var done = window.plCourse.read();
+    if (done[SLUG]) {
+      btn.disabled = false;
+      btn.textContent = "完了ずみ（クリックで取り消す）";
+      btn.classList.add("is-done");
+      note.textContent = "進捗はこのブラウザにのみ保存されます";
+    } else {
+      btn.textContent = "この回を完了にする";
+      btn.classList.remove("is-done");
+      if (btn.disabled) note.textContent = "確認問題に全問正解すると、完了にできます";
+    }
+  }
+
+  // 全問正解したときだけ、完了ボタンを押せるようにする。
+  document.addEventListener("quiz:done", function (e) {
+    if (e.detail.perfect) {
+      btn.disabled = false;
+      note.textContent = "全問正解です。完了にできます";
+    } else {
+      btn.disabled = true;
+      note.textContent =
+        e.detail.hit + " / " + e.detail.total + " 問正解。全問正解すると完了にできます";
+    }
+  });
+
+  document.addEventListener("quiz:reset", function () {
+    var done = window.plCourse.read();
+    if (!done[SLUG]) {
+      btn.disabled = true;
+      note.textContent = "確認問題に全問正解すると、完了にできます";
+    }
+  });
+
+  btn.addEventListener("click", function () {
+    if (btn.disabled) return;
+    var done = window.plCourse.read();
+    if (done[SLUG]) { delete done[SLUG]; } else { done[SLUG] = true; }
+    window.plCourse.write(done);
+    paint();
+  });
+
+  paint();
+})();</script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav class="footer-ecosystem" aria-label="ペトリコール内のサービス">
+      <strong>Petrichor</strong>
+      <a href="/shopping/">Shopping</a>
+      <a href="/">AI解説</a>
+      <a href="/learning/" aria-current="page">Learning</a>
+    </nav>
+    
+    <p>本サイトの情報は正確性に努めていますが、内容を保証するものではありません。掲載の商品・サービスの詳細は必ず公式サイトでご確認ください。</p>
+    <p><a href="https://petrichot.com/learning/about/">運営者情報</a> ・ <a href="https://petrichot.com/learning/contact/">お問い合わせ</a> ・ <a href="https://petrichot.com/learning/privacy/">プライバシーポリシー</a></p>
+    <p>&copy; 2026 ペトリコール・ラーニング</p>
+  </div>
+</footer>
+<script>
+(() => {
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const menu = document.getElementById("site-menu");
+  if (!toggle || !menu) return;
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("is-open", open);
+  };
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+  });
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
+</script>
+<script>(function motionClient() {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const LIVE = ".article-card, .learning-course-card, .path-card, .principle, .eyecatch-hero, .hero";
+
+  // iOSで :active を効かせるための空の受け口
+  document.addEventListener("touchstart", () => {}, { passive: true });
+
+  // --- 触った場所をCSSへ渡す(後から追加されたカードにも効くよう、まとめて受ける) ---
+  const PULL = ".hero-btn, .learning-button, .button";
+  let live = null, last = null, queued = false, pulled = null;
+  // ボタンがわずかに指先へ寄る。広告リンクには触れない
+  const pull = (t, e) => {
+    let b = t && t.closest(PULL);
+    if (b && (b.closest(".rakuten-link-block") || /sponsored/.test(b.rel || ""))) b = null;
+    if (pulled && pulled !== b) { pulled.style.removeProperty("--tx"); pulled.style.removeProperty("--ty"); }
+    pulled = b;
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--tx", ((e.clientX - r.left - r.width / 2) * 0.09).toFixed(1) + "px");
+    b.style.setProperty("--ty", ((e.clientY - r.top - r.height / 2) * 0.16).toFixed(1) + "px");
+  };
+  const release = () => {
+    if (!live) return;
+    live.classList.remove("is-live");
+    live.style.setProperty("--px", 0);
+    live.style.setProperty("--py", 0);
+    live = null;
+  };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    last = e;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const el = last.target.closest ? last.target.closest(LIVE) : null;
+      pull(last.target.closest ? last.target : null, last);
+      if (el !== live) { release(); live = el; if (el) el.classList.add("is-live"); }
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const x = last.clientX - r.left, y = last.clientY - r.top;
+      el.style.setProperty("--mx", x + "px");
+      el.style.setProperty("--my", y + "px");
+      el.style.setProperty("--px", ((x / r.width) * 2 - 1).toFixed(3));
+      el.style.setProperty("--py", ((y / r.height) * 2 - 1).toFixed(3));
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { release(); pull(null); });
+
+  // --- 一覧の絵と記事の絵をつなぐ(対応ブラウザのみ。未対応なら普通に開く) ---
+  const link = (url, vt) => {
+    if (!url || !vt) return;
+    const path = new URL(url).pathname;
+    const a = [...document.querySelectorAll("a.card-link")].find((x) => x.pathname === path);
+    const pic = a && a.querySelector(".card-eyecatch");
+    if (!pic) return;
+    pic.style.viewTransitionName = "thumb";
+    const clear = () => { pic.style.viewTransitionName = ""; };
+    vt.finished.then(clear, clear);
+  };
+  addEventListener("pageswap", (e) => link(e.activation && e.activation.entry && e.activation.entry.url, e.viewTransition));
+  addEventListener("pagereveal", (e) => {
+    const from = window.navigation && navigation.activation && navigation.activation.from;
+    link(from && from.url, e.viewTransition);
+  });
+
+  // --- ヘッダーの出し入れ ---
+  const head = document.querySelector(".site-header");
+  if (head && getComputedStyle(head).position === "sticky") {
+    let y0 = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY, d = y - y0;
+      if (Math.abs(d) < 8) return;
+      y0 = y;
+      head.classList.toggle("mo-up", d > 0 && y > 320 && !head.querySelector(".is-open") && !head.contains(document.activeElement));
+    }, { passive: true });
+    head.addEventListener("focusin", () => head.classList.remove("mo-up"));
+  }
+
+  // --- 記事数を数え上げる ---
+  const count = document.querySelector(".hero-band .hero-count");
+  const num = count && count.textContent.match(/^\s*(\d+)/);
+  if (num) {
+    const text = count.textContent, end = +num[1], t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 1100));
+      count.textContent = k < 1 ? text.replace(num[1], Math.round(end * (1 - Math.pow(1 - k, 4)))) : text;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // --- スクロールで現れる ---
+  if ("IntersectionObserver" in window && Element.prototype.animate) {
+    const targets = document.querySelectorAll(
+      "article > ul, article > ol, .article-card, .journey-head, .journey-steps li, .tools-deck > li, article h2, figure.diagram, .table-wrap, .path-cta, .related li, .learning-articles-head, .section-head, .feature, .path-card, .principle, .cross-link, .cs-item, .play, .grow, .cards-promo, .zk-item");
+    const go = (el, frames, delay, duration) => el.animate(frames, { duration: duration || 700, delay, easing: EASE, fill: "backwards" });
+    const RISE = [{ opacity: 0, translate: "0 22px" }, { opacity: 1, translate: "0 0" }];
+    // 要素の種類ごとに、中身の出し方を変える
+    const enter = (el, delay) => {
+      if (el.matches("article h2")) {
+        go(el, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], delay, 900);
+      } else if (el.matches("article > ul, article > ol")) {
+        [...el.children].forEach((li, i) => go(li, [{ opacity: 0, translate: "-14px 0" }, { opacity: 1, translate: "0 0" }], Math.min(i, 8) * 70));
+      } else if (el.matches(".table-wrap")) {
+        go(el, [{ opacity: 0 }, { opacity: 1 }], 0, 300);
+        el.querySelectorAll("tr").forEach((tr, i) => go(tr, RISE, Math.min(i, 9) * 60));
+      } else if (el.matches("figure.diagram")) {
+        go(el, RISE, delay);
+        const parts = [...el.querySelectorAll("line, path, rect, circle, text, polyline")].filter((n) => !n.closest("defs, marker"));
+        const gap = Math.min(60, 1100 / Math.max(1, parts.length));
+        parts.forEach((n, i) => {
+          const at = 150 + i * gap;
+          const stroke = /^(line|path|polyline)$/.test(n.tagName) && getComputedStyle(n).fill === "none" || n.tagName === "line";
+          if (stroke && getComputedStyle(n).strokeDasharray === "none" && n.getTotalLength) {
+            const L = n.getTotalLength();
+            if (L > 0) { go(n, [{ opacity: 0, strokeDasharray: L + " " + L, strokeDashoffset: L }, { opacity: 1, offset: 0.1 }, { opacity: 1, strokeDasharray: L + " " + L, strokeDashoffset: 0 }], at, 800); return; }
+          }
+          go(n, [{ opacity: 0 }, { opacity: 1 }], at, 500);
+        });
+      } else {
+        go(el, RISE, delay, 750);
+        const pic = el.querySelector(".card-eyecatch > *");
+        if (pic) go(pic, [{ scale: 1.25 }, {}], delay, 1300);
+      }
+    };
+    const io = new IntersectionObserver((entries) => {
+      let n = 0;
+      for (const en of entries) {
+        if (!en.isIntersecting && en.boundingClientRect.top > 0) continue;
+        io.unobserve(en.target);
+        en.target.classList.remove("mo-wait");
+        if (en.isIntersecting) enter(en.target, Math.min(n++, 4) * 70);
+      }
+    }, { rootMargin: "0px 0px -6% 0px" });
+    const h = innerHeight;
+    // 位置の読み取りを先に済ませ、書き込みと混ぜない
+    const below = [...targets].filter((el) => !el.closest(".rakuten-link-block") && el.getBoundingClientRect().top > h);
+    for (const el of below) { el.classList.add("mo-wait"); io.observe(el); }
+
+    // 太字のマーカーは、読むあたりに来たときに引く
+    const pen = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        pen.unobserve(en.target);
+        en.target.animate([{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }], { duration: 900, delay: 120, easing: EASE, fill: "backwards" });
+      }
+    }, { rootMargin: "0px 0px -14% 0px" });
+    document.querySelectorAll("article p strong, article li strong").forEach((el) => pen.observe(el));
+  }
+
+  // --- 記事の読み進み ---
+  const body = document.querySelector("main article");
+  if (body && body.offsetHeight > innerHeight * 1.5 && document.querySelector(".article-meta")) {
+    const bar = document.createElement("div");
+    bar.className = "mo-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    let wait = false;
+    const draw = () => {
+      wait = false;
+      const r = body.getBoundingClientRect();
+      bar.style.setProperty("--p", Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))).toFixed(4));
+    };
+    addEventListener("scroll", () => { if (!wait) { wait = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+
+  // --- 立体図: 床の方眼と箱を、指した位置に合わせた視点から描く ---
+  // 箱は近づくと伸び、床は押したところから波が広がる。動きが収まれば描画も止める。
+  const scene = (host, o) => {
+    const cv = document.createElement("canvas");
+    cv.className = "mo-space";
+    cv.setAttribute("aria-hidden", "true");
+    const g = cv.getContext("2d");
+    if (!g) return;
+    host.prepend(cv);
+    let W = 0, H = 0, raf = 0, waves = [], px = -1e4, py = 0;
+    const cam = { x: -1.5, y: 0.7, k: 0 }, aim = { x: 0, y: 0, k: 1 };
+    // [左右, 奥行き, 幅, 奥行きの長さ, 高さ] を奥から順に
+    const boxes = o.boxes.map((b) => ({ b, up: 0 })).sort((a, b) => b.b[1] - a.b[1]);
+    const focal = () => Math.max(H, 380) * 1.15;
+    const cx = () => W * (W > 760 ? o.cx : 0.62);
+    const eye = () => 1.55 - cam.y * 0.5;
+    const at = (x, y, z) => {
+      const d = Math.max(0.4, z), f = focal();
+      return [cx() + ((x - cam.x * 1.3) * f) / d, H * o.cy + ((eye() - y) * f) / d];
+    };
+    const lift = (x, z, now) => {
+      let y = 0;
+      for (const w of waves) {
+        const t = (now - w.t) / 1000, d = Math.hypot(x - w.x, z - w.z) - t * 5.5;
+        y += Math.exp(-d * d * 0.9) * 0.42 * Math.max(0, 1 - t / 2.2);
+      }
+      return y;
+    };
+    const path = (pts, a) => {
+      g.strokeStyle = "rgba(" + o.rgb + "," + a * cam.k + ")";
+      g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke();
+    };
+    const render = (now) => {
+      g.clearRect(0, 0, W, H);
+      g.lineWidth = 1;
+      const xs = [], zs = [];
+      for (let x = -8; x <= 8; x++) xs.push(x);
+      for (let z = 2; z <= 16; z++) zs.push(z);
+      const net = zs.map((z) => xs.map((x) => at(x, waves.length ? lift(x, z, now) : 0, z)));
+      xs.forEach((_, i) => path(net.map((row) => row[i]), 0.17));
+      net.forEach((row, i) => path(row, 0.22 - i * 0.012));
+      if (W <= 760) return; // 狭い画面では箱が文字に重なるので、床だけを描く
+      for (const it of boxes) {
+        const [x, z, w, d, full] = it.b, h = (full + it.up * 0.55) * cam.k;
+        const base = waves.length ? lift(x + w / 2, z + d / 2, now) : 0;
+        const p = [[x, z], [x + w, z], [x + w, z + d], [x, z + d]];
+        const lo = p.map((q) => at(q[0], base, q[1])), hi = p.map((q) => at(q[0], base + h, q[1]));
+        g.fillStyle = "rgba(" + o.fill + "," + (0.13 + it.up * 0.3) * cam.k + ")";
+        g.beginPath(); [lo[0], lo[1], hi[1], hi[0]].forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.fill();
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4, near = i === 0 ? 0.85 : 0.38;
+          path([lo[i], lo[j]], near); path([hi[i], hi[j]], near + 0.1); path([lo[i], hi[i]], i < 2 ? 0.85 : 0.38);
+        }
+      }
+    };
+    const tick = (now) => {
+      let moving = false;
+      for (const k of ["x", "y", "k"]) {
+        const d = aim[k] - cam[k];
+        if (Math.abs(d) > 0.001) { cam[k] += d * 0.055; moving = true; } else cam[k] = aim[k];
+      }
+      // 手前から見て、最初に指している箱だけを伸ばす
+      let hit = null;
+      for (const it of boxes) {
+        const [x, z, w, , full] = it.b, a = at(x, 0, z), b = at(x + w, full, z);
+        if (px > a[0] - 6 && px < b[0] + 6 && py > b[1] - 30 && py < a[1] + 10) hit = it;
+      }
+      for (const it of boxes) {
+        const d = (it === hit ? 1 : 0) - it.up;
+        if (Math.abs(d) > 0.004) { it.up += d * 0.1; moving = true; } else it.up += d;
+      }
+      waves = waves.filter((w) => now - w.t < 2200);
+      render(now);
+      raf = moving || waves.length ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const size = () => {
+      const r = host.getBoundingClientRect(), s = Math.min(devicePixelRatio || 1, 2);
+      if (r.width === W && r.height === H) return;
+      W = r.width; H = r.height;
+      cv.width = W * s; cv.height = H * s;
+      g.setTransform(s, 0, 0, s, 0, 0);
+      wake();
+    };
+    const point = (e) => {
+      const r = cv.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      aim.x = (px / r.width) * 2 - 1; aim.y = (py / r.height) * 2 - 1;
+    };
+    host.addEventListener("pointermove", (e) => { point(e); wake(); }, { passive: true });
+    host.addEventListener("pointerdown", (e) => {
+      point(e);
+      const z = Math.max(2.5, Math.min(13, (eye() * focal()) / Math.max(1, py - H * o.cy)));
+      waves.push({ x: ((px - cx()) * z) / focal() + cam.x * 1.3, z, t: performance.now() });
+      waves = waves.slice(-4);
+      wake();
+    }, { passive: true });
+    host.addEventListener("pointerleave", () => { px = -1e4; aim.x = 0; aim.y = 0; wake(); });
+    if (matchMedia("(hover: none)").matches) {
+      addEventListener("scroll", () => { if (scrollY < H * 1.5) { aim.y = -Math.min(1, scrollY / H); aim.x = scrollY / H; wake(); } }, { passive: true });
+    }
+    waves.push({ x: 1, z: 3, t: performance.now() + 250 });
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(host); else addEventListener("resize", size);
+    size();
+  };
+  const band = document.querySelector(".hero-band");
+  if (band) scene(band, { cx: 0.74, cy: 0.4, rgb: "190,214,255", fill: "120,165,255",
+    boxes: [[-0.5, 6.2, 1.2, 1.2, 2.5], [0.9, 4.7, 1, 1, 1.15], [1.7, 8.2, 1.3, 1.3, 3.3], [3.1, 6.6, 1.2, 1.2, 1.9]] });
+  // Learningは「一段ずつ上る」階段
+  const study = document.querySelector(".learning-hero");
+  if (study) scene(study, { cx: 0.76, cy: 0.62, rgb: "13,140,108", fill: "40,180,140",
+    boxes: [0, 1, 2, 3, 4].map((i) => [-1.9 + i * 0.85, 6, 0.85, 1.4, 0.35 + i * 0.36]) });
+})();</script>
+</body>
+</html>

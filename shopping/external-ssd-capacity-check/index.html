@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外付けSSDの容量の選び方｜必要なGBを計算する｜Petrichor Shopping</title>
+  <meta name="description" content="今のデータ量と毎月増える量から、外付けSSDに必要な容量を計算します。1台だけではバックアップにならない理由と、HDDやクラウドとの使い分けも整理しました。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://petrichot.com/shopping/external-ssd-capacity-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Petrichor Shopping">
+  <meta property="og:title" content="外付けSSDの容量の選び方｜必要なGBを計算する｜Petrichor Shopping">
+  <meta property="og:description" content="今のデータ量と毎月増える量から、外付けSSDに必要な容量を計算します。1台だけではバックアップにならない理由と、HDDやクラウドとの使い分けも整理しました。">
+  <meta property="og:url" content="https://petrichot.com/shopping/external-ssd-capacity-check/">
+  <meta property="og:image" content="https://petrichot.com/static/ogp/page/shopping--external-ssd-capacity-check.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10287d">
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f5f7fb;
+  --ink: #11182a;
+  --muted: #5c667a;
+  --line: #dfe5ef;
+  --cobalt: #1a5ce5;
+  --cobalt-dark: #10287d;
+  --cobalt-soft: #eaf1ff;
+  --warm: #e96b21;
+  --warm-dark: #a9400c;
+  --warm-soft: #fff1e7;
+  --success: #146c53;
+  --success-soft: #e9f8f2;
+  --shadow: 0 18px 48px -30px rgba(16, 40, 125, 0.42);
+  --radius: 6px;
+  --wide: 1120px;
+  --reading: 760px;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", Meiryo, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--cobalt); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--warm-dark);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  width: min(calc(100% - 2rem), var(--wide));
+  min-height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: max-content;
+}
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.brand-copy {
+  display: grid;
+  line-height: 1.05;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.015em;
+}
+.brand-section {
+  color: var(--warm-dark);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.umbrella-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+.umbrella-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.48rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.umbrella-nav a:hover,
+.umbrella-nav a:focus-visible {
+  color: var(--cobalt-dark);
+  border-color: var(--line);
+  background: var(--surface-soft);
+}
+.umbrella-nav a[aria-current="page"] {
+  color: var(--warm-dark);
+  background: var(--warm-soft);
+  border-color: #f4c9ac;
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--wide));
+  margin: 0 auto;
+}
+.reading { width: min(calc(100% - 2rem), var(--reading)); margin: 0 auto; }
+.eyebrow {
+  margin: 0 0 0.65rem;
+  color: var(--warm-dark);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.crumbs {
+  padding: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumbs li:not(:last-child)::after { content: "/"; margin-left: 0.45rem; color: #a8afbd; }
+.crumbs a { color: inherit; }
+
+.disclosure {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  border: 1px solid #f1c9ab;
+  border-left: 4px solid var(--warm);
+  border-radius: var(--radius);
+  background: var(--warm-soft);
+  color: #6f3515;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.disclosure strong { flex: 0 0 auto; font-family: var(--font-display); }
+
+.hero {
+  position: relative;
+  padding: clamp(4.4rem, 9vw, 7.2rem) 0 clamp(4rem, 7vw, 6rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(26, 92, 229, 0.065) 1px, transparent 1px),
+    linear-gradient(rgba(26, 92, 229, 0.065) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #000, transparent 86%);
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+h1 {
+  max-width: 820px;
+  margin: 0;
+  font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+}
+.article-hero h1 { font-size: clamp(2rem, 4.7vw, 4.15rem); }
+.hero-lead {
+  max-width: 700px;
+  margin: 1.35rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.03rem, 2vw, 1.22rem);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.68rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.button-primary { color: #fff; background: var(--cobalt); }
+.button-secondary { color: var(--cobalt-dark); border-color: var(--line); background: #fff; }
+.button-warm { color: #fff; background: var(--warm-dark); }
+.link-status {
+  display: block;
+  max-width: 28rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+.rakuten-link-block { margin-top: 0.8rem; }
+.rakuten-link-block:first-child { margin-top: 0; }
+.affiliate-nearby-disclosure {
+  display: block;
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+.rakuten-affiliate-source {
+  display: block;
+  border-radius: 6px;
+  background: var(--warm-dark);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.rakuten-affiliate-source:hover { background: #8a3208; box-shadow: var(--shadow); }
+/* 楽天が作ったaタグには手を加えず、見た目だけをCSSで整える */
+.rakuten-affiliate-source a { display: block; padding: 0.85rem 1rem; color: #fff; text-decoration: none; }
+
+.route-map {
+  position: relative;
+  min-height: 330px;
+  display: grid;
+  align-content: center;
+  gap: 0.7rem;
+}
+.route-card {
+  position: relative;
+  display: block;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--cobalt);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+main h1 { word-break: keep-all; overflow-wrap: anywhere; font-size: clamp(1.85rem, 4.2vw, 3rem); }
+.route-card:hover,
+.route-card:focus-visible { border-color: var(--cobalt); }
+.route-card:first-child { border-left-color: var(--warm); transform: translateX(-1.5rem); }
+.route-card:last-child { transform: translateX(1.5rem); }
+.route-step {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.route-card strong { font-family: var(--font-display); font-size: 1rem; }
+.route-card p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+
+.section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.section-soft { background: var(--surface-soft); border-block: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.section h2 { max-width: 700px; margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.8rem); }
+.section-intro { max-width: 620px; margin: 0.8rem 0 0; color: var(--muted); }
+.text-link { font-weight: 700; white-space: nowrap; }
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.editorial-figure {
+  margin: 0;
+  background: #fff;
+}
+.editorial-figure picture,
+.editorial-figure img {
+  display: block;
+  width: 100%;
+}
+.editorial-figure img {
+  height: auto;
+  object-fit: cover;
+}
+.editorial-figure figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+.feature-visual {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--line);
+}
+.feature-visual img { aspect-ratio: 16 / 10; }
+.article-visual {
+  margin: 2rem 0 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.article-visual img { aspect-ratio: 3 / 2; }
+.feature-copy { padding: clamp(1.5rem, 4vw, 3rem); }
+.feature-copy h3 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.25rem); }
+.feature-copy p { color: var(--muted); }
+.decision-panel {
+  min-height: 330px;
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background: var(--cobalt-dark);
+}
+.decision-panel > span {
+  color: #b9cdfd;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.decision-panel > strong {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+.decision-panel ol {
+  margin: 1.1rem 0 0;
+  padding-left: 1.35rem;
+}
+.decision-panel li {
+  margin-top: 0.35rem;
+  color: #dbe5ff;
+  font-size: 0.88rem;
+}
+.meta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.tag {
+  display: inline-flex;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.principles, .path-grid, .type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.principle, .path-card, .type-card {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.principle-no {
+  display: block;
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.principle h3, .path-card h3, .type-card h3 { margin: 0.55rem 0 0; font-size: 1.08rem; }
+.principle p, .path-card p, .type-card p { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.path-card { position: relative; padding-top: 3.7rem; }
+.path-label {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  color: var(--warm-dark);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.article-hero { padding-top: clamp(3rem, 7vw, 5.5rem); }
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.2rem;
+  margin-top: 1.15rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.article-body { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+.article-body h2 { margin: 3.8rem 0 1rem; font-size: clamp(1.55rem, 3vw, 2.2rem); scroll-margin-top: 100px; }
+.article-body h3 { margin: 2rem 0 0.6rem; font-size: 1.25rem; }
+.article-body p { margin: 1rem 0; }
+.article-body ul, .article-body ol { padding-left: 1.35rem; }
+.article-body li + li { margin-top: 0.5rem; }
+.lead-box, .note-box, .experience-box, .cross-link {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+}
+.lead-box { border: 1px solid #bed1fa; border-left: 5px solid var(--cobalt); background: var(--cobalt-soft); }
+.note-box { border: 1px solid var(--line); background: var(--surface-soft); }
+.experience-box {
+  border: 2px dashed #e3a57e;
+  background: var(--warm-soft);
+}
+.experience-box strong { display: block; color: var(--warm-dark); font-family: var(--font-display); }
+.experience-box p { margin-bottom: 0; }
+.experience-placeholder {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid #edc09f;
+  background: #fff;
+  color: #71360f;
+  font-weight: 700;
+}
+.toc {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.toc strong { font-family: var(--font-display); }
+.toc ol { margin-bottom: 0; columns: 2; column-gap: 2rem; }
+.toc li { break-inside: avoid; }
+
+.comparison-wrap { margin: 1.5rem 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.comparison {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  background: #fff;
+}
+.comparison th, .comparison td { padding: 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.comparison th { color: var(--cobalt-dark); background: var(--cobalt-soft); font-family: var(--font-display); font-size: 0.82rem; }
+.comparison tr:last-child td { border-bottom: 0; }
+.comparison td:first-child { font-weight: 700; }
+.type-card.featured-type { border-top: 4px solid var(--warm); }
+.type-card .button { width: 100%; margin-top: 1rem; }
+.type-card .link-status { margin-inline: auto; }
+.checklist {
+  counter-reset: check;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.checklist li {
+  position: relative;
+  min-height: 54px;
+  padding: 0.85rem 0.85rem 0.85rem 3.6rem;
+  border-top: 1px solid var(--line);
+}
+.checklist li:last-child { border-bottom: 1px solid var(--line); }
+.checklist li::before {
+  counter-increment: check;
+  content: counter(check, decimal-leading-zero);
+  position: absolute;
+  top: 0.78rem;
+  left: 0;
+  color: var(--warm-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.cross-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.cross-link h3 { margin: 0; }
+.cross-link p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.cross-link .button { white-space: nowrap; }
+.faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; }
+.faq details p { color: var(--muted); }
+
+.site-footer {
+  padding: 3rem 0;
+  color: #c8d4ef;
+  background: #0d1c4d;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+}
+.site-footer .brand { color: #fff; }
+.site-footer p { max-width: 560px; margin: 0.9rem 0 0; color: #aebdde; font-size: 0.85rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.footer-links a { color: #fff; font-size: 0.85rem; }
+.copyright { margin-top: 2.2rem !important; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.16); }
+
+@media (max-width: 820px) {
+  .hero-grid, .feature { grid-template-columns: 1fr; }
+  .route-map { min-height: auto; }
+  .route-card:first-child, .route-card:last-child { transform: none; }
+  .article-hero .route-map { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .article-hero .route-card { min-width: 0; padding: 0.75rem; }
+  .article-hero .route-card p { display: none; }
+  .article-hero .route-card strong { display: block; font-size: 0.78rem; line-height: 1.45; }
+  .decision-panel { min-height: 260px; }
+  .principles, .path-grid, .type-grid { grid-template-columns: 1fr; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+  .toc ol { columns: 1; }
+  .cross-link { grid-template-columns: 1fr; }
+  .cross-link .button { justify-self: start; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .header-inner { align-items: flex-start; flex-direction: column; padding: 0.7rem 0; }
+  .umbrella-nav { width: 100%; justify-content: flex-start; overflow-x: auto; }
+}
+@media (max-width: 520px) {
+  .header-inner, .container, .reading { width: min(calc(100% - 1.25rem), var(--wide)); }
+  .brand-section { display: none; }
+  .umbrella-nav a { padding-inline: 0.6rem; }
+  .hero-actions .button { width: 100%; }
+  .disclosure { display: block; padding: 0.7rem 0.8rem; font-size: 0.8rem; line-height: 1.55; }
+  .disclosure strong { display: block; margin-bottom: 0.25rem; }
+}
+
+/* Petrichor共通ヘッダー: セクションをまたいでも同じメニュー操作にする。 */
+.site-header .inner { position: relative; }
+.menu-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem 0.45rem 0.85rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.menu-toggle:hover, .menu-toggle:focus-visible,
+.menu-toggle[aria-expanded="true"] { color: var(--warm-dark); border-color: var(--warm-dark); background: var(--warm-soft); }
+.menu-toggle-icon { display: grid; gap: 4px; width: 1.1rem; }
+.menu-toggle-icon span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.18s ease, opacity 0.18s ease; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.site-menu {
+  position: absolute;
+  top: calc(100% - 0.1rem);
+  right: 0;
+  z-index: 30;
+  display: block;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.35rem);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+.site-menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.site-menu-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.35rem 0.55rem 0.6rem; color: var(--muted); font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.site-menu-nav { display: grid; gap: 0.25rem; }
+.site-menu-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.75rem; color: var(--ink); border: 1px solid transparent; border-radius: 4px; background: transparent; text-decoration: none; font-size: 0.88rem; font-weight: 700; }
+.site-menu-link small { color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+.site-menu-link:hover, .site-menu-link:focus-visible, .site-menu-link.is-current { color: var(--warm-dark); border-color: var(--line); background: var(--warm-soft); }
+.site-menu-link.is-current small { color: inherit; opacity: 0.8; }
+.site-menu-divider { height: 1px; margin: 0.55rem 0; background: var(--line); }
+@media (max-width: 620px) {
+  .header-inner { align-items: center; flex-direction: row; padding: 0.7rem 0; }
+  .site-menu { right: 0; width: min(22rem, calc(100vw - 1.25rem)); }
+  .menu-toggle-label { display: none; }
+  .menu-toggle { width: 2.75rem; justify-content: center; padding-inline: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+.guide-hero { padding-bottom: 2.5rem; }
+.guide-picks { padding-top: 2.8rem; padding-bottom: 3.5rem; scroll-margin-top: 5rem; }
+.guide-picks h2 { margin: 0 0 1.2rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.pick-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pick-grid .type-card { display: flex; flex-direction: column; }
+.pick-grid .rakuten-link-block { margin-top: auto; padding-top: 0.6rem; }
+.pick-grid .tag { align-self: flex-start; }
+.pick-weak { font-size: 0.86rem; color: var(--muted); }
+.pick-weak strong { color: var(--ink); }
+.guide-about { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
+.guide-tool-wrap { position: relative; scroll-margin-top: 5rem; }
+.guide-tool { padding: clamp(1.2rem, 4vw, 2.4rem); border: 1px solid var(--line); border-top: 5px solid var(--cobalt); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.guide-tool h2 { margin: 0 0 1.2rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.guide-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.guide-number span { display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.92rem; }
+.guide-number input { width: 100%; min-height: 50px; padding: 0.6rem 0.8rem; border: 1px solid #b9c3d6; border-radius: 4px; font: 700 1.1rem var(--font-display); color: var(--ink); background: #fff; }
+.guide-number small { display: block; margin-top: 0.35rem; color: var(--muted); line-height: 1.5; }
+.guide-choice { margin: 0 0 1.2rem; padding: 0; border: 0; min-width: 0; }
+.guide-choice legend { margin-bottom: 0.5rem; padding: 0; font-weight: 700; font-size: 0.92rem; }
+.guide-options { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.6rem; }
+.answer-option { position: relative; }
+.answer-option input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.answer-option span { min-height: 54px; display: flex; align-items: center; justify-content: center; padding: 0.6rem; border: 1px solid var(--line); border-radius: 4px; text-align: center; font-size: 0.88rem; font-weight: 700; line-height: 1.45; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.answer-option input:hover + span { border-color: var(--cobalt); background: var(--cobalt-soft); }
+.answer-option input:focus-visible + span { outline: 3px solid var(--warm-dark); outline-offset: 2px; }
+.answer-option input:checked + span { border-color: var(--cobalt); background: var(--cobalt); color: #fff; }
+.guide-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; color: var(--muted); font-size: 0.8rem; }
+.guide-submit button { cursor: pointer; }
+.guide-result { margin-top: 1.6rem; padding: clamp(1.2rem, 4vw, 2rem); border-radius: var(--radius); color: #fff; background: var(--cobalt-dark); outline: none; }
+.guide-result[hidden], .guide-ctas [hidden] { display: none; }
+.guide-result .eyebrow { color: #b9cdfd; }
+.guide-result h3 { margin: 0; color: #fff; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.guide-result p, .guide-result li { color: #dbe5ff; }
+.guide-result .affiliate-nearby-disclosure { color: #dbe5ff; }
+.guide-result .rakuten-affiliate-source { background: #fff; }
+.guide-result .rakuten-affiliate-source a { color: #8a3208; }
+.guide-result .button-warm span { color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .guide-result { animation: mo-item 0.5s cubic-bezier(0.22, 1, 0.36, 1); } }
+@media (max-width: 620px) { .guide-options { grid-template-columns: 1fr; } .comparison { min-width: 560px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ez: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* ページの切り替わり。ヘッダーは残し、中身だけを静かに入れ替える */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: mo-out 0.16s ease both; }
+  ::view-transition-new(root) { animation: mo-in 0.36s var(--ez) both; }
+  @keyframes mo-out { to { opacity: 0; } }
+  @keyframes mo-in { from { opacity: 0; translate: 0 10px; } }
+
+  /* カード: 指した場所へわずかに傾き、光がついてくる */
+  :is(.article-card, .learning-course-card, .path-card, .principle) {
+    position: relative;
+    transform: perspective(1000px) rotateX(calc(var(--py, 0) * -2.6deg)) rotateY(calc(var(--px, 0) * 3.2deg)) translateY(var(--lift, 0));
+    transition: transform 0.5s var(--ez), scale 0.3s var(--ez), box-shadow 0.4s var(--ez), border-color 0.25s ease;
+  }
+  .is-live:is(:is(.article-card, .learning-course-card, .path-card, .principle)) { --lift: -4px; transition-duration: 0.18s, 0.3s, 0.4s, 0.25s; }
+  :is(.article-card, .learning-course-card, .path-card, .principle)::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    border-radius: inherit; opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, var(--accent, #1a5ce5)) 13%, transparent), transparent 72%);
+  }
+  .is-live:is(:is(.article-card, .learning-course-card, .path-card, .principle))::after { opacity: 1; }
+
+  .learning-course-card { --glow: var(--edu); }
+
+  /* 記事の絵: 枠の中で、絵だけが少し奥で動く */
+  .eyecatch-img { scale: 1.06; transition: translate 0.7s var(--ez), scale 0.7s var(--ez); translate: calc(var(--px, 0) * -1.6%) calc(var(--py, 0) * -1.6%); }
+  .is-live .eyecatch-img { scale: 1.09; }
+
+  /* 記事の絵柄: 図形ごとに動く量を変え、奥行きを出す */
+  .eyecatch-svg > * { transition: translate 0.6s var(--ez); }
+  .eyecatch-svg > :nth-child(3n+2) { translate: calc(var(--px, 0) * -7px) calc(var(--py, 0) * -4px); }
+  .eyecatch-svg > :nth-child(3n+3) { translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 7px); }
+  .eyecatch-svg > :nth-child(3n+4) { translate: calc(var(--px, 0) * 20px) calc(var(--py, 0) * 11px); }
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .eyecatch-svg > :nth-child(n+2) { animation: mo-depth linear both; animation-timeline: view(); }
+      .eyecatch-svg > :nth-child(3n+2) { --d: 7px; }
+      .eyecatch-svg > :nth-child(3n+3) { --d: -14px; }
+      .eyecatch-svg > :nth-child(3n+4) { --d: 22px; }
+    }
+  }
+  @keyframes mo-depth { from { translate: var(--d) 0; } to { translate: calc(var(--d) * -1) 0; } }
+
+  /* ボタン: 押した瞬間に沈み、離すと戻る */
+  :is(.aff-btn, .hero-btn, .learning-button, .button, .pager-btn, .pager-num, .menu-toggle, .sd-opt, .qz-opt, .path-cta > a, .chip-tag, .nav-cat) {
+    translate: var(--tx, 0) var(--ty, 0);
+    transition: transform 0.4s var(--ez), translate 0.35s var(--ez), scale 0.35s var(--ez), box-shadow 0.4s var(--ez), background-size 0.45s var(--ez), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, filter 0.25s ease;
+  }
+  :is(:is(.aff-btn, .hero-btn, .learning-button, .button, .pager-btn, .pager-num, .menu-toggle, .sd-opt, .qz-opt, .path-cta > a, .chip-tag, .nav-cat), .related a, .tool-card-link, .route-card, .journey-steps a, .site-menu-link, .answer-option):active { scale: 0.975; transition-duration: 0.09s; }
+  :is(:is(.article-card, .learning-course-card, .path-card, .principle)):has(> a:active) { scale: 0.985; }
+  .aff-btn::after { transition: transform 0.4s var(--ez); }
+  .aff-btn:hover::after { transform: translateX(6px); }
+
+  /* 枠だけのボタン: 色が左から満ちる */
+  :is(.hero-btn, .path-cta > a) {
+    background-image: linear-gradient(var(--fill, var(--accent)), var(--fill, var(--accent)));
+    background-repeat: no-repeat; background-size: 0% 100%;
+  }
+  .hero-band .hero-btn { --fill: #fff; }
+  .path-cta > a { --fill: var(--edu); }
+  :is(.hero-btn, .path-cta > a):is(:hover, :focus-visible) { background-color: transparent; background-size: 100% 100%; }
+
+  /* 一覧・導線 */
+  .related a, .route-card, .journey-steps a, .tool-card-link, .answer-option, .site-menu-link {
+    transition: transform 0.45s var(--ez), translate 0.45s var(--ez), scale 0.35s var(--ez), box-shadow 0.45s var(--ez), background 0.3s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .route-card:is(:hover, :focus-visible) { translate: 0 -4px; }
+  .related a:is(:hover, :focus-visible) { transform: translateX(6px); }
+  .journey-steps a > * { transition: translate 0.45s var(--ez); }
+  .journey-steps a:is(:hover, :focus-visible) > :not(.journey-no) { translate: 0 -5px; }
+  .tool-card-go { transition: translate 0.45s var(--ez); }
+  .tool-card-link:is(:hover, :focus-visible) .tool-card-go { translate: 6px 0; }
+  .site-menu-link:is(:hover, :focus-visible) { transform: translateX(3px); }
+  .brand-mark { transition: rotate 0.7s var(--ez), scale 0.7s var(--ez); }
+  .brand:is(:hover, :focus-visible) .brand-mark { rotate: 90deg; scale: 1.08; }
+  tbody tr { transition: background-color 0.25s ease; }
+  tbody tr:hover { background-color: color-mix(in srgb, var(--accent, #1a5ce5) 6%, transparent); }
+
+  /* メニュー: 開くと項目が順に出る */
+  .site-menu { transition: opacity 0.2s ease, transform 0.35s var(--ez), visibility 0.2s ease; transform-origin: 100% 0; }
+  .site-menu:not(.is-open) { transform: translateY(-0.4rem) scale(0.98); }
+  .site-menu.is-open .site-menu-link { animation: mo-item 0.42s var(--ez) backwards; }
+  .site-menu.is-open .site-menu-link:nth-child(2) { animation-delay: 0.04s; }
+  .site-menu.is-open .site-menu-link:nth-child(3) { animation-delay: 0.08s; }
+  .site-menu.is-open .site-menu-link:nth-child(n+4) { animation-delay: 0.12s; }
+  @keyframes mo-item { from { opacity: 0; translate: 0 8px; } }
+
+  /* 診断: 質問と結果が切り替わるとき */
+  .sd-step, .sd-card { animation: mo-item 0.5s var(--ez) backwards; }
+  .sd-card:nth-of-type(n+2) { animation-delay: 0.08s; }
+
+  .result-panel, #article-grid-search .article-card { animation: mo-item 0.5s var(--ez) backwards; }
+  #article-grid-search .article-card:nth-child(2) { animation-delay: 0.05s; }
+  #article-grid-search .article-card:nth-child(n+3) { animation-delay: 0.1s; }
+  .answer-option input:checked + span { animation: mo-pick 0.4s var(--ez); }
+  @keyframes mo-pick { 0% { scale: 0.96; } }
+
+  /* 最初の表示: 見出しから順に立ち上がる */
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > * { animation: mo-rise 0.8s var(--ez) backwards; }
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > :nth-child(2) { animation-delay: 0.06s; }
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > :nth-child(3) { animation-delay: 0.12s; }
+  :is(.hero-band .hero, .learning-hero > div, .hero-grid > div) > :nth-child(n+4) { animation-delay: 0.18s; }
+  .learning-hero > .learning-course-card { animation: mo-rise 0.9s 0.2s var(--ez) backwards; }
+  @keyframes mo-rise { from { opacity: 0; translate: 0 26px; } }
+  .eyecatch-hero > * { animation: mo-settle 1.3s var(--ez) backwards; }
+  @keyframes mo-settle { from { scale: 1.2; } }
+
+  /* 記事カードの絵が、開いた記事の絵へそのまま広がる */
+  .eyecatch-hero { view-transition-name: thumb; }
+  ::view-transition-group(thumb) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  ::view-transition-old(thumb), ::view-transition-new(thumb) { height: 100%; object-fit: cover; }
+
+  /* 下へ読むときはヘッダーをしまい、戻るとすぐ出す */
+  .site-header { transition: translate 0.45s var(--ez); }
+  .site-header.mo-up { translate: 0 -101%; }
+
+  /* トップの色面は、スクロールすると奥へ沈む */
+  @supports (animation-timeline: view()) {
+    .hero-band > .hero { animation: mo-sink linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes mo-sink { to { opacity: 0.25; translate: 0 90px; } }
+  }
+
+  /* 本文: 太字に薄いマーカー、リンクは触ると色が流れる */
+  article :is(p, li) strong {
+    background: linear-gradient(transparent 66%, color-mix(in srgb, var(--accent, #1a5ce5) 17%, transparent) 66%) no-repeat 0 0 / 100% 100%;
+  }
+  :is(article p, article li, .sources) a:not([class]) {
+    background: linear-gradient(color-mix(in srgb, var(--accent, #1a5ce5) 13%, transparent) 0 0) no-repeat 0 0 / 0% 100%;
+    transition: background-size 0.45s var(--ez), color 0.25s ease;
+  }
+  :is(article p, article li, .sources) a:not([class]):is(:hover, :focus-visible) { background-size: 100% 100%; }
+
+  .nav-cat { position: relative; }
+  .nav-cat::after {
+    content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0; height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: 100% 50%; transition: transform 0.45s var(--ez);
+  }
+  .nav-cat:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+  /* スクロールで現れる要素(画面より下にあるものだけ、JSが付ける) */
+  .mo-wait { opacity: 0; }
+
+  /* 記事の読み進み */
+  .mo-progress {
+    position: fixed; inset: 0 0 auto; height: 3px; z-index: 40; pointer-events: none;
+    background: var(--accent, #1a5ce5); transform: scaleX(var(--p, 0)); transform-origin: 0 50%;
+  }
+
+  /* トップの立体図 */
+  .hero-band { position: relative; overflow: hidden; }
+  .hero-band > .hero { position: relative; z-index: 1; }
+  .mo-space {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 54%, #000 76%);
+    mask-image: linear-gradient(90deg, transparent 54%, #000 76%);
+  }
+  .learning-hero { position: relative; overflow: hidden; }
+  .learning-hero > :not(.mo-space) { position: relative; z-index: 1; }
+  .learning-hero > .mo-space { -webkit-mask-image: linear-gradient(135deg, transparent 58%, #000 74%); mask-image: linear-gradient(135deg, transparent 58%, #000 74%); }
+  @media (max-width: 760px) {
+    .learning-hero > .mo-space { display: none; }
+    .hero-band > .mo-space { opacity: 0.42; -webkit-mask-image: linear-gradient(200deg, #000, transparent 72%); mask-image: linear-gradient(200deg, #000, transparent 72%); }
+  }
+
+  /* Shoppingの方眼も、同じように奥で動く */
+  .hero::before { transition: background-position 0.7s var(--ez); background-position: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 10px); }
+}
+@media print { .mo-wait { opacity: 1 !important; } .mo-progress, .mo-space { display: none !important; } }
+</style>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"外付けSSDの容量の選び方｜必要なGBを計算する","description":"今のデータ量と毎月増える量から、外付けSSDに必要な容量を計算します。1台だけではバックアップにならない理由と、HDDやクラウドとの使い分けも整理しました。","mainEntityOfPage":"https://petrichot.com/shopping/external-ssd-capacity-check/","author":{"@type":"Organization","name":"Petrichor"},"publisher":{"@type":"Organization","name":"Petrichor","url":"https://petrichot.com"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Petrichor","item":"https://petrichot.com"},{"@type":"ListItem","position":2,"name":"Shopping","item":"https://petrichot.com/shopping/"},{"@type":"ListItem","position":3,"name":"外付けSSD","item":"https://petrichot.com/shopping/external-ssd-capacity-check/"}]}]</script>
+</head>
+<body>
+  
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner inner">
+        <a class="brand" href="/shopping/" aria-label="Petrichor Shopping ホーム">
+          <img class="brand-mark" src="/static/favicon.svg" alt="" width="28" height="28">
+          <span class="brand-copy">
+            <span class="brand-name">Petrichor</span>
+            <span class="brand-section">Shopping Guide</span>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="メニュー" aria-expanded="false" aria-controls="site-menu">
+          <span class="menu-toggle-label">メニュー</span>
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav class="site-menu" id="site-menu" aria-label="サイトメニュー">
+          <div class="site-menu-header"><span>サイトメニュー</span><span>Petrichor</span></div>
+          <div class="site-menu-nav">
+            <a class="site-menu-link is-current" href="/shopping/" aria-current="page"><span>Shopping</span><small>買い物ガイド</small></a>
+            <a class="site-menu-link" href="/"><span>AI解説</span><small>AIの使い方</small></a>
+            <a class="site-menu-link" href="/learning/"><span>Learning</span><small>無料講座</small></a>
+          </div>
+          <div class="site-menu-divider"></div>
+          <div class="site-menu-nav">
+            <a class="site-menu-link" href="/shopping/ai-recorder-cost-check/"><span>AIレコーダー診断</span><small>1分で分かる</small></a>
+          </div>
+        </nav>
+      </div>
+    </header>
+  
+  
+  <main id="main">
+    <div class="container">
+      <nav class="crumbs" aria-label="パンくず"><ol>
+        <li><a href="/">Petrichor</a></li><li><a href="/shopping/">Shopping</a></li><li aria-current="page">外付けSSD</li>
+      </ol></nav>
+      
+    <aside class="disclosure" aria-label="広告・PRについて">
+      <strong>広告・PR</strong>
+      <span>このページには楽天アフィリエイトの広告リンクがあります。リンク先で購入されると、運営者に報酬が入ることがあります。</span>
+    </aside>
+  
+    </div>
+    <header class="hero article-hero guide-hero">
+      <div class="container">
+        <p class="eyebrow">外付けSSD</p>
+        <h1>「容量が<wbr>いっぱいです」を、<br>もう<wbr>見たくない。</h1>
+        <p class="hero-lead">どの写真を消そうか迷う時間は、もったいない。外付けの保存先に移せば、消さずにPCの空きを増やせます。何GB買えばいいかは、下の計算で分かります。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#picks">合うタイプを見る <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#check">計算する <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+    <section class="container guide-picks" id="picks" aria-labelledby="picks-title">
+      <h2 id="picks-title">使い方で選ぶ、2つのタイプ</h2>
+      <div class="type-grid pick-grid">
+        <article class="type-card featured-type">
+          <span class="tag">持ち歩く・つないだまま作業するなら</span>
+          <h3>外付けSSD</h3>
+          <p>中に動く部品がないので、カバンに入れて持ち歩く使い方に向きます。写真の整理や動画の編集を、つないだまま進めたい人はこちらです。</p>
+          <p class="pick-weak"><strong>気をつけること：</strong>同じ容量なら、HDDより高めです。</p>
+          
+      <div class="rakuten-link-block " data-rakuten-wrapper data-is-affiliate="true" data-link-id="externalSsd" data-cta-position="pick" data-destination-type="search">
+        <span class="affiliate-nearby-disclosure">広告｜このリンクは楽天市場のアフィリエイトリンクです。</span>
+        <span class="rakuten-affiliate-source"><a href="https://hb.afl.rakuten.co.jp/hgc/5669ced8.9a6dd44a.5669ced9.1525e52e/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%2596%25E4%25BB%2598%25E3%2581%2591SSD%2B%25E3%2583%259D%25E3%2583%25BC%25E3%2582%25BF%25E3%2583%2596%25E3%2583%25AB%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">楽天市場で外付けSSDを探す</a></span>
+      </div>
+    
+        </article>
+        <article class="type-card">
+          <span class="tag">とにかくたくさん残したいなら</span>
+          <h3>外付けHDD</h3>
+          <p>同じ予算なら、SSDより大きな容量を選びやすいのがHDDです。家に置いて、写真や動画をまとめて残しておく使い方に向きます。</p>
+          <p class="pick-weak"><strong>気をつけること：</strong>落とすと壊れやすいので、持ち歩きには向きません。</p>
+          
+      <div class="rakuten-link-block " data-rakuten-wrapper data-is-affiliate="true" data-link-id="externalHdd" data-cta-position="pick" data-destination-type="search">
+        <span class="affiliate-nearby-disclosure">広告｜このリンクは楽天市場のアフィリエイトリンクです。</span>
+        <span class="rakuten-affiliate-source"><a href="https://hb.afl.rakuten.co.jp/hgc/5669ced8.9a6dd44a.5669ced9.1525e52e/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%2596%25E4%25BB%2598%25E3%2581%2591HDD%2B%25E6%258D%25AE%25E3%2581%2588%25E7%25BD%25AE%25E3%2581%258D%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">楽天市場で外付けHDDを探す</a></span>
+      </div>
+    
+        </article>
+      </div>
+    </section>
+    <div class="container guide-tool-wrap" id="check">
+      <section class="guide-tool" aria-labelledby="tool-title">
+        <h2 id="tool-title">何GB買えばいいか計算する</h2>
+        <form id="guide-form">
+          <div class="guide-numbers"><label class="guide-number"><span>今入れたいデータ(GB)</span><input type="number" name="now" value="200" min="0" max="20000" step="10" inputmode="decimal" required></label><label class="guide-number"><span>1か月に増える量(GB)</span><input type="number" name="add" value="10" min="0" max="2000" step="1" inputmode="decimal" required></label><label class="guide-number"><span>使う年数</span><input type="number" name="years" value="3" min="1" max="10" step="1" inputmode="decimal" required></label></div>
+          <fieldset class="guide-choice"><legend>主な目的</legend><div class="guide-options" style="--n:3"><label class="answer-option"><input type="radio" name="role" value="work" required><span>作業・持ち運び</span></label><label class="answer-option"><input type="radio" name="role" value="backup" required><span>バックアップ</span></label><label class="answer-option"><input type="radio" name="role" value="archive" required><span>あまり開かない保管</span></label></div></fieldset>
+          <div class="guide-submit"><button class="button button-primary" type="submit">判定する <span aria-hidden="true">→</span></button><span>入力内容は送信・保存しません</span></div>
+        </form>
+        <div class="guide-result" id="guide-result" aria-live="polite" tabindex="-1" hidden>
+          <p class="eyebrow">あなたの結果</p>
+          <h3 data-title></h3>
+          <p data-text></p>
+          <ul data-points></ul>
+          <div class="guide-ctas">
+            <div data-cta="externalHdd" hidden>
+      <div class="rakuten-link-block " data-rakuten-wrapper data-is-affiliate="true" data-link-id="externalHdd" data-cta-position="result_primary" data-destination-type="search">
+        <span class="affiliate-nearby-disclosure">広告｜このリンクは楽天市場のアフィリエイトリンクです。</span>
+        <span class="rakuten-affiliate-source"><a href="https://hb.afl.rakuten.co.jp/hgc/5669ced8.9a6dd44a.5669ced9.1525e52e/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%2596%25E4%25BB%2598%25E3%2581%2591HDD%2B%25E6%258D%25AE%25E3%2581%2588%25E7%25BD%25AE%25E3%2581%258D%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">楽天市場で外付けHDDを探す</a></span>
+      </div>
+    </div><div data-cta="externalSsd" hidden>
+      <div class="rakuten-link-block " data-rakuten-wrapper data-is-affiliate="true" data-link-id="externalSsd" data-cta-position="result_primary" data-destination-type="search">
+        <span class="affiliate-nearby-disclosure">広告｜このリンクは楽天市場のアフィリエイトリンクです。</span>
+        <span class="rakuten-affiliate-source"><a href="https://hb.afl.rakuten.co.jp/hgc/5669ced8.9a6dd44a.5669ced9.1525e52e/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%2596%25E4%25BB%2598%25E3%2581%2591SSD%2B%25E3%2583%259D%25E3%2583%25BC%25E3%2582%25BF%25E3%2583%2596%25E3%2583%25AB%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">楽天市場で外付けSSDを探す</a></span>
+      </div>
+    </div>
+            <p data-nobuy hidden>今回は、買わずに済みそうです。</p>
+          </div>
+        </div>
+        <noscript><p>計算と判定にはJavaScriptが必要です。タイプ別の説明と比較表は、そのまま読めます。</p></noscript>
+      </section>
+    </div>
+    <article class="article-body">
+      <div class="reading">
+        <div class="lead-box"><strong>迷ったら：</strong>持ち歩いて使うならSSD、家で大量に残すならHDD。容量は、計算で出た数字より1つ上を選ぶと、すぐ足りなくなるのを防げます。</div>
+        <h2>移しただけではバックアップにならない</h2><p>PCの空きを作るためにデータを外付けへ移し、元を消すと、そのデータは1か所にしかありません。落とす、なくす、壊れると、そこで終わりです。</p><p>なくすと困るものは、PC・外付け・クラウドのうち2か所以上に置きます。月に1回、実際に開けるかも確かめておくと安心です。</p>
+        <h2>SSD・HDD・クラウドの違い</h2><div class="comparison-wrap" role="region" aria-label="比較表" tabindex="0"><table class="comparison"><thead><tr><th scope="col">保存先</th><th scope="col">向く使い方</th><th scope="col">気になる点</th></tr></thead><tbody><tr><td>外付けSSD</td><td>持ち運び、作業しながらの読み書き</td><td>同じ容量のHDDより高い傾向</td></tr><tr><td>外付けHDD</td><td>大量の保管、据え置きのバックアップ</td><td>衝撃に弱く、持ち歩きに向かない</td></tr><tr><td>クラウド</td><td>複数の機器で使う、災害や紛失への備え</td><td>継続費用、通信、入れてよい情報の決まり</td></tr></tbody></table></div>
+        <h2>速さは差し込み口との組み合わせで決まる</h2><p>商品に書かれた最大の速さは、PC側も同じ規格に対応しているときの数字です。写真や文書を保存するだけなら、最速の製品を選ばなくても困りにくいでしょう。動画を直接編集する人は、PCの差し込み口の規格から確認します。</p><p>極端に大きな容量なのに安すぎる商品は、表示どおりに保存できない場合があります。メーカー名、保証、販売元を確認してください。</p>
+        <h2>買わなくてよい人</h2>
+        <ul><li>PCかクラウドに十分な空きがある</li><li>使わないデータを消せば足りる</li><li>会社のデータで、外付けへの保存が禁止されている</li></ul>
+        <h2>注文する前に見るところ</h2>
+        <ol class="checklist"><li>今のデータ量と空き容量を確認する。</li><li>先月から何GB増えたかを見る。</li><li>PCの差し込み口の形と規格を確認する。</li><li>大事なデータの、もう1つの置き場所を決める。</li><li>保証期間と販売元を確認する。</li></ol>
+        <p><a class="button button-primary" href="#picks">タイプ別のおすすめに戻る <span aria-hidden="true">↑</span></a></p>
+        <section class="faq"><h2>よくある質問</h2><details><summary>1TBなのに、PCでは少なく表示されるのはなぜですか？</summary><p>メーカーとPCで、容量の数え方が違うためです。1TBのSSDは、Windowsでは約931GBと表示されます。故障ではありません。</p></details><details><summary>USBメモリでは足りませんか？</summary><p>書類を受け渡すだけなら足ります。長く保管するデータや、何度も書き込む作業には、SSDなどのほうが向きます。</p></details></section>
+        <h2>あわせて読みたい</h2><ul><li><a href="/ai-prompt-kanri-memo/">画像生成のプロンプトを管理して再現する方法</a></li><li><a href="/shopping/ai-study-laptop-check/">AI・学習用ノートPCの選び方｜買い替えが必要か1分で判定</a></li></ul>
+        
+        <p class="guide-about">商品を実際に使ったレビューではありません。公式情報と仕様をもとに、選び方をまとめています（2026年12月23日確認）。価格と在庫は、楽天市場の商品ページで見てください。</p>
+      </div>
+    </article>
+  </main>
+  
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/shopping/">
+              <img class="brand-mark" src="/static/favicon.svg" alt="" width="28" height="28">
+              <span class="brand-name">Petrichor Shopping</span>
+            </a>
+            <p>仕事と勉強の道具を、困りごとから選べる買い物ガイドです。</p>
+          </div>
+          <nav class="footer-links" aria-label="フッターナビゲーション">
+            <a href="/shopping/">Shopping</a>
+            <a href="/">AI解説</a>
+            <a href="/learning/">Learning</a>
+            <a href="/privacy/">プライバシー</a>
+          </nav>
+        </div>
+        <p class="copyright">© 2026 Petrichor. 価格と在庫は、移動先の商品ページでご確認ください。</p>
+      </div>
+    </footer>
+  
+  <script>
+  (() => {
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const menu = document.getElementById("site-menu");
+    if (!toggle || !menu) return;
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+  </script>
+  <script>(() => {
+    const judge = function(v) {
+      const total = v.now + v.add * 12 * v.years;
+      const need = Math.ceil(total / 0.8);
+      const sizes = [500, 1000, 2000, 4000];
+      const pick = sizes.find((s) => s >= need);
+      const name = (s) => (s >= 1000 ? s / 1000 + "TB" : s + "GB");
+      const base = v.years + "年後の合計は約" + total + "GB";
+      const room = "2割の空きを残すと約" + need + "GB";
+      if (total < 50) return { title: "買わずに、今ある保存先で足りそうです", text: "この量なら、PCの空きや、いま使っているクラウドに入るかもしれません。先に空き容量を見てください。", points: [base, "PCの空き容量を見る", "クラウドの残りを見る"], cta: [] };
+      if (!pick || v.role === "archive") return { title: "容量を優先して、HDDも比べてください", text: "たまにしか開かないデータや大きな容量では、速さより保存できる量を優先できます。落下に弱い点には注意します。", points: [base, room, "HDDは持ち歩きより据え置き向き"], cta: ["externalHdd"] };
+      return { title: name(pick) + "が目安です", text: v.role === "backup" ? "バックアップなら、元のデータを消さずに残すことが前提です。SSDに移して元を消すと、1か所にしかない状態に戻ります。" : "作業用なら、PC側の差し込み口の速さも確認します。古い差し込み口では、SSDの速さを生かせません。", points: [base, room, "表示より実際に使える容量は少なく見える"], cta: ["externalSsd"] };
+    };
+    const form = document.getElementById("guide-form"), box = document.getElementById("guide-result");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const v = Object.fromEntries(new FormData(form));
+      for (const k of ["now","add","years"]) v[k] = Number(v[k]);
+      const r = judge(v);
+      box.querySelector("[data-title]").textContent = r.title;
+      box.querySelector("[data-text]").textContent = r.text;
+      box.querySelector("[data-points]").replaceChildren(...r.points.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+      box.querySelectorAll("[data-cta]").forEach((el) => { el.hidden = !r.cta.includes(el.dataset.cta); });
+      box.querySelector("[data-nobuy]").hidden = r.cta.length > 0;
+      box.hidden = true; void box.offsetWidth; box.hidden = false;
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  })();</script>
+  <script>(function motionClient() {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const LIVE = ".article-card, .learning-course-card, .path-card, .principle, .eyecatch-hero, .hero";
+
+  // iOSで :active を効かせるための空の受け口
+  document.addEventListener("touchstart", () => {}, { passive: true });
+
+  // --- 触った場所をCSSへ渡す(後から追加されたカードにも効くよう、まとめて受ける) ---
+  const PULL = ".hero-btn, .learning-button, .button";
+  let live = null, last = null, queued = false, pulled = null;
+  // ボタンがわずかに指先へ寄る。広告リンクには触れない
+  const pull = (t, e) => {
+    let b = t && t.closest(PULL);
+    if (b && (b.closest(".rakuten-link-block") || /sponsored/.test(b.rel || ""))) b = null;
+    if (pulled && pulled !== b) { pulled.style.removeProperty("--tx"); pulled.style.removeProperty("--ty"); }
+    pulled = b;
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--tx", ((e.clientX - r.left - r.width / 2) * 0.09).toFixed(1) + "px");
+    b.style.setProperty("--ty", ((e.clientY - r.top - r.height / 2) * 0.16).toFixed(1) + "px");
+  };
+  const release = () => {
+    if (!live) return;
+    live.classList.remove("is-live");
+    live.style.setProperty("--px", 0);
+    live.style.setProperty("--py", 0);
+    live = null;
+  };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    last = e;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const el = last.target.closest ? last.target.closest(LIVE) : null;
+      pull(last.target.closest ? last.target : null, last);
+      if (el !== live) { release(); live = el; if (el) el.classList.add("is-live"); }
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const x = last.clientX - r.left, y = last.clientY - r.top;
+      el.style.setProperty("--mx", x + "px");
+      el.style.setProperty("--my", y + "px");
+      el.style.setProperty("--px", ((x / r.width) * 2 - 1).toFixed(3));
+      el.style.setProperty("--py", ((y / r.height) * 2 - 1).toFixed(3));
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { release(); pull(null); });
+
+  // --- 一覧の絵と記事の絵をつなぐ(対応ブラウザのみ。未対応なら普通に開く) ---
+  const link = (url, vt) => {
+    if (!url || !vt) return;
+    const path = new URL(url).pathname;
+    const a = [...document.querySelectorAll("a.card-link")].find((x) => x.pathname === path);
+    const pic = a && a.querySelector(".card-eyecatch");
+    if (!pic) return;
+    pic.style.viewTransitionName = "thumb";
+    const clear = () => { pic.style.viewTransitionName = ""; };
+    vt.finished.then(clear, clear);
+  };
+  addEventListener("pageswap", (e) => link(e.activation && e.activation.entry && e.activation.entry.url, e.viewTransition));
+  addEventListener("pagereveal", (e) => {
+    const from = window.navigation && navigation.activation && navigation.activation.from;
+    link(from && from.url, e.viewTransition);
+  });
+
+  // --- ヘッダーの出し入れ ---
+  const head = document.querySelector(".site-header");
+  if (head && getComputedStyle(head).position === "sticky") {
+    let y0 = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY, d = y - y0;
+      if (Math.abs(d) < 8) return;
+      y0 = y;
+      head.classList.toggle("mo-up", d > 0 && y > 320 && !head.querySelector(".is-open") && !head.contains(document.activeElement));
+    }, { passive: true });
+    head.addEventListener("focusin", () => head.classList.remove("mo-up"));
+  }
+
+  // --- 記事数を数え上げる ---
+  const count = document.querySelector(".hero-band .hero-count");
+  const num = count && count.textContent.match(/^\s*(\d+)/);
+  if (num) {
+    const text = count.textContent, end = +num[1], t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 1100));
+      count.textContent = k < 1 ? text.replace(num[1], Math.round(end * (1 - Math.pow(1 - k, 4)))) : text;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // --- スクロールで現れる ---
+  if ("IntersectionObserver" in window && Element.prototype.animate) {
+    const targets = document.querySelectorAll(
+      "article > ul, article > ol, .article-card, .journey-head, .journey-steps li, .tools-deck > li, article h2, figure.diagram, .table-wrap, .path-cta, .related li, .learning-articles-head, .section-head, .feature, .path-card, .principle, .cross-link, .cs-item, .play, .grow, .cards-promo, .zk-item");
+    const go = (el, frames, delay, duration) => el.animate(frames, { duration: duration || 700, delay, easing: EASE, fill: "backwards" });
+    const RISE = [{ opacity: 0, translate: "0 22px" }, { opacity: 1, translate: "0 0" }];
+    // 要素の種類ごとに、中身の出し方を変える
+    const enter = (el, delay) => {
+      if (el.matches("article h2")) {
+        go(el, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], delay, 900);
+      } else if (el.matches("article > ul, article > ol")) {
+        [...el.children].forEach((li, i) => go(li, [{ opacity: 0, translate: "-14px 0" }, { opacity: 1, translate: "0 0" }], Math.min(i, 8) * 70));
+      } else if (el.matches(".table-wrap")) {
+        go(el, [{ opacity: 0 }, { opacity: 1 }], 0, 300);
+        el.querySelectorAll("tr").forEach((tr, i) => go(tr, RISE, Math.min(i, 9) * 60));
+      } else if (el.matches("figure.diagram")) {
+        go(el, RISE, delay);
+        const parts = [...el.querySelectorAll("line, path, rect, circle, text, polyline")].filter((n) => !n.closest("defs, marker"));
+        const gap = Math.min(60, 1100 / Math.max(1, parts.length));
+        parts.forEach((n, i) => {
+          const at = 150 + i * gap;
+          const stroke = /^(line|path|polyline)$/.test(n.tagName) && getComputedStyle(n).fill === "none" || n.tagName === "line";
+          if (stroke && getComputedStyle(n).strokeDasharray === "none" && n.getTotalLength) {
+            const L = n.getTotalLength();
+            if (L > 0) { go(n, [{ opacity: 0, strokeDasharray: L + " " + L, strokeDashoffset: L }, { opacity: 1, offset: 0.1 }, { opacity: 1, strokeDasharray: L + " " + L, strokeDashoffset: 0 }], at, 800); return; }
+          }
+          go(n, [{ opacity: 0 }, { opacity: 1 }], at, 500);
+        });
+      } else {
+        go(el, RISE, delay, 750);
+        const pic = el.querySelector(".card-eyecatch > *");
+        if (pic) go(pic, [{ scale: 1.25 }, {}], delay, 1300);
+      }
+    };
+    const io = new IntersectionObserver((entries) => {
+      let n = 0;
+      for (const en of entries) {
+        if (!en.isIntersecting && en.boundingClientRect.top > 0) continue;
+        io.unobserve(en.target);
+        en.target.classList.remove("mo-wait");
+        if (en.isIntersecting) enter(en.target, Math.min(n++, 4) * 70);
+      }
+    }, { rootMargin: "0px 0px -6% 0px" });
+    const h = innerHeight;
+    // 位置の読み取りを先に済ませ、書き込みと混ぜない
+    const below = [...targets].filter((el) => !el.closest(".rakuten-link-block") && el.getBoundingClientRect().top > h);
+    for (const el of below) { el.classList.add("mo-wait"); io.observe(el); }
+
+    // 太字のマーカーは、読むあたりに来たときに引く
+    const pen = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        pen.unobserve(en.target);
+        en.target.animate([{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }], { duration: 900, delay: 120, easing: EASE, fill: "backwards" });
+      }
+    }, { rootMargin: "0px 0px -14% 0px" });
+    document.querySelectorAll("article p strong, article li strong").forEach((el) => pen.observe(el));
+  }
+
+  // --- 記事の読み進み ---
+  const body = document.querySelector("main article");
+  if (body && body.offsetHeight > innerHeight * 1.5 && document.querySelector(".article-meta")) {
+    const bar = document.createElement("div");
+    bar.className = "mo-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    let wait = false;
+    const draw = () => {
+      wait = false;
+      const r = body.getBoundingClientRect();
+      bar.style.setProperty("--p", Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))).toFixed(4));
+    };
+    addEventListener("scroll", () => { if (!wait) { wait = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+
+  // --- 立体図: 床の方眼と箱を、指した位置に合わせた視点から描く ---
+  // 箱は近づくと伸び、床は押したところから波が広がる。動きが収まれば描画も止める。
+  const scene = (host, o) => {
+    const cv = document.createElement("canvas");
+    cv.className = "mo-space";
+    cv.setAttribute("aria-hidden", "true");
+    const g = cv.getContext("2d");
+    if (!g) return;
+    host.prepend(cv);
+    let W = 0, H = 0, raf = 0, waves = [], px = -1e4, py = 0;
+    const cam = { x: -1.5, y: 0.7, k: 0 }, aim = { x: 0, y: 0, k: 1 };
+    // [左右, 奥行き, 幅, 奥行きの長さ, 高さ] を奥から順に
+    const boxes = o.boxes.map((b) => ({ b, up: 0 })).sort((a, b) => b.b[1] - a.b[1]);
+    const focal = () => Math.max(H, 380) * 1.15;
+    const cx = () => W * (W > 760 ? o.cx : 0.62);
+    const eye = () => 1.55 - cam.y * 0.5;
+    const at = (x, y, z) => {
+      const d = Math.max(0.4, z), f = focal();
+      return [cx() + ((x - cam.x * 1.3) * f) / d, H * o.cy + ((eye() - y) * f) / d];
+    };
+    const lift = (x, z, now) => {
+      let y = 0;
+      for (const w of waves) {
+        const t = (now - w.t) / 1000, d = Math.hypot(x - w.x, z - w.z) - t * 5.5;
+        y += Math.exp(-d * d * 0.9) * 0.42 * Math.max(0, 1 - t / 2.2);
+      }
+      return y;
+    };
+    const path = (pts, a) => {
+      g.strokeStyle = "rgba(" + o.rgb + "," + a * cam.k + ")";
+      g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke();
+    };
+    const render = (now) => {
+      g.clearRect(0, 0, W, H);
+      g.lineWidth = 1;
+      const xs = [], zs = [];
+      for (let x = -8; x <= 8; x++) xs.push(x);
+      for (let z = 2; z <= 16; z++) zs.push(z);
+      const net = zs.map((z) => xs.map((x) => at(x, waves.length ? lift(x, z, now) : 0, z)));
+      xs.forEach((_, i) => path(net.map((row) => row[i]), 0.17));
+      net.forEach((row, i) => path(row, 0.22 - i * 0.012));
+      if (W <= 760) return; // 狭い画面では箱が文字に重なるので、床だけを描く
+      for (const it of boxes) {
+        const [x, z, w, d, full] = it.b, h = (full + it.up * 0.55) * cam.k;
+        const base = waves.length ? lift(x + w / 2, z + d / 2, now) : 0;
+        const p = [[x, z], [x + w, z], [x + w, z + d], [x, z + d]];
+        const lo = p.map((q) => at(q[0], base, q[1])), hi = p.map((q) => at(q[0], base + h, q[1]));
+        g.fillStyle = "rgba(" + o.fill + "," + (0.13 + it.up * 0.3) * cam.k + ")";
+        g.beginPath(); [lo[0], lo[1], hi[1], hi[0]].forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.fill();
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4, near = i === 0 ? 0.85 : 0.38;
+          path([lo[i], lo[j]], near); path([hi[i], hi[j]], near + 0.1); path([lo[i], hi[i]], i < 2 ? 0.85 : 0.38);
+        }
+      }
+    };
+    const tick = (now) => {
+      let moving = false;
+      for (const k of ["x", "y", "k"]) {
+        const d = aim[k] - cam[k];
+        if (Math.abs(d) > 0.001) { cam[k] += d * 0.055; moving = true; } else cam[k] = aim[k];
+      }
+      // 手前から見て、最初に指している箱だけを伸ばす
+      let hit = null;
+      for (const it of boxes) {
+        const [x, z, w, , full] = it.b, a = at(x, 0, z), b = at(x + w, full, z);
+        if (px > a[0] - 6 && px < b[0] + 6 && py > b[1] - 30 && py < a[1] + 10) hit = it;
+      }
+      for (const it of boxes) {
+        const d = (it === hit ? 1 : 0) - it.up;
+        if (Math.abs(d) > 0.004) { it.up += d * 0.1; moving = true; } else it.up += d;
+      }
+      waves = waves.filter((w) => now - w.t < 2200);
+      render(now);
+      raf = moving || waves.length ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const size = () => {
+      const r = host.getBoundingClientRect(), s = Math.min(devicePixelRatio || 1, 2);
+      if (r.width === W && r.height === H) return;
+      W = r.width; H = r.height;
+      cv.width = W * s; cv.height = H * s;
+      g.setTransform(s, 0, 0, s, 0, 0);
+      wake();
+    };
+    const point = (e) => {
+      const r = cv.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      aim.x = (px / r.width) * 2 - 1; aim.y = (py / r.height) * 2 - 1;
+    };
+    host.addEventListener("pointermove", (e) => { point(e); wake(); }, { passive: true });
+    host.addEventListener("pointerdown", (e) => {
+      point(e);
+      const z = Math.max(2.5, Math.min(13, (eye() * focal()) / Math.max(1, py - H * o.cy)));
+      waves.push({ x: ((px - cx()) * z) / focal() + cam.x * 1.3, z, t: performance.now() });
+      waves = waves.slice(-4);
+      wake();
+    }, { passive: true });
+    host.addEventListener("pointerleave", () => { px = -1e4; aim.x = 0; aim.y = 0; wake(); });
+    if (matchMedia("(hover: none)").matches) {
+      addEventListener("scroll", () => { if (scrollY < H * 1.5) { aim.y = -Math.min(1, scrollY / H); aim.x = scrollY / H; wake(); } }, { passive: true });
+    }
+    waves.push({ x: 1, z: 3, t: performance.now() + 250 });
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(host); else addEventListener("resize", size);
+    size();
+  };
+  const band = document.querySelector(".hero-band");
+  if (band) scene(band, { cx: 0.74, cy: 0.4, rgb: "190,214,255", fill: "120,165,255",
+    boxes: [[-0.5, 6.2, 1.2, 1.2, 2.5], [0.9, 4.7, 1, 1, 1.15], [1.7, 8.2, 1.3, 1.3, 3.3], [3.1, 6.6, 1.2, 1.2, 1.9]] });
+  // Learningは「一段ずつ上る」階段
+  const study = document.querySelector(".learning-hero");
+  if (study) scene(study, { cx: 0.76, cy: 0.62, rgb: "13,140,108", fill: "40,180,140",
+    boxes: [0, 1, 2, 3, 4].map((i) => [-1.9 + i * 0.85, 6, 0.85, 1.4, 0.35 + i * 0.36]) });
+})();</script>
+</body>
+</html>
