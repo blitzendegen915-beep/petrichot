@@ -87,4 +87,4 @@ point: 「疲れた日でもできる量」を、1日の目標にする|時刻�
 
 ## 参考リンク
 
-- https://schoo.jp/
+- [Schoo](https://schoo.jp/)

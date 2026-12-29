@@ -80,5 +80,5 @@ point: 職業の名前ではなく、毎日の作業ごとに考える|伸ばす
 
 ## 参考リンク
 
-- https://claude.ai/
-- https://openai.com/chatgpt/
+- [Claude](https://claude.ai/)
+- [ChatGPT](https://openai.com/chatgpt/)

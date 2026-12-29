@@ -101,6 +101,8 @@ Canva AIのMagic Studioは、決まった型のデザインを素早く作る場
 
 Canva以外のツールとの向き不向きも含めて比較したい場合は、[AI画像生成ガイド](/ai-gazou-seisei-matome-guide/)に選び方を整理しています。
 
+無料で使える範囲をもう1つの道具と比べたい人は、[MiriCanvasとCanvaの違い｜無料で使うならどちら？用途別の選び方](/miricanvas-canva-chigai/)を見てください。
+
 ## 参考リンク
 
 - [Canva](https://www.canva.com/)

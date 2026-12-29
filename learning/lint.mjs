@@ -52,6 +52,8 @@ const ALLOWED_URL_PREFIXES = [
   "https://www.ipa.go.jp/",
   "https://www.soumu.go.jp/johotsusintokei/whitepaper/",
   "https://www.mhlw.go.jp/",
+  "https://www.hellowork.mhlw.go.jp/",
+  "https://careerup.reskilling.go.jp/",
 ];
 
 // 断定的・誇大な表現。文脈を問わず不適切なものだけを入れる。

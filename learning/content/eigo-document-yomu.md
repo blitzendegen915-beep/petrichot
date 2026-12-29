@@ -178,5 +178,5 @@ IT学習で英語のドキュメントを読むときの要点をまとめます
 
 ## 参考リンク
 
-- https://schoo.jp/
-- https://chatgpt.com/
+- [Schoo](https://schoo.jp/)
+- [ChatGPT](https://chatgpt.com/)

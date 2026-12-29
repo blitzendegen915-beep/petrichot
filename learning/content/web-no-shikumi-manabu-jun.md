@@ -146,5 +146,5 @@ Webの技術は更新されていくため、書き方や推奨される方法�
 
 ## 参考リンク
 
-- https://dotinstall.com/
-- https://prog-8.com/
+- [ドットインストール](https://dotinstall.com/)
+- [Progate](https://prog-8.com/)

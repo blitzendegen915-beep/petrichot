@@ -26,6 +26,8 @@ const SITE_HOST = "petrichot.com";
 // 追加するときは、実在を確認してから足すこと。
 const ALLOWED_URL_PREFIXES = [
   'https://www.bunka.go.jp/',
+  'https://www.nta.go.jp/',
+  'https://www.mhlw.go.jp/',
   "https://openai.com/",
   "https://help.openai.com/",
   "https://developers.openai.com/",

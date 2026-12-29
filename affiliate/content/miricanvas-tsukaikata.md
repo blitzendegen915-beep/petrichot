@@ -119,6 +119,8 @@ MiriCanvasには、テーマを入れるとスライドのたたき台を作る�
 
 チラシや名刺を作るなら、[AIでチラシ・名刺の下書きを作る](/ai-chirashi-meishi-shitagaki/)に、載せる情報の決め方があります。色の組み合わせで迷ったときは、[AIで配色を決める手順](/ai-color-haishoku/)が使えます。
 
+Canvaとどちらにするか迷っている人は、[MiriCanvasとCanvaの違い｜無料で使うならどちら？用途別の選び方](/miricanvas-canva-chigai/)で比べています。
+
 ## 参考リンク
 
 - [MiriCanvas 公式サイト](https://www.miricanvas.com/)

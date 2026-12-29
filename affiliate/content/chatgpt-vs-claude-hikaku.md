@@ -82,6 +82,8 @@ ChatGPTとClaude、どちらがよいかを調べると、「文章はClaude」�
 
 払うと決めたら、まず片方だけ、1か月だけにします。ChatGPTのどのプランにするかは[ChatGPTの無料版と有料版の違い｜無料で足りる人、Plusにする人](/chatgpt-muryou-yuuryou-chigai/)、Claudeの始め方は[Claudeの使い方入門｜無料でできることと、得意な頼み方5つ](/claude-tsukaikata-nyumon/)で確かめてください。
 
+いま使っているほうから移る人は、[AIを乗りかえる前にすること｜指示文と履歴を失わない引っ越し手順](/ai-tool-norikae-kakunin/)を先に読んでください。
+
 ## 参考リンク
 
 - [ChatGPT 料金プラン](https://chatgpt.com/ja-JP/pricing/)

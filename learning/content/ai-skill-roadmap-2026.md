@@ -142,7 +142,7 @@ AIスキルの習得は、短期的には難しく見えるかもしれません
 
 ## 参考リンク
 
-- https://openai.com/chatgpt/
-- https://claude.ai/
-- https://techacademy.jp/
-- https://github.com/features/copilot
+- [ChatGPT](https://openai.com/chatgpt/)
+- [Claude](https://claude.ai/)
+- [TechAcademy](https://techacademy.jp/)
+- [GitHub Copilot](https://github.com/features/copilot)

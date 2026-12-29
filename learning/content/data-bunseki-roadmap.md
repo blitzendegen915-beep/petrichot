@@ -151,5 +151,5 @@ Pythonを使うと、できることが広がる場面があります。
 
 ## 参考リンク
 
-- https://www.udemy.com/
-- https://www.mext.go.jp/
+- [Udemy](https://www.udemy.com/)
+- [文部科学省](https://www.mext.go.jp/)

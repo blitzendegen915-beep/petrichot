@@ -163,6 +163,6 @@ AIは考える代わりではなく、考えを助ける相手として使うの
 
 ## 参考リンク
 
-- https://chatgpt.com/
-- https://claude.ai/
-- https://github.com/features/copilot
+- [ChatGPT](https://chatgpt.com/)
+- [Claude](https://claude.ai/)
+- [GitHub Copilot](https://github.com/features/copilot)

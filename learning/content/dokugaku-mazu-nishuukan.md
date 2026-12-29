@@ -162,5 +162,5 @@ point: 最初の2週間は、上手になるより、毎日始められるよう
 
 ## 参考リンク
 
-- https://prog-8.com/
-- https://www.ipa.go.jp/
+- [Progate](https://prog-8.com/)
+- [IPA（情報処理推進機構）](https://www.ipa.go.jp/)

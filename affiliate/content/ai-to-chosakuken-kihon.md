@@ -80,6 +80,8 @@ AIに頼んで、かっこいい絵ができた。これは自分の作品と言
 
 ポスターの作り方は[文化祭のポスターをAIで作る手順｜2時間で仕上げる分担つき](/bunkasai-ai-poster-tsukurikata/)で、名前や写真を入れるときの注意は[AIと個人情報｜入力していいこと・ダメなこと](/ai-to-privacy-kojinjouhou/)で説明しています。
 
+「AIで作った」と書くかどうかで迷ったら、[AIで作ったと書くべき？｜YouTube・学校・仕事での書き方の例](/ai-seisaku-hyouji/)を見てください。
+
 ## 参考リンク
 
 - [文化庁（AIと著作権について）](https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html)

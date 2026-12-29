@@ -116,7 +116,7 @@ Python学習の最初の3ヶ月は、「環境構築に時間をかけない」�
 
 ## 参考リンク
 
-- https://prog-8.com/
-- https://dotinstall.com/
-- https://schoo.jp/
-- https://www.udemy.com/
+- [Progate](https://prog-8.com/)
+- [ドットインストール](https://dotinstall.com/)
+- [Schoo](https://schoo.jp/)
+- [Udemy](https://www.udemy.com/)

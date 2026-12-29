@@ -94,6 +94,8 @@ Doraverseは、その道具を1つの画面にまとめるサービスです。�
 
 「先月使った回数」が0のものは、Doraverseを入れるかどうかに関係なく、やめる候補です。整理の順番は[AIツールの契約が増えすぎたときの整理のしかた](/ai-tool-keiyaku-seiri/)にまとめています。
 
+チームで使い始める前に、[職場のAIルールの作り方｜小さな会社向け、A4で1枚のひな形](/shokuba-ai-rule-kimekata/)で決まりを1枚作っておくと安心です。
+
 ## 参考リンク
 
 - [Doraverse 料金プラン](https://doraverse.com/ja/pricing)
